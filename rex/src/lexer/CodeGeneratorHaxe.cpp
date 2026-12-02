@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorHaxe.cpp.template
                                                             #line 1 "CodeGeneratorHaxe.cpp.template"
                                                             // generate CodeGeneratorHaxe.cpp using this command:
@@ -859,14 +859,14 @@
                                                             #line 860 "CodeGeneratorHaxe.cpp"
   append(L";}\n");
   append(L"\n");
-  append(L"  public static function getTokenSet(tokenSetId)");
+  append(L"  public static function getTokenSetCodes(tokenSetId)");
                                                             #line 497 "CodeGeneratorHaxe.cpp.template"
                                                               }
                                                               else
                                                               {
                                                             #line 868 "CodeGeneratorHaxe.cpp"
   append(L"\n");
-  append(L"  private static function getTokenSet(tokenSetId)");
+  append(L"  private static function getTokenSetCodes(tokenSetId)");
                                                             #line 501 "CodeGeneratorHaxe.cpp.template"
                                                               }
                                                             #line 873 "CodeGeneratorHaxe.cpp"
@@ -923,7 +923,7 @@
   append(L"      {\n");
   append(L"        if ((f & 1) != 0)\n");
   append(L"        {\n");
-  append(L"          set.push(TOKEN[j]);\n");
+  append(L"          set.push(j);\n");
   append(L"        }\n");
   append(L"        f >>>= 1;\n");
   append(L"        ++j;\n");
@@ -931,8 +931,17 @@
   append(L"      i += 32;\n");
   append(L"    }\n");
   append(L"    return set;\n");
+  append(L"  }\n");
+  append(L"\n");
+  append(L"  ");
+                                                            #line 541 "CodeGeneratorHaxe.cpp.template"
+                                                              print(variable("nolexer").boolean() ? "public" : "private");
+                                                            #line 940 "CodeGeneratorHaxe.cpp"
+  append(L" static function getTokenSet(tokenSetId)\n");
+  append(L"  {\n");
+  append(L"    return getTokenSetCodes(tokenSetId).map(function(code) return TOKEN[code]);\n");
   append(L"  }");
-                                                            #line 539 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 545 "CodeGeneratorHaxe.cpp.template"
                                                               size_t total = 0;
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
@@ -951,26 +960,26 @@
                                                                     && (a->hasType(CGVariable::INTEGER) || a->hasType(CGVariable::UNSIGNED))
                                                                     && strlen(a->name) == 2)
                                                               {
-                                                            #line 955 "CodeGeneratorHaxe.cpp"
+                                                            #line 964 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 559 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 565 "CodeGeneratorHaxe.cpp.template"
                                                                 print(visibility);
-                                                            #line 961 "CodeGeneratorHaxe.cpp"
+                                                            #line 970 "CodeGeneratorHaxe.cpp"
   append(L" static var ");
-                                                            #line 560 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 566 "CodeGeneratorHaxe.cpp.template"
                                                                 print(a->longName);
-                                                            #line 965 "CodeGeneratorHaxe.cpp"
+                                                            #line 974 "CodeGeneratorHaxe.cpp"
   append(L" =\n");
   append(L"  [");
-                                                            #line 562 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 568 "CodeGeneratorHaxe.cpp.template"
                                                                 if (asString)
                                                                 {
-                                                            #line 971 "CodeGeneratorHaxe.cpp"
+                                                            #line 980 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"    for (s1 in [");
-                                                            #line 565 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 571 "CodeGeneratorHaxe.cpp.template"
                                                                 }
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
@@ -978,24 +987,24 @@
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + (asString ? 3 : 2) > limit)
                                                                   {
                                                                     if (j) print(asString ? "\"," : ",");
-                                                            #line 982 "CodeGeneratorHaxe.cpp"
+                                                            #line 991 "CodeGeneratorHaxe.cpp"
   append(L"\n");
-                                                            #line 573 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 579 "CodeGeneratorHaxe.cpp.template"
                                                                     if (asString) print("  ");
-                                                            #line 986 "CodeGeneratorHaxe.cpp"
+                                                            #line 995 "CodeGeneratorHaxe.cpp"
   append(L"    /* ");
-                                                            #line 574 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 580 "CodeGeneratorHaxe.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 990 "CodeGeneratorHaxe.cpp"
+                                                            #line 999 "CodeGeneratorHaxe.cpp"
   append(L" */ ");
-                                                            #line 575 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 581 "CodeGeneratorHaxe.cpp.template"
                                                                     if (asString) print("\"");
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 997 "CodeGeneratorHaxe.cpp"
+                                                            #line 1006 "CodeGeneratorHaxe.cpp"
   append(L", ");
-                                                            #line 579 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 585 "CodeGeneratorHaxe.cpp.template"
                                                                   }
                                                                   if (a->hasType(CGVariable::UNSIGNED))
                                                                   {
@@ -1008,49 +1017,49 @@
                                                                 }
                                                                 if (asString)
                                                                 {
-                                                            #line 1012 "CodeGeneratorHaxe.cpp"
+                                                            #line 1021 "CodeGeneratorHaxe.cpp"
   append(L"\"\n");
   append(L"    ])\n");
   append(L"    for (s2 in ");
   append(L"~");
   append(L"/, /g.split(s1)) Std.parseInt(s2)");
-                                                            #line 593 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 599 "CodeGeneratorHaxe.cpp.template"
                                                                 }
-                                                            #line 1020 "CodeGeneratorHaxe.cpp"
+                                                            #line 1029 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"  ];");
-                                                            #line 595 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 601 "CodeGeneratorHaxe.cpp.template"
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
                                                                 bool isPublic = variable("tree").boolean() || variable("useGlr").boolean() || (variable("nolexer").boolean() && strcmp(a->longName, "TOKEN") == 0);
-                                                            #line 1030 "CodeGeneratorHaxe.cpp"
+                                                            #line 1039 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 603 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 609 "CodeGeneratorHaxe.cpp.template"
                                                                 print(isPublic ? "public" : "private");
-                                                            #line 1036 "CodeGeneratorHaxe.cpp"
+                                                            #line 1045 "CodeGeneratorHaxe.cpp"
   append(L" static var ");
-                                                            #line 604 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 610 "CodeGeneratorHaxe.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1040 "CodeGeneratorHaxe.cpp"
+                                                            #line 1049 "CodeGeneratorHaxe.cpp"
   append(L" =\n");
   append(L"  [\n");
-                                                            #line 607 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 613 "CodeGeneratorHaxe.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1048 "CodeGeneratorHaxe.cpp"
+                                                            #line 1057 "CodeGeneratorHaxe.cpp"
   append(L",\n");
-                                                            #line 612 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 618 "CodeGeneratorHaxe.cpp.template"
                                                                   }
-                                                            #line 1052 "CodeGeneratorHaxe.cpp"
+                                                            #line 1061 "CodeGeneratorHaxe.cpp"
   append(L"    \"");
-                                                            #line 613 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 619 "CodeGeneratorHaxe.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1063,52 +1072,52 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1067 "CodeGeneratorHaxe.cpp"
+                                                            #line 1076 "CodeGeneratorHaxe.cpp"
   append(L"\"");
-                                                            #line 625 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 631 "CodeGeneratorHaxe.cpp.template"
                                                                 }
-                                                            #line 1071 "CodeGeneratorHaxe.cpp"
+                                                            #line 1080 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"  ];");
-                                                            #line 627 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 633 "CodeGeneratorHaxe.cpp.template"
                                                               }
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1078 "CodeGeneratorHaxe.cpp"
+                                                            #line 1087 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  public enum Token\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 634 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 640 "CodeGeneratorHaxe.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 1091 "CodeGeneratorHaxe.cpp"
+                                                            #line 1100 "CodeGeneratorHaxe.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 641 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 647 "CodeGeneratorHaxe.cpp.template"
                                                                   }
-                                                            #line 1096 "CodeGeneratorHaxe.cpp"
+                                                            #line 1105 "CodeGeneratorHaxe.cpp"
   append(L"/* ");
-                                                            #line 642 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 648 "CodeGeneratorHaxe.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
-                                                            #line 1100 "CodeGeneratorHaxe.cpp"
+                                                            #line 1109 "CodeGeneratorHaxe.cpp"
   append(L" */ ");
-                                                            #line 643 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 649 "CodeGeneratorHaxe.cpp.template"
                                                                   print(token.string(i));
                                                                 }
-                                                            #line 1105 "CodeGeneratorHaxe.cpp"
+                                                            #line 1114 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 646 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 652 "CodeGeneratorHaxe.cpp.template"
                                                               }
                                                               if (variable("selfTest").boolean())
                                                               {
-                                                            #line 1112 "CodeGeneratorHaxe.cpp"
+                                                            #line 1121 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private void selfTest(int set, int tokenId)\n");
@@ -1145,40 +1154,40 @@
   append(L"  public static void main(String[] args)\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 684 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 690 "CodeGeneratorHaxe.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1151 "CodeGeneratorHaxe.cpp"
+                                                            #line 1160 "CodeGeneratorHaxe.cpp"
   append(L" testee = new ");
-                                                            #line 685 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 691 "CodeGeneratorHaxe.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1155 "CodeGeneratorHaxe.cpp"
+                                                            #line 1164 "CodeGeneratorHaxe.cpp"
   append(L"();\n");
   append(L"    for (int e = 0; e < ");
-                                                            #line 687 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 693 "CodeGeneratorHaxe.cpp.template"
                                                                 print(variable("a0").size);
-                                                            #line 1160 "CodeGeneratorHaxe.cpp"
+                                                            #line 1169 "CodeGeneratorHaxe.cpp"
   append(L"; ++e)\n");
   append(L"    {\n");
   append(L"      int s = INITIAL[e] & ");
-                                                            #line 690 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 696 "CodeGeneratorHaxe.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 1166 "CodeGeneratorHaxe.cpp"
+                                                            #line 1175 "CodeGeneratorHaxe.cpp"
   append(L";\n");
   append(L"      for (int i = 0; i < ");
-                                                            #line 692 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 698 "CodeGeneratorHaxe.cpp.template"
                                                                 print(variable("t1").size);
-                                                            #line 1171 "CodeGeneratorHaxe.cpp"
+                                                            #line 1180 "CodeGeneratorHaxe.cpp"
   append(L"; i += 32)\n");
   append(L"      {\n");
   append(L"        int j = i;\n");
   append(L"        int i0 = (i >> 5) * ");
-                                                            #line 696 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 702 "CodeGeneratorHaxe.cpp.template"
                                                                 print(variable("transitionStateCount").integer());
-                                                            #line 1178 "CodeGeneratorHaxe.cpp"
+                                                            #line 1187 "CodeGeneratorHaxe.cpp"
   append(L" + s - 1;\n");
-                                                            #line 698 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 704 "CodeGeneratorHaxe.cpp.template"
                                                                 compressedMapAccessor(8, "i", "var f = ", "EXPECTED", &variable("t0bits").integer());
-                                                            #line 1182 "CodeGeneratorHaxe.cpp"
+                                                            #line 1191 "CodeGeneratorHaxe.cpp"
   append(L"\n");
   append(L"        for ( ; f != 0; f >>>= 1, ++j)\n");
   append(L"        {\n");
@@ -1190,16 +1199,16 @@
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 709 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 715 "CodeGeneratorHaxe.cpp.template"
                                                               }
-                                                            #line 1196 "CodeGeneratorHaxe.cpp"
+                                                            #line 1205 "CodeGeneratorHaxe.cpp"
   append(L"\n");
-                                                            #line 711 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 717 "CodeGeneratorHaxe.cpp.template"
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1201 "CodeGeneratorHaxe.cpp"
+                                                            #line 1210 "CodeGeneratorHaxe.cpp"
   append(L"}\n");
-                                                            #line 714 "CodeGeneratorHaxe.cpp.template"
+                                                            #line 720 "CodeGeneratorHaxe.cpp.template"
                                                               }
                                                             }
 

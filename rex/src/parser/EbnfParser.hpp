@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: EbnfParser.ebnf -cpp -a rex
 
 #ifndef EBNFPARSER_HPP
@@ -99,6 +99,23 @@ public:
   static const wchar_t *getOffendingToken(ParseException e)
   {
     return e.getOffending() < 0 ? 0 : TOKEN[e.getOffending()];
+  }
+
+  static void getExpectedTokenCodes(const ParseException &e, int *set, int size)
+  {
+    if (e.expected < 0)
+    {
+      getTokenSetCodes(- e.state, set, size);
+    }
+    else if (size == 1)
+    {
+      set[0] = -1;
+    }
+    else if (size > 1)
+    {
+      set[0] = e.expected;
+      set[1] = -1;
+    }
   }
 
   static void getExpectedTokenSet(const ParseException &e, const wchar_t **set, int size)
@@ -210,7 +227,7 @@ private:
   {
                                                             #line 29 "EbnfParser.ebnf"
                                                             section = PROLOG;
-                                                            #line 214 "EbnfParser.hpp"
+                                                            #line 231 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(11);              // Whitespace | Name | '<?'
@@ -233,7 +250,7 @@ private:
                                                             int line;
                                                             int column;
                                                             Strings::getLineAndColumn(input, b0, &line, &column);
-                                                            #line 237 "EbnfParser.hpp"
+                                                            #line 254 "EbnfParser.hpp"
     lookahead1(8);                  // Space | '?>'
     if (l1 == 3)                    // Space
     {
@@ -254,14 +271,14 @@ private:
                                                             wchar_t *value = currentToken().copy();
                                                             content = Format::reIndent(trim(value), 0);
                                                             free(value);
-                                                            #line 258 "EbnfParser.hpp"
+                                                            #line 275 "EbnfParser.hpp"
       }
     }
                                                             #line 48 "EbnfParser.ebnf"
                                                             if (content == 0)
                                                               content = wcsdup(L"");
                                                             currentNode->addChild(new ProcessingInstruction(name, line, fileName, content));
-                                                            #line 265 "EbnfParser.hpp"
+                                                            #line 282 "EbnfParser.hpp"
     lookahead1(2);                  // '?>'
     consume(33);                    // '?>'
   }
@@ -271,7 +288,7 @@ private:
                                                             #line 55 "EbnfParser.ebnf"
                                                             static_cast<Grammar *>(currentNode)->setProlog();
                                                             section = NONTERMINALS;
-                                                            #line 275 "EbnfParser.hpp"
+                                                            #line 292 "EbnfParser.hpp"
     for (;;)
     {
       parse_SyntaxProduction();
@@ -282,18 +299,18 @@ private:
     }
                                                             #line 58 "EbnfParser.ebnf"
                                                             static_cast<Grammar *>(currentNode)->setNonTerminals();
-                                                            #line 286 "EbnfParser.hpp"
+                                                            #line 303 "EbnfParser.hpp"
   }
 
   void parse_SyntaxProduction()
   {
                                                             #line 59 "EbnfParser.ebnf"
                                                             GrammarSection s = section;
-                                                            #line 293 "EbnfParser.hpp"
+                                                            #line 310 "EbnfParser.hpp"
     consume(2);                     // Name
                                                             #line 60 "EbnfParser.ebnf"
                                                             WStringRef name(currentToken());
-                                                            #line 297 "EbnfParser.hpp"
+                                                            #line 314 "EbnfParser.hpp"
     lookahead1W(4);                 // Whitespace | '::='
     consume(25);                    // '::='
     lookahead1W(34);                // Whitespace | Name | StringLiteral | EOF | '(' | '/' | '/*' | '<?' |
@@ -301,7 +318,7 @@ private:
     parse_SyntaxChoice();
                                                             #line 61 "EbnfParser.ebnf"
                                                             wrap(new Production(s, false, name.copy()));
-                                                            #line 305 "EbnfParser.hpp"
+                                                            #line 322 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(21);              // Whitespace | Name | EOF | '/*' | '<?ENCORE?>' | '<?TOKENS?>'
@@ -318,7 +335,7 @@ private:
     parse_SyntaxSequence();
                                                             #line 63 "EbnfParser.ebnf"
                                                             Choice *choice = 0;
-                                                            #line 322 "EbnfParser.hpp"
+                                                            #line 339 "EbnfParser.hpp"
     if (l1 == 22                    // '/'
      || l1 == 41)                   // '|'
     {
@@ -331,13 +348,13 @@ private:
             consume(41);            // '|'
                                                             #line 64 "EbnfParser.ebnf"
                                                             if (choice == 0) choice = currentNode->addChild(new Choice(currentNode->isolateLastChild()));
-                                                            #line 335 "EbnfParser.hpp"
+                                                            #line 352 "EbnfParser.hpp"
             lookahead1W(33);        // Whitespace | Name | StringLiteral | EOF | '(' | ')' | '/*' | '<?' |
                                     // '<?ENCORE?>' | '<?TOKENS?>' | '|'
             parse_SyntaxSequence();
                                                             #line 65 "EbnfParser.ebnf"
                                                             choice->addCase(currentNode->isolateLastChild());
-                                                            #line 341 "EbnfParser.hpp"
+                                                            #line 358 "EbnfParser.hpp"
             if (l1 != 41)           // '|'
             {
               break;
@@ -352,13 +369,13 @@ private:
             consume(22);            // '/'
                                                             #line 67 "EbnfParser.ebnf"
                                                             if (choice == 0) choice = currentNode->addChild(new Choice(currentNode->isolateLastChild()));
-                                                            #line 356 "EbnfParser.hpp"
+                                                            #line 373 "EbnfParser.hpp"
             lookahead1W(32);        // Whitespace | Name | StringLiteral | EOF | '(' | ')' | '/' | '/*' | '<?' |
                                     // '<?ENCORE?>' | '<?TOKENS?>'
             parse_SyntaxSequence();
                                                             #line 68 "EbnfParser.ebnf"
                                                             choice->addCase(currentNode->isolateLastChild());
-                                                            #line 362 "EbnfParser.hpp"
+                                                            #line 379 "EbnfParser.hpp"
             if (l1 != 22)           // '/'
             {
               break;
@@ -366,7 +383,7 @@ private:
           }
                                                             #line 69 "EbnfParser.ebnf"
                                                             choice->setOrdered();
-                                                            #line 370 "EbnfParser.hpp"
+                                                            #line 387 "EbnfParser.hpp"
         }
         break;
       }
@@ -378,14 +395,14 @@ private:
                                                               currentNode->addChild(simplified);
                                                               if (choice != simplified) delete choice;
                                                             }
-                                                            #line 382 "EbnfParser.hpp"
+                                                            #line 399 "EbnfParser.hpp"
   }
 
   void parse_SyntaxSequence()
   {
                                                             #line 78 "EbnfParser.ebnf"
                                                             descend(new Sequence());
-                                                            #line 389 "EbnfParser.hpp"
+                                                            #line 406 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(35);              // Whitespace | Name | StringLiteral | EOF | '(' | ')' | '/' | '/*' | '<?' |
@@ -415,7 +432,7 @@ private:
     }
                                                             #line 79 "EbnfParser.ebnf"
                                                             ascend();
-                                                            #line 419 "EbnfParser.hpp"
+                                                            #line 436 "EbnfParser.hpp"
   }
 
   void parse_SyntaxItem()
@@ -434,7 +451,7 @@ private:
           consume(32);              // '?'
                                                             #line 81 "EbnfParser.ebnf"
                                                             wrap(new Optional());
-                                                            #line 438 "EbnfParser.hpp"
+                                                            #line 455 "EbnfParser.hpp"
         }
         break;
       case 17:                      // '*'
@@ -442,7 +459,7 @@ private:
           consume(17);              // '*'
                                                             #line 82 "EbnfParser.ebnf"
                                                             wrap(new ZeroOrMore());
-                                                            #line 446 "EbnfParser.hpp"
+                                                            #line 463 "EbnfParser.hpp"
         }
         break;
       default:
@@ -450,7 +467,7 @@ private:
           consume(19);              // '+'
                                                             #line 83 "EbnfParser.ebnf"
                                                             wrap(new OneOrMore());
-                                                            #line 454 "EbnfParser.hpp"
+                                                            #line 471 "EbnfParser.hpp"
         }
         break;
       }
@@ -481,7 +498,7 @@ private:
     consume(29);                    // '<?TOKENS?>'
                                                             #line 88 "EbnfParser.ebnf"
                                                             section = TERMINALS;
-                                                            #line 485 "EbnfParser.hpp"
+                                                            #line 502 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(22);              // Whitespace | Name | StringLiteral | EOF | EquivalenceLookAhead | '.' |
@@ -520,7 +537,7 @@ private:
     }
                                                             #line 93 "EbnfParser.ebnf"
                                                             static_cast<Grammar *>(currentNode)->setTerminals();
-                                                            #line 524 "EbnfParser.hpp"
+                                                            #line 541 "EbnfParser.hpp"
   }
 
   void parse_LexicalProduction()
@@ -529,7 +546,7 @@ private:
                                                             GrammarSection
                                                             s = section;
                                                             bool nonGreedy = false;
-                                                            #line 533 "EbnfParser.hpp"
+                                                            #line 550 "EbnfParser.hpp"
     switch (l1)
     {
     case 2:                         // Name
@@ -541,14 +558,14 @@ private:
     }
                                                             #line 100 "EbnfParser.ebnf"
                                                             WStringRef name(currentToken());
-                                                            #line 545 "EbnfParser.hpp"
+                                                            #line 562 "EbnfParser.hpp"
     lookahead1W(15);                // Whitespace | '::=' | '?'
     if (l1 == 32)                   // '?'
     {
       consume(32);                  // '?'
                                                             #line 101 "EbnfParser.ebnf"
                                                             nonGreedy = true;
-                                                            #line 552 "EbnfParser.hpp"
+                                                            #line 569 "EbnfParser.hpp"
     }
     lookahead1W(4);                 // Whitespace | '::='
     consume(25);                    // '::='
@@ -557,7 +574,7 @@ private:
     parse_ContextChoice();
                                                             #line 103 "EbnfParser.ebnf"
                                                             wrap(new Production(s, nonGreedy, name.copy()));
-                                                            #line 561 "EbnfParser.hpp"
+                                                            #line 578 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(24);              // Whitespace | Name | StringLiteral | EOF | EquivalenceLookAhead | '.' | '/*' |
@@ -575,7 +592,7 @@ private:
     parse_ContextExpression();
                                                             #line 105 "EbnfParser.ebnf"
                                                             Choice *choice = 0;
-                                                            #line 579 "EbnfParser.hpp"
+                                                            #line 596 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(27);              // Whitespace | Name | StringLiteral | EOF | EquivalenceLookAhead | '.' | '/*' |
@@ -587,13 +604,13 @@ private:
       consume(41);                  // '|'
                                                             #line 106 "EbnfParser.ebnf"
                                                             if (choice == 0) choice = currentNode->addChild(new Choice(currentNode->isolateLastChild()));
-                                                            #line 591 "EbnfParser.hpp"
+                                                            #line 608 "EbnfParser.hpp"
       lookahead1W(38);              // Whitespace | Name | StringLiteral | CharCode | EOF | EquivalenceLookAhead | '$' |
                                     // '&' | '(' | '.' | '/*' | '<?ENCORE?>' | '[' | '[^' | '|'
       parse_ContextExpression();
                                                             #line 107 "EbnfParser.ebnf"
                                                             choice->addCase(currentNode->isolateLastChild());
-                                                            #line 597 "EbnfParser.hpp"
+                                                            #line 614 "EbnfParser.hpp"
     }
                                                             #line 109 "EbnfParser.ebnf"
                                                             if (choice)
@@ -602,7 +619,7 @@ private:
                                                               currentNode->addChild(simplified);
                                                               if (choice != simplified) delete choice;
                                                             }
-                                                            #line 606 "EbnfParser.hpp"
+                                                            #line 623 "EbnfParser.hpp"
   }
 
   void parse_LexicalChoice()
@@ -610,7 +627,7 @@ private:
     parse_LexicalSequence();
                                                             #line 116 "EbnfParser.ebnf"
                                                             Choice *choice = 0;
-                                                            #line 614 "EbnfParser.hpp"
+                                                            #line 631 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(14);              // Whitespace | ')' | '|'
@@ -621,13 +638,13 @@ private:
       consume(41);                  // '|'
                                                             #line 117 "EbnfParser.ebnf"
                                                             if (choice == 0) choice = currentNode->addChild(new Choice(currentNode->isolateLastChild()));
-                                                            #line 625 "EbnfParser.hpp"
+                                                            #line 642 "EbnfParser.hpp"
       lookahead1W(31);              // Whitespace | Name | StringLiteral | CharCode | '$' | '(' | ')' | '.' | '[' |
                                     // '[^' | '|'
       parse_LexicalSequence();
                                                             #line 118 "EbnfParser.ebnf"
                                                             choice->addCase(currentNode->isolateLastChild());
-                                                            #line 631 "EbnfParser.hpp"
+                                                            #line 648 "EbnfParser.hpp"
     }
                                                             #line 120 "EbnfParser.ebnf"
                                                             if (choice)
@@ -636,7 +653,7 @@ private:
                                                               currentNode->addChild(simplified);
                                                               if (choice != simplified) delete choice;
                                                             }
-                                                            #line 640 "EbnfParser.hpp"
+                                                            #line 657 "EbnfParser.hpp"
   }
 
   void parse_ContextExpression()
@@ -653,7 +670,7 @@ private:
                                                             #line 129 "EbnfParser.ebnf"
                                                             Node *rhs = currentNode->isolateLastChild();
                                                             currentNode->addChild(new Context(currentNode->isolateLastChild(), rhs));
-                                                            #line 657 "EbnfParser.hpp"
+                                                            #line 674 "EbnfParser.hpp"
     }
   }
 
@@ -661,7 +678,7 @@ private:
   {
                                                             #line 133 "EbnfParser.ebnf"
                                                             descend(new Sequence());
-                                                            #line 665 "EbnfParser.hpp"
+                                                            #line 682 "EbnfParser.hpp"
     switch (l1)
     {
     case 2:                         // Name
@@ -734,7 +751,7 @@ private:
                                                             Node *rhs = currentNode->isolateLastChild();
                                                             Node *lhs = currentNode->isolateLastChild();
                                                             currentNode->addChild(new Exclusion(lhs, rhs));
-                                                            #line 738 "EbnfParser.hpp"
+                                                            #line 755 "EbnfParser.hpp"
           }
           break;
         default:
@@ -807,7 +824,7 @@ private:
     }
                                                             #line 143 "EbnfParser.ebnf"
                                                             ascend();
-                                                            #line 811 "EbnfParser.hpp"
+                                                            #line 828 "EbnfParser.hpp"
   }
 
   void parse_LexicalItem()
@@ -827,7 +844,7 @@ private:
           consume(32);              // '?'
                                                             #line 145 "EbnfParser.ebnf"
                                                             wrap(new Optional());
-                                                            #line 831 "EbnfParser.hpp"
+                                                            #line 848 "EbnfParser.hpp"
         }
         break;
       case 17:                      // '*'
@@ -835,7 +852,7 @@ private:
           consume(17);              // '*'
                                                             #line 146 "EbnfParser.ebnf"
                                                             wrap(new ZeroOrMore());
-                                                            #line 839 "EbnfParser.hpp"
+                                                            #line 856 "EbnfParser.hpp"
         }
         break;
       default:
@@ -843,7 +860,7 @@ private:
           consume(19);              // '+'
                                                             #line 147 "EbnfParser.ebnf"
                                                             wrap(new OneOrMore());
-                                                            #line 847 "EbnfParser.hpp"
+                                                            #line 864 "EbnfParser.hpp"
         }
         break;
       }
@@ -868,7 +885,7 @@ private:
         }
                                                             #line 149 "EbnfParser.ebnf"
                                                             currentNode->addChild(new Ref(currentToken().copy()));
-                                                            #line 872 "EbnfParser.hpp"
+                                                            #line 889 "EbnfParser.hpp"
       }
       break;
     case 5:                         // StringLiteral
@@ -876,7 +893,7 @@ private:
         consume(5);                 // StringLiteral
                                                             #line 150 "EbnfParser.ebnf"
                                                             currentNode->addChild(new String(currentToken().copy()));
-                                                            #line 880 "EbnfParser.hpp"
+                                                            #line 897 "EbnfParser.hpp"
       }
       break;
     case 15:                        // '('
@@ -891,7 +908,7 @@ private:
         consume(13);                // '$'
                                                             #line 152 "EbnfParser.ebnf"
                                                             currentNode->addChild(new EndOfFile());
-                                                            #line 895 "EbnfParser.hpp"
+                                                            #line 912 "EbnfParser.hpp"
       }
       break;
     case 7:                         // CharCode
@@ -899,7 +916,7 @@ private:
         consume(7);                 // CharCode
                                                             #line 153 "EbnfParser.ebnf"
                                                             currentNode->addChild(new CharCode(charCodeValue(currentChar() + 1)));
-                                                            #line 903 "EbnfParser.hpp"
+                                                            #line 920 "EbnfParser.hpp"
       }
       break;
     default:
@@ -917,7 +934,7 @@ private:
         consume(2);                 // Name
                                                             #line 155 "EbnfParser.ebnf"
                                                             currentNode->addChild(new Ref(currentToken().copy()));
-                                                            #line 921 "EbnfParser.hpp"
+                                                            #line 938 "EbnfParser.hpp"
         lookahead1W(45);            // Whitespace | Name | StringLiteral | CaretName | EOF | EquivalenceLookAhead |
                                     // '(' | ')' | '*' | '+' | '.' | '/' | '/*' | '<<' | '<?' | '<?ENCORE?>' |
                                     // '<?TOKENS?>' | '>>' | '?' | '|'
@@ -932,7 +949,7 @@ private:
         consume(5);                 // StringLiteral
                                                             #line 157 "EbnfParser.ebnf"
                                                             currentNode->addChild(new String(currentToken().copy()));
-                                                            #line 936 "EbnfParser.hpp"
+                                                            #line 953 "EbnfParser.hpp"
         lookahead1W(45);            // Whitespace | Name | StringLiteral | CaretName | EOF | EquivalenceLookAhead |
                                     // '(' | ')' | '*' | '+' | '.' | '/' | '/*' | '<<' | '<?' | '<?ENCORE?>' |
                                     // '<?TOKENS?>' | '>>' | '?' | '|'
@@ -950,14 +967,14 @@ private:
     consume(6);                     // CaretName
                                                             #line 159 "EbnfParser.ebnf"
                                                             static_cast<NodeWithContext *>(currentNode->lastChild)->context = currentToken().copy(1);
-                                                            #line 954 "EbnfParser.hpp"
+                                                            #line 971 "EbnfParser.hpp"
   }
 
   void parse_CharClass()
   {
                                                             #line 160 "EbnfParser.ebnf"
                                                             bool complement = false;
-                                                            #line 961 "EbnfParser.hpp"
+                                                            #line 978 "EbnfParser.hpp"
     switch (l1)
     {
     case 34:                        // '['
@@ -968,13 +985,13 @@ private:
         consume(35);                // '[^'
                                                             #line 162 "EbnfParser.ebnf"
                                                             complement = true;
-                                                            #line 972 "EbnfParser.hpp"
+                                                            #line 989 "EbnfParser.hpp"
       }
       break;
     }
                                                             #line 163 "EbnfParser.ebnf"
                                                             descend(new CharClass());
-                                                            #line 978 "EbnfParser.hpp"
+                                                            #line 995 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1(19);               // CharCode | Char | CharRange | CharCodeRange
@@ -985,7 +1002,7 @@ private:
           consume(8);               // Char
                                                             #line 164 "EbnfParser.ebnf"
                                                             currentNode->addChild(new Char(*currentChar()));
-                                                            #line 989 "EbnfParser.hpp"
+                                                            #line 1006 "EbnfParser.hpp"
         }
         break;
       case 7:                       // CharCode
@@ -993,7 +1010,7 @@ private:
           consume(7);               // CharCode
                                                             #line 165 "EbnfParser.ebnf"
                                                             currentNode->addChild(new CharCode(charCodeValue(currentChar() + 1)));
-                                                            #line 997 "EbnfParser.hpp"
+                                                            #line 1014 "EbnfParser.hpp"
         }
         break;
       case 9:                       // CharRange
@@ -1001,7 +1018,7 @@ private:
           consume(9);               // CharRange
                                                             #line 166 "EbnfParser.ebnf"
                                                             currentNode->addChild(new CharRange(b0, *currentChar(), *(currentChar() + 2)));
-                                                            #line 1005 "EbnfParser.hpp"
+                                                            #line 1022 "EbnfParser.hpp"
         }
         break;
       default:
@@ -1010,7 +1027,7 @@ private:
                                                             #line 168 "EbnfParser.ebnf"
                                                             int minValue = charCodeValue(currentChar() + 1);
                                                             currentNode->addChild(new CharCodeRange(b0, minValue, charCodeValue(wcschr(currentChar(), L'-') + 2)));
-                                                            #line 1014 "EbnfParser.hpp"
+                                                            #line 1031 "EbnfParser.hpp"
         }
         break;
       }
@@ -1022,14 +1039,14 @@ private:
     }
                                                             #line 171 "EbnfParser.ebnf"
                                                             ascend();
-                                                            #line 1026 "EbnfParser.hpp"
+                                                            #line 1043 "EbnfParser.hpp"
     consume(37);                    // ']'
                                                             #line 173 "EbnfParser.ebnf"
                                                             if (complement)
                                                             {
                                                               currentNode->addChild(new Complement(static_cast<CharClass *>(currentNode->isolateLastChild())));
                                                             }
-                                                            #line 1033 "EbnfParser.hpp"
+                                                            #line 1050 "EbnfParser.hpp"
   }
 
   void parse_Option()
@@ -1063,7 +1080,7 @@ private:
         consume(39);                // 'explicit'
                                                             #line 181 "EbnfParser.ebnf"
                                                             static_cast<Production *>(currentNode->lastChild)->wsExplicit = true;
-                                                            #line 1067 "EbnfParser.hpp"
+                                                            #line 1084 "EbnfParser.hpp"
       }
       break;
     default:
@@ -1073,7 +1090,7 @@ private:
                                                             Production *p = static_cast<Production *>(currentNode->lastChild);
                                                             p->wsExplicit = true;
                                                             setWhitespaceDefinition(p);
-                                                            #line 1077 "EbnfParser.hpp"
+                                                            #line 1094 "EbnfParser.hpp"
       }
       break;
     }
@@ -1094,7 +1111,7 @@ private:
     parse_NameOrString();
                                                             #line 192 "EbnfParser.ebnf"
                                                             Preference *preference = new Preference();
-                                                            #line 1098 "EbnfParser.hpp"
+                                                            #line 1115 "EbnfParser.hpp"
     lookahead1W(16);                // Whitespace | '<<' | '>>'
     switch (l1)
     {
@@ -1103,14 +1120,14 @@ private:
         consume(31);                // '>>'
                                                             #line 193 "EbnfParser.ebnf"
                                                             preference->addLhs(currentNode->isolateLastChild());
-                                                            #line 1107 "EbnfParser.hpp"
+                                                            #line 1124 "EbnfParser.hpp"
         for (;;)
         {
           lookahead1W(10);          // Whitespace | Name | StringLiteral
           parse_NameOrString();
                                                             #line 194 "EbnfParser.ebnf"
                                                             preference->addRhs(currentNode->isolateLastChild());
-                                                            #line 1114 "EbnfParser.hpp"
+                                                            #line 1131 "EbnfParser.hpp"
           lookahead1W(22);          // Whitespace | Name | StringLiteral | EOF | EquivalenceLookAhead | '.' |
                                     // '<?ENCORE?>'
           switch (l1)
@@ -1167,14 +1184,14 @@ private:
         consume(26);                // '<<'
                                                             #line 196 "EbnfParser.ebnf"
                                                             preference->addRhs(currentNode->isolateLastChild());
-                                                            #line 1171 "EbnfParser.hpp"
+                                                            #line 1188 "EbnfParser.hpp"
         for (;;)
         {
           lookahead1W(10);          // Whitespace | Name | StringLiteral
           parse_NameOrString();
                                                             #line 197 "EbnfParser.ebnf"
                                                             preference->addLhs(currentNode->isolateLastChild());
-                                                            #line 1178 "EbnfParser.hpp"
+                                                            #line 1195 "EbnfParser.hpp"
           lookahead1W(22);          // Whitespace | Name | StringLiteral | EOF | EquivalenceLookAhead | '.' |
                                     // '<?ENCORE?>'
           switch (l1)
@@ -1229,7 +1246,7 @@ private:
     }
                                                             #line 199 "EbnfParser.ebnf"
                                                             currentNode->addChild(preference);
-                                                            #line 1233 "EbnfParser.hpp"
+                                                            #line 1250 "EbnfParser.hpp"
   }
 
   void parse_Delimiter()
@@ -1237,7 +1254,7 @@ private:
     consume(2);                     // Name
                                                             #line 200 "EbnfParser.ebnf"
                                                             Delimiter *delimiter = new Delimiter(new Ref(currentToken().copy()));
-                                                            #line 1241 "EbnfParser.hpp"
+                                                            #line 1258 "EbnfParser.hpp"
     lookahead1W(6);                 // Whitespace | '\\'
     consume(36);                    // '\\'
     for (;;)
@@ -1246,7 +1263,7 @@ private:
       parse_NameOrString();
                                                             #line 201 "EbnfParser.ebnf"
                                                             delimiter->addRhs(currentNode->isolateLastChild());
-                                                            #line 1250 "EbnfParser.hpp"
+                                                            #line 1267 "EbnfParser.hpp"
       lookahead1W(22);              // Whitespace | Name | StringLiteral | EOF | EquivalenceLookAhead | '.' |
                                     // '<?ENCORE?>'
       switch (l1)
@@ -1298,7 +1315,7 @@ private:
     }
                                                             #line 202 "EbnfParser.ebnf"
                                                             currentNode->addChild(delimiter);
-                                                            #line 1302 "EbnfParser.hpp"
+                                                            #line 1319 "EbnfParser.hpp"
   }
 
   void parse_Equivalence()
@@ -1306,12 +1323,12 @@ private:
     consume(12);                    // EquivalenceLookAhead
                                                             #line 203 "EbnfParser.ebnf"
                                                             Equivalence *equivalence = new Equivalence();
-                                                            #line 1310 "EbnfParser.hpp"
+                                                            #line 1327 "EbnfParser.hpp"
     lookahead1W(12);                // Whitespace | StringLiteral | '['
     parse_EquivalenceCharRange();
                                                             #line 204 "EbnfParser.ebnf"
                                                             equivalence->setLhs(currentNode->isolateLastChild());
-                                                            #line 1315 "EbnfParser.hpp"
+                                                            #line 1332 "EbnfParser.hpp"
     lookahead1W(5);                 // Whitespace | '=='
     consume(30);                    // '=='
     lookahead1W(12);                // Whitespace | StringLiteral | '['
@@ -1319,7 +1336,7 @@ private:
                                                             #line 207 "EbnfParser.ebnf"
                                                             equivalence->setRhs(currentNode->isolateLastChild());
                                                             currentNode->addChild(equivalence);
-                                                            #line 1323 "EbnfParser.hpp"
+                                                            #line 1340 "EbnfParser.hpp"
   }
 
   void parse_EquivalenceCharRange()
@@ -1331,7 +1348,7 @@ private:
         consume(5);                 // StringLiteral
                                                             #line 211 "EbnfParser.ebnf"
                                                             currentNode->addChild(new String(currentToken().copy()));
-                                                            #line 1335 "EbnfParser.hpp"
+                                                            #line 1352 "EbnfParser.hpp"
       }
       break;
     default:
@@ -1345,7 +1362,7 @@ private:
             consume(8);             // Char
                                                             #line 213 "EbnfParser.ebnf"
                                                             currentNode->addChild(new Char(*currentChar()));
-                                                            #line 1349 "EbnfParser.hpp"
+                                                            #line 1366 "EbnfParser.hpp"
           }
           break;
         case 7:                     // CharCode
@@ -1353,7 +1370,7 @@ private:
             consume(7);             // CharCode
                                                             #line 214 "EbnfParser.ebnf"
                                                             currentNode->addChild(new CharCode(charCodeValue(currentChar() + 1)));
-                                                            #line 1357 "EbnfParser.hpp"
+                                                            #line 1374 "EbnfParser.hpp"
           }
           break;
         case 9:                     // CharRange
@@ -1361,7 +1378,7 @@ private:
             consume(9);             // CharRange
                                                             #line 215 "EbnfParser.ebnf"
                                                             currentNode->addChild(new CharRange(b0, *currentChar(), *(currentChar() + 2)));
-                                                            #line 1365 "EbnfParser.hpp"
+                                                            #line 1382 "EbnfParser.hpp"
           }
           break;
         default:
@@ -1370,7 +1387,7 @@ private:
                                                             #line 217 "EbnfParser.ebnf"
                                                             int minValue = charCodeValue(currentChar() + 1);
                                                             currentNode->addChild(new CharCodeRange(b0, minValue, charCodeValue(wcschr(currentChar(), L'-') + 2)));
-                                                            #line 1374 "EbnfParser.hpp"
+                                                            #line 1391 "EbnfParser.hpp"
           }
           break;
         }
@@ -1386,7 +1403,7 @@ private:
     consume(28);                    // '<?ENCORE?>'
                                                             #line 224 "EbnfParser.ebnf"
                                                             section = EPILOG;
-                                                            #line 1390 "EbnfParser.hpp"
+                                                            #line 1407 "EbnfParser.hpp"
     for (;;)
     {
       lookahead1W(13);              // Whitespace | EOF | '<?'
@@ -1398,7 +1415,7 @@ private:
     }
                                                             #line 225 "EbnfParser.ebnf"
                                                             static_cast<Grammar *>(currentNode)->setEpilog();
-                                                            #line 1402 "EbnfParser.hpp"
+                                                            #line 1419 "EbnfParser.hpp"
   }
 
   void consume(int t)
@@ -1604,11 +1621,37 @@ private:
         }
       }
     }
-    if (size > 0)
+        if (size > 0)
     {
       set[0] = 0;
     }
   }
+
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 255;
+    for (int i = 0; i < 42; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
+    }
+  }
+
 
   static int ec(int t, int s)
   {

@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:07 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 15:33 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q exprBNF.ebnf -lalr 1 -tree -main -nobuilder -csharp -name exprBNF_nobuilder
 
 using System;
@@ -412,6 +412,20 @@ public class exprBNF_nobuilder
     return NONTERMINAL[id];
   }
 
+  public static int[] getExpectedTokenCodes(ParseException e)
+  {
+    int[] expected;
+    if (e.getExpected() < 0)
+    {
+      expected = getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = new int[]{e.getExpected()};
+    }
+    return expected;
+  }
+
   public static String[] getExpectedTokenSet(ParseException e)
   {
     String[] expected;
@@ -429,7 +443,7 @@ public class exprBNF_nobuilder
   public String getErrorMessage(ParseException e)
   {
     String message = e.getMessage();
-    String[] tokenSet = getExpectedTokenSet(e);
+    String[] tokenSet = System.Array.ConvertAll(getExpectedTokenCodes(e), code => TOKEN[code]);
     String found = getOffendingToken(e);
     int size = e.getEnd() - e.getBegin();
     message += (found == null ? "" : ", found " + found)
@@ -677,9 +691,9 @@ public class exprBNF_nobuilder
     return GOTO[(i0 & 3) + GOTO[i0 >> 2]];
   }
 
-  private static String[] getTokenSet(int tokenSetId)
+  private static int[] getTokenSetCodes(int tokenSetId)
   {
-    List<String> expected = new List<String>();
+    List<int> expected = new List<int>();
     int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 7;
     for (int i = 0; i < 10; i += 32)
     {
@@ -690,11 +704,22 @@ public class exprBNF_nobuilder
       {
         if ((f & 1) != 0)
         {
-          expected.Add(TOKEN[j]);
+          expected.Add(j);
         }
       }
     }
     return expected.ToArray();
+  }
+
+  private static String[] getTokenSet(int tokenSetId)
+  {
+    int[] codes = getTokenSetCodes(tokenSetId);
+    String[] names = new String[codes.Length];
+    for (int i = 0; i < codes.Length; ++i)
+    {
+      names[i] = TOKEN[codes[i]];
+    }
+    return names;
   }
 
   private static readonly int[] MAP0 =

@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: RExParser.ebnf -lalr 1 -cpp -char -a rex
 
 #ifndef REXPARSER_HPP
@@ -97,6 +97,23 @@ public:
   static const char *getOffendingToken(ParseException e)
   {
     return e.getOffending() < 0 ? 0 : TOKEN[e.getOffending()];
+  }
+
+  static void getExpectedTokenCodes(const ParseException &e, int *set, int size)
+  {
+    if (e.expected < 0)
+    {
+      getTokenSetCodes(- e.state, set, size);
+    }
+    else if (size == 1)
+    {
+      set[0] = -1;
+    }
+    else if (size > 1)
+    {
+      set[0] = e.expected;
+      set[1] = -1;
+    }
   }
 
   static void getExpectedTokenSet(const ParseException &e, const char **set, int size)
@@ -284,175 +301,175 @@ private:
       {
                                                             #line 29 "RExParser.ebnf"
                                                             rbegin();
-                                                            #line 288 "RExParser.hpp"
+                                                            #line 305 "RExParser.hpp"
       }
       break;
     case 1:
       {
                                                             #line 30 "RExParser.ebnf"
                                                             finish();
-                                                            #line 295 "RExParser.hpp"
+                                                            #line 312 "RExParser.hpp"
       }
       break;
     case 2:
       {
                                                             #line 41 "RExParser.ebnf"
                                                             setnt(0);
-                                                            #line 302 "RExParser.hpp"
+                                                            #line 319 "RExParser.hpp"
       }
       break;
     case 3:
       {
                                                             #line 45 "RExParser.ebnf"
                                                             setnt(1);
-                                                            #line 309 "RExParser.hpp"
+                                                            #line 326 "RExParser.hpp"
       }
       break;
     case 4:
       {
                                                             #line 50 "RExParser.ebnf"
                                                             assngr();
-                                                            #line 316 "RExParser.hpp"
+                                                            #line 333 "RExParser.hpp"
       }
       break;
     case 5:
       {
                                                             #line 51 "RExParser.ebnf"
                                                             assignTokenId(getInteger());
-                                                            #line 323 "RExParser.hpp"
+                                                            #line 340 "RExParser.hpp"
       }
       break;
     case 6:
       {
                                                             #line 52 "RExParser.ebnf"
                                                             assact();
-                                                            #line 330 "RExParser.hpp"
+                                                            #line 347 "RExParser.hpp"
       }
       break;
     case 7:
       {
                                                             #line 54 "RExParser.ebnf"
                                                             exopen();
-                                                            #line 337 "RExParser.hpp"
+                                                            #line 354 "RExParser.hpp"
       }
       break;
     case 8:
       {
                                                             #line 55 "RExParser.ebnf"
                                                             exclos();
-                                                            #line 344 "RExParser.hpp"
+                                                            #line 361 "RExParser.hpp"
       }
       break;
     case 9:
       {
                                                             #line 60 "RExParser.ebnf"
                                                             define(slash);
-                                                            #line 351 "RExParser.hpp"
+                                                            #line 368 "RExParser.hpp"
       }
       break;
     case 10:
       {
                                                             #line 67 "RExParser.ebnf"
                                                             createExclusion();
-                                                            #line 358 "RExParser.hpp"
+                                                            #line 375 "RExParser.hpp"
       }
       break;
     case 11:
       {
                                                             #line 71 "RExParser.ebnf"
                                                             syclos(none);
-                                                            #line 365 "RExParser.hpp"
+                                                            #line 382 "RExParser.hpp"
       }
       break;
     case 12:
       {
                                                             #line 72 "RExParser.ebnf"
                                                             syclos(closure);
-                                                            #line 372 "RExParser.hpp"
+                                                            #line 389 "RExParser.hpp"
       }
       break;
     case 13:
       {
                                                             #line 73 "RExParser.ebnf"
                                                             syclos(positiveclosure);
-                                                            #line 379 "RExParser.hpp"
+                                                            #line 396 "RExParser.hpp"
       }
       break;
     case 14:
       {
                                                             #line 74 "RExParser.ebnf"
                                                             syclos(optional);
-                                                            #line 386 "RExParser.hpp"
+                                                            #line 403 "RExParser.hpp"
       }
       break;
     case 15:
       {
                                                             #line 76 "RExParser.ebnf"
                                                             maxquantity = minquantity; syclos(quantity);
-                                                            #line 393 "RExParser.hpp"
+                                                            #line 410 "RExParser.hpp"
       }
       break;
     case 16:
       {
                                                             #line 77 "RExParser.ebnf"
                                                             maxquantity = -1; syclos(quantity);
-                                                            #line 400 "RExParser.hpp"
+                                                            #line 417 "RExParser.hpp"
       }
       break;
     case 17:
       {
                                                             #line 78 "RExParser.ebnf"
                                                             syclos(quantity);
-                                                            #line 407 "RExParser.hpp"
+                                                            #line 424 "RExParser.hpp"
       }
       break;
     case 18:
       {
                                                             #line 79 "RExParser.ebnf"
                                                             minquantity = getInteger();
-                                                            #line 414 "RExParser.hpp"
+                                                            #line 431 "RExParser.hpp"
       }
       break;
     case 19:
       {
                                                             #line 80 "RExParser.ebnf"
                                                             maxquantity = getInteger();
-                                                            #line 421 "RExParser.hpp"
+                                                            #line 438 "RExParser.hpp"
       }
       break;
     case 20:
       {
                                                             #line 81 "RExParser.ebnf"
                                                             define(nonterminal);
-                                                            #line 428 "RExParser.hpp"
+                                                            #line 445 "RExParser.hpp"
       }
       break;
     case 21:
       {
                                                             #line 83 "RExParser.ebnf"
                                                             define(charstring);
-                                                            #line 435 "RExParser.hpp"
+                                                            #line 452 "RExParser.hpp"
       }
       break;
     case 22:
       {
                                                             #line 84 "RExParser.ebnf"
                                                             define(charset);
-                                                            #line 442 "RExParser.hpp"
+                                                            #line 459 "RExParser.hpp"
       }
       break;
     case 23:
       {
                                                             #line 86 "RExParser.ebnf"
                                                             define(dollar);
-                                                            #line 449 "RExParser.hpp"
+                                                            #line 466 "RExParser.hpp"
       }
       break;
     case 24:
       {
                                                             #line 87 "RExParser.ebnf"
                                                             define(compound);
-                                                            #line 456 "RExParser.hpp"
+                                                            #line 473 "RExParser.hpp"
       }
       break;
     case 25:
@@ -463,28 +480,28 @@ private:
                                                              lastchar = currentchar;
                                                                          addRange();
                                                                           chclos(1);
-                                                            #line 467 "RExParser.hpp"
+                                                            #line 484 "RExParser.hpp"
       }
       break;
     case 26:
       {
                                                             #line 94 "RExParser.ebnf"
                                                             chclos(1);
-                                                            #line 474 "RExParser.hpp"
+                                                            #line 491 "RExParser.hpp"
       }
       break;
     case 27:
       {
                                                             #line 96 "RExParser.ebnf"
                                                             chclos(-1);
-                                                            #line 481 "RExParser.hpp"
+                                                            #line 498 "RExParser.hpp"
       }
       break;
     case 28:
       {
                                                             #line 99 "RExParser.ebnf"
                                                             addRange();
-                                                            #line 488 "RExParser.hpp"
+                                                            #line 505 "RExParser.hpp"
       }
       break;
     case 29:
@@ -492,14 +509,14 @@ private:
                                                             #line 104 "RExParser.ebnf"
                                                             firstchar = currentchar;
                                                             lastchar = currentchar;
-                                                            #line 496 "RExParser.hpp"
+                                                            #line 513 "RExParser.hpp"
       }
       break;
     case 30:
       {
                                                             #line 107 "RExParser.ebnf"
                                                             lastchar = currentchar;
-                                                            #line 503 "RExParser.hpp"
+                                                            #line 520 "RExParser.hpp"
       }
       break;
     case 31:
@@ -507,196 +524,196 @@ private:
                                                             #line 109 "RExParser.ebnf"
                                                             CString token = getToken();
                                                             currentchar = Decoder::decode_utf8_char(token.c_str() + 1);
-                                                            #line 511 "RExParser.hpp"
+                                                            #line 528 "RExParser.hpp"
       }
       break;
     case 32:
       {
                                                             #line 111 "RExParser.ebnf"
                                                             currentchar = getInteger();
-                                                            #line 518 "RExParser.hpp"
+                                                            #line 535 "RExParser.hpp"
       }
       break;
     case 33:
       {
                                                             #line 130 "RExParser.ebnf"
                                                             grammar=true;
-                                                            #line 525 "RExParser.hpp"
+                                                            #line 542 "RExParser.hpp"
       }
       break;
     case 34:
       {
                                                             #line 131 "RExParser.ebnf"
                                                             grammar=false;
-                                                            #line 532 "RExParser.hpp"
+                                                            #line 549 "RExParser.hpp"
       }
       break;
     case 35:
       {
                                                             #line 132 "RExParser.ebnf"
                                                             symbols=true;
-                                                            #line 539 "RExParser.hpp"
+                                                            #line 556 "RExParser.hpp"
       }
       break;
     case 36:
       {
                                                             #line 133 "RExParser.ebnf"
                                                             symbols=false;
-                                                            #line 546 "RExParser.hpp"
+                                                            #line 563 "RExParser.hpp"
       }
       break;
     case 37:
       {
                                                             #line 134 "RExParser.ebnf"
                                                             showNfa=true;
-                                                            #line 553 "RExParser.hpp"
+                                                            #line 570 "RExParser.hpp"
       }
       break;
     case 38:
       {
                                                             #line 135 "RExParser.ebnf"
                                                             showNfa=false;
-                                                            #line 560 "RExParser.hpp"
+                                                            #line 577 "RExParser.hpp"
       }
       break;
     case 39:
       {
                                                             #line 136 "RExParser.ebnf"
                                                             showDfa=true;
-                                                            #line 567 "RExParser.hpp"
+                                                            #line 584 "RExParser.hpp"
       }
       break;
     case 40:
       {
                                                             #line 137 "RExParser.ebnf"
                                                             showDfa=false;
-                                                            #line 574 "RExParser.hpp"
+                                                            #line 591 "RExParser.hpp"
       }
       break;
     case 41:
       {
                                                             #line 138 "RExParser.ebnf"
                                                             targetLanguage = C;
-                                                            #line 581 "RExParser.hpp"
+                                                            #line 598 "RExParser.hpp"
       }
       break;
     case 42:
       {
                                                             #line 139 "RExParser.ebnf"
                                                             targetLanguage = CPP;
-                                                            #line 588 "RExParser.hpp"
+                                                            #line 605 "RExParser.hpp"
       }
       break;
     case 43:
       {
                                                             #line 140 "RExParser.ebnf"
                                                             targetLanguage = CSHARP;
-                                                            #line 595 "RExParser.hpp"
+                                                            #line 612 "RExParser.hpp"
       }
       break;
     case 44:
       {
                                                             #line 141 "RExParser.ebnf"
                                                             targetLanguage = REX;
-                                                            #line 602 "RExParser.hpp"
+                                                            #line 619 "RExParser.hpp"
       }
       break;
     case 45:
       {
                                                             #line 142 "RExParser.ebnf"
                                                             targetLanguage = GO;
-                                                            #line 609 "RExParser.hpp"
+                                                            #line 626 "RExParser.hpp"
       }
       break;
     case 46:
       {
                                                             #line 143 "RExParser.ebnf"
                                                             targetLanguage = PYTHON;
-                                                            #line 616 "RExParser.hpp"
+                                                            #line 633 "RExParser.hpp"
       }
       break;
     case 47:
       {
                                                             #line 144 "RExParser.ebnf"
                                                             targetLanguage = HAXE;
-                                                            #line 623 "RExParser.hpp"
+                                                            #line 640 "RExParser.hpp"
       }
       break;
     case 48:
       {
                                                             #line 145 "RExParser.ebnf"
                                                             targetLanguage = JAVA;
-                                                            #line 630 "RExParser.hpp"
+                                                            #line 647 "RExParser.hpp"
       }
       break;
     case 49:
       {
                                                             #line 146 "RExParser.ebnf"
                                                             targetLanguage = JAVASCRIPT;
-                                                            #line 637 "RExParser.hpp"
+                                                            #line 654 "RExParser.hpp"
       }
       break;
     case 50:
       {
                                                             #line 147 "RExParser.ebnf"
                                                             targetLanguage = TYPESCRIPT;
-                                                            #line 644 "RExParser.hpp"
+                                                            #line 661 "RExParser.hpp"
       }
       break;
     case 51:
       {
                                                             #line 148 "RExParser.ebnf"
                                                             targetLanguage = SCALA;
-                                                            #line 651 "RExParser.hpp"
+                                                            #line 668 "RExParser.hpp"
       }
       break;
     case 52:
       {
                                                             #line 149 "RExParser.ebnf"
                                                             targetLanguage = XQUERY;
-                                                            #line 658 "RExParser.hpp"
+                                                            #line 675 "RExParser.hpp"
       }
       break;
     case 53:
       {
                                                             #line 150 "RExParser.ebnf"
                                                             targetLanguage = XSLT;
-                                                            #line 665 "RExParser.hpp"
+                                                            #line 682 "RExParser.hpp"
       }
       break;
     case 54:
       {
                                                             #line 151 "RExParser.ebnf"
                                                             append = true;
-                                                            #line 672 "RExParser.hpp"
+                                                            #line 689 "RExParser.hpp"
       }
       break;
     case 55:
       {
                                                             #line 152 "RExParser.ebnf"
                                                             append = false;
-                                                            #line 679 "RExParser.hpp"
+                                                            #line 696 "RExParser.hpp"
       }
       break;
     case 56:
       {
                                                             #line 153 "RExParser.ebnf"
                                                             targetFile = getString();
-                                                            #line 686 "RExParser.hpp"
+                                                            #line 703 "RExParser.hpp"
       }
       break;
     case 57:
       {
                                                             #line 154 "RExParser.ebnf"
                                                             prefix = getString();
-                                                            #line 693 "RExParser.hpp"
+                                                            #line 710 "RExParser.hpp"
       }
       break;
     case 58:
       {
                                                             #line 155 "RExParser.ebnf"
                                                             suffix = getString();
-                                                            #line 700 "RExParser.hpp"
+                                                            #line 717 "RExParser.hpp"
       }
       break;
     case 59:
@@ -704,7 +721,7 @@ private:
                                                             #line 156 "RExParser.ebnf"
                                                             stringPrefix = getString();
                                                             stringPrefixDefined = true;
-                                                            #line 708 "RExParser.hpp"
+                                                            #line 725 "RExParser.hpp"
       }
       break;
     case 60:
@@ -712,238 +729,238 @@ private:
                                                             #line 158 "RExParser.ebnf"
                                                             stringSuffix = getString();
                                                             stringSuffixDefined = true;
-                                                            #line 716 "RExParser.hpp"
+                                                            #line 733 "RExParser.hpp"
       }
       break;
     case 61:
       {
                                                             #line 161 "RExParser.ebnf"
                                                             tokenDescriptors.setTokenPrefix(getString());
-                                                            #line 723 "RExParser.hpp"
+                                                            #line 740 "RExParser.hpp"
       }
       break;
     case 62:
       {
                                                             #line 162 "RExParser.ebnf"
                                                             stringType = getString();
-                                                            #line 730 "RExParser.hpp"
+                                                            #line 747 "RExParser.hpp"
       }
       break;
     case 63:
       {
                                                             #line 163 "RExParser.ebnf"
                                                             tokenTableName = getString();
-                                                            #line 737 "RExParser.hpp"
+                                                            #line 754 "RExParser.hpp"
       }
       break;
     case 64:
       {
                                                             #line 164 "RExParser.ebnf"
                                                             tableName = getString();
-                                                            #line 744 "RExParser.hpp"
+                                                            #line 761 "RExParser.hpp"
       }
       break;
     case 65:
       {
                                                             #line 165 "RExParser.ebnf"
                                                             packageName = getString();
-                                                            #line 751 "RExParser.hpp"
+                                                            #line 768 "RExParser.hpp"
       }
       break;
     case 66:
       {
                                                             #line 166 "RExParser.ebnf"
                                                             className = getString();
-                                                            #line 758 "RExParser.hpp"
+                                                            #line 775 "RExParser.hpp"
       }
       break;
     case 67:
       {
                                                             #line 167 "RExParser.ebnf"
                                                             abbreviations=true;
-                                                            #line 765 "RExParser.hpp"
+                                                            #line 782 "RExParser.hpp"
       }
       break;
     case 68:
       {
                                                             #line 168 "RExParser.ebnf"
                                                             abbreviations=false;
-                                                            #line 772 "RExParser.hpp"
+                                                            #line 789 "RExParser.hpp"
       }
       break;
     case 69:
       {
                                                             #line 169 "RExParser.ebnf"
                                                             ambiguities=true;
-                                                            #line 779 "RExParser.hpp"
+                                                            #line 796 "RExParser.hpp"
       }
       break;
     case 70:
       {
                                                             #line 170 "RExParser.ebnf"
                                                             ambiguities=false;
-                                                            #line 786 "RExParser.hpp"
+                                                            #line 803 "RExParser.hpp"
       }
       break;
     case 71:
       {
                                                             #line 171 "RExParser.ebnf"
                                                             full=true;
-                                                            #line 793 "RExParser.hpp"
+                                                            #line 810 "RExParser.hpp"
       }
       break;
     case 72:
       {
                                                             #line 172 "RExParser.ebnf"
                                                             classify=true;
-                                                            #line 800 "RExParser.hpp"
+                                                            #line 817 "RExParser.hpp"
       }
       break;
     case 73:
       {
                                                             #line 173 "RExParser.ebnf"
                                                             classify=false;
-                                                            #line 807 "RExParser.hpp"
+                                                            #line 824 "RExParser.hpp"
       }
       break;
     case 74:
       {
                                                             #line 174 "RExParser.ebnf"
                                                             minimize=true;
-                                                            #line 814 "RExParser.hpp"
+                                                            #line 831 "RExParser.hpp"
       }
       break;
     case 75:
       {
                                                             #line 175 "RExParser.ebnf"
                                                             minimize=false;
-                                                            #line 821 "RExParser.hpp"
+                                                            #line 838 "RExParser.hpp"
       }
       break;
     case 76:
       {
                                                             #line 176 "RExParser.ebnf"
                                                             selfTest=true;
-                                                            #line 828 "RExParser.hpp"
+                                                            #line 845 "RExParser.hpp"
       }
       break;
     case 77:
       {
                                                             #line 177 "RExParser.ebnf"
                                                             selfTest=false;
-                                                            #line 835 "RExParser.hpp"
+                                                            #line 852 "RExParser.hpp"
       }
       break;
     case 78:
       {
                                                             #line 178 "RExParser.ebnf"
                                                             trace=true;
-                                                            #line 842 "RExParser.hpp"
+                                                            #line 859 "RExParser.hpp"
       }
       break;
     case 79:
       {
                                                             #line 179 "RExParser.ebnf"
                                                             trace=false;
-                                                            #line 849 "RExParser.hpp"
+                                                            #line 866 "RExParser.hpp"
       }
       break;
     case 80:
       {
                                                             #line 180 "RExParser.ebnf"
                                                             faster=true;
-                                                            #line 856 "RExParser.hpp"
+                                                            #line 873 "RExParser.hpp"
       }
       break;
     case 81:
       {
                                                             #line 181 "RExParser.ebnf"
                                                             smaller=true;
-                                                            #line 863 "RExParser.hpp"
+                                                            #line 880 "RExParser.hpp"
       }
       break;
     case 82:
       {
                                                             #line 182 "RExParser.ebnf"
                                                             tree=true;
-                                                            #line 870 "RExParser.hpp"
+                                                            #line 887 "RExParser.hpp"
       }
       break;
     case 83:
       {
                                                             #line 183 "RExParser.ebnf"
                                                             tree=false;
-                                                            #line 877 "RExParser.hpp"
+                                                            #line 894 "RExParser.hpp"
       }
       break;
     case 84:
       {
                                                             #line 184 "RExParser.ebnf"
                                                             nolexer=false;
-                                                            #line 884 "RExParser.hpp"
+                                                            #line 901 "RExParser.hpp"
       }
       break;
     case 85:
       {
                                                             #line 185 "RExParser.ebnf"
                                                             nolexer=true;
-                                                            #line 891 "RExParser.hpp"
+                                                            #line 908 "RExParser.hpp"
       }
       break;
     case 86:
       {
                                                             #line 186 "RExParser.ebnf"
                                                             codepoints=true;
-                                                            #line 898 "RExParser.hpp"
+                                                            #line 915 "RExParser.hpp"
       }
       break;
     case 87:
       {
                                                             #line 187 "RExParser.ebnf"
                                                             codepoints=false;
-                                                            #line 905 "RExParser.hpp"
+                                                            #line 922 "RExParser.hpp"
       }
       break;
     case 88:
       {
                                                             #line 188 "RExParser.ebnf"
                                                             setCaseSensitive(true);
-                                                            #line 912 "RExParser.hpp"
+                                                            #line 929 "RExParser.hpp"
       }
       break;
     case 89:
       {
                                                             #line 189 "RExParser.ebnf"
                                                             setCaseSensitive(false);
-                                                            #line 919 "RExParser.hpp"
+                                                            #line 936 "RExParser.hpp"
       }
       break;
     case 90:
       {
                                                             #line 190 "RExParser.ebnf"
                                                             compression = getInteger();
-                                                            #line 926 "RExParser.hpp"
+                                                            #line 943 "RExParser.hpp"
       }
       break;
     case 91:
       {
                                                             #line 192 "RExParser.ebnf"
                                                             tokenDescriptors.setErrorCode(getInteger());
-                                                            #line 933 "RExParser.hpp"
+                                                            #line 950 "RExParser.hpp"
       }
       break;
     case 92:
       {
                                                             #line 194 "RExParser.ebnf"
                                                             newentry();
-                                                            #line 940 "RExParser.hpp"
+                                                            #line 957 "RExParser.hpp"
       }
       break;
     case 93:
       {
                                                             #line 198 "RExParser.ebnf"
                                                             collectentry(tokenref); tokenref = 0;
-                                                            #line 947 "RExParser.hpp"
+                                                            #line 964 "RExParser.hpp"
       }
       break;
     case 94:
@@ -951,28 +968,28 @@ private:
                                                             #line 200 "RExParser.ebnf"
                                                             currenttoken = getInteger();
                                                             tokenref = ref(tokencode, true);
-                                                            #line 955 "RExParser.hpp"
+                                                            #line 972 "RExParser.hpp"
       }
       break;
     case 95:
       {
                                                             #line 202 "RExParser.ebnf"
                                                             tokenref = ref(tokenname, true);
-                                                            #line 962 "RExParser.hpp"
+                                                            #line 979 "RExParser.hpp"
       }
       break;
     case 96:
       {
                                                             #line 205 "RExParser.ebnf"
                                                             preference(preferred, tokenref); tokenref = 0;
-                                                            #line 969 "RExParser.hpp"
+                                                            #line 986 "RExParser.hpp"
       }
       break;
     case 97:
       {
                                                             #line 206 "RExParser.ebnf"
                                                             preferred = tokenref;
-                                                            #line 976 "RExParser.hpp"
+                                                            #line 993 "RExParser.hpp"
       }
       break;
     case 98:
@@ -980,21 +997,21 @@ private:
                                                             #line 208 "RExParser.ebnf"
                                                             currenttoken = getInteger();
                                                             tokenref = ref(tokencode, false);
-                                                            #line 984 "RExParser.hpp"
+                                                            #line 1001 "RExParser.hpp"
       }
       break;
     case 99:
       {
                                                             #line 210 "RExParser.ebnf"
                                                             tokenref = ref(tokenname, false);
-                                                            #line 991 "RExParser.hpp"
+                                                            #line 1008 "RExParser.hpp"
       }
       break;
     case 100:
       {
                                                             #line 214 "RExParser.ebnf"
                                                             delimited(delimiter, tokenref); tokenref = 0;
-                                                            #line 998 "RExParser.hpp"
+                                                            #line 1015 "RExParser.hpp"
       }
       break;
     case 101:
@@ -1002,21 +1019,21 @@ private:
                                                             #line 215 "RExParser.ebnf"
                                                             CString token = getToken();
                                                             delimiter = symbolTable->insertSymbol(token.c_str(), token.size());
-                                                            #line 1006 "RExParser.hpp"
+                                                            #line 1023 "RExParser.hpp"
       }
       break;
     case 102:
       {
                                                             #line 219 "RExParser.ebnf"
                                                             firstcharLhs = firstchar; lastcharLhs = lastchar;
-                                                            #line 1013 "RExParser.hpp"
+                                                            #line 1030 "RExParser.hpp"
       }
       break;
     case 103:
       {
                                                             #line 220 "RExParser.ebnf"
                                                             equivalence();
-                                                            #line 1020 "RExParser.hpp"
+                                                            #line 1037 "RExParser.hpp"
       }
       break;
     default:
@@ -1203,11 +1220,37 @@ private:
         }
       }
     }
-    if (size > 0)
+        if (size > 0)
     {
       set[0] = 0;
     }
   }
+
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 511;
+    for (int i = 0; i < 93; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
+    }
+  }
+
 
   static int ec(int t, int s)
   {

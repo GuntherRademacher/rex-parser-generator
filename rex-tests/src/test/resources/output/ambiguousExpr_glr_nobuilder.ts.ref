@@ -1,4 +1,4 @@
-// This file was generated on Thu Nov 19, 2026 22:30 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 15:33 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q ambiguousExpr.ebnf -glalr 1 -ambiguity minimal -tree -nobuilder -typescript -name ambiguousExpr_glr_nobuilder
 
 export namespace ambiguousExpr_glr_nobuilder
@@ -84,6 +84,20 @@ export namespace ambiguousExpr_glr_nobuilder
     public static getNonterminalName(id: number): string
     {
       return Parser.NONTERMINAL[id];
+    }
+
+    getExpectedTokenCodes(e: ParseException)
+    {
+      var expected: number[];
+      if (e.getExpected() < 0)
+      {
+        expected = Parser.getTokenSetCodes(- e.getState());
+      }
+      else
+      {
+        expected = [e.getExpected()];
+      }
+      return expected;
     }
 
     getExpectedTokenSet(e: ParseException)
@@ -217,9 +231,9 @@ export namespace ambiguousExpr_glr_nobuilder
       return Parser.GOTO[(i0 & 1) + Parser.GOTO[i0 >> 1]];
     }
 
-    private static getTokenSet(tokenSetId: number)
+    private static getTokenSetCodes(tokenSetId: number): number[]
     {
-      var set: string[] = [];
+      var set: number[] = [];
       var s = tokenSetId < 0 ? - tokenSetId : Parser.INITIAL[tokenSetId] & 3;
       for (var i = 0; i < 5; i += 32)
       {
@@ -230,11 +244,16 @@ export namespace ambiguousExpr_glr_nobuilder
         {
           if ((f & 1) != 0)
           {
-            set.push(Parser.TOKEN[j]);
+            set.push(j);
           }
         }
       }
       return set;
+    }
+
+    private static getTokenSet(tokenSetId: number)
+    {
+      return Parser.getTokenSetCodes(tokenSetId).map(code => Parser.TOKEN[code]);
     }
 
     public static MAP0: number[] =

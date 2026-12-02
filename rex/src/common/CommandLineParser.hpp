@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CommandLineParser.ebnf -ll 1 -cpp -char -a rex
 
 #ifndef COMMANDLINEPARSER_HPP
@@ -173,6 +173,23 @@ public:
     return e.getOffending() < 0 ? 0 : TOKEN[e.getOffending()];
   }
 
+  static void getExpectedTokenCodes(const ParseException &e, int *set, int size)
+  {
+    if (e.expected < 0)
+    {
+      getTokenSetCodes(- e.state, set, size);
+    }
+    else if (size == 1)
+    {
+      set[0] = -1;
+    }
+    else if (size > 1)
+    {
+      set[0] = e.expected;
+      set[1] = -1;
+    }
+  }
+
   static void getExpectedTokenSet(const ParseException &e, const char **set, int size)
   {
     if (e.expected < 0)
@@ -276,7 +293,7 @@ public:
           consume(2);               // NONQUOTED
                                                             #line 103 "CommandLineParser.ebnf"
                                                             append(b0, e0);
-                                                            #line 280 "CommandLineParser.hpp"
+                                                            #line 297 "CommandLineParser.hpp"
         }
         break;
       default:
@@ -284,7 +301,7 @@ public:
           consume(3);               // QUOTED
                                                             #line 104 "CommandLineParser.ebnf"
                                                             append(b0 + 1, e0 - 1);
-                                                            #line 288 "CommandLineParser.hpp"
+                                                            #line 305 "CommandLineParser.hpp"
         }
         break;
       }
@@ -447,11 +464,37 @@ private:
         }
       }
     }
-    if (size > 0)
+        if (size > 0)
     {
       set[0] = 0;
     }
   }
+
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 15;
+    for (int i = 0; i < 5; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
+    }
+  }
+
 
   static int ec(int t, int s)
   {
@@ -521,7 +564,7 @@ const char *CommandLineParser::TOKEN[] =
 
                                                             #line 119 "CommandLineParser.ebnf"
                                                             /* hi there */
-                                                            #line 525 "CommandLineParser.hpp"
+                                                            #line 568 "CommandLineParser.hpp"
 #endif
 
 // End

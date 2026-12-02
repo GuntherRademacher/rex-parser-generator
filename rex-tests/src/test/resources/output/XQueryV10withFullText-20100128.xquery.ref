@@ -1,6 +1,6 @@
 xquery version "1.0" encoding "UTF-8";
 
-(: This file was generated on Mon Sep 21, 2026 21:13 (UTC+02) by REx v6.3-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net> :)
+(: This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net> :)
 (: REx command line: -q XQueryV10withFullText-20100128.ebnf -xquery -main -tree :)
 
 declare namespace p="XQueryV10withFullText-20100128";

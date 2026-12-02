@@ -379,7 +379,7 @@ func GetTokenSet(tokenSetId int) []string {~                  }
                                                               {
 ~
 @staticmethod
-def getTokenSet(tokenSetId):~                                 }
+def getTokenSetCodes(tokenSetId):~                            }
                                                               if (! variable("nolexer").boolean())
                                                               {
 ~
@@ -407,12 +407,18 @@ def getTokenSet(tokenSetId):~                                 }
 ~
     while f != 0:
       if (f & 1) != 0:
-        tokenSet.append(~                                     print(variable("classname").string());
-                        ~.TOKEN[j])
+        tokenSet.append(j)
         size += 1
       j += 1
       f = (f >> 1) & 0x7fffffff
-  return tokenSet~                                            generateData();
+  return tokenSet
+
+@staticmethod
+def getTokenSet(tokenSetId):
+  return [~                                                   print(variable("classname").string());
+          ~.TOKEN[code] for code in ~                         print(variable("classname").string());
+                                    ~.getTokenSetCodes(tokenSetId)]~
+                                                              generateData();
                                                               indent--;
                                                               if (! variable("embedded").boolean())
                                                               {

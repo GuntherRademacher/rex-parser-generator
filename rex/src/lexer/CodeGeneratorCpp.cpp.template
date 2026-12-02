@@ -589,6 +589,34 @@
     }
   }
 
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & ~
+                                                              print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
+                                                                  ~;
+    for (int i = 0; i < ~                                     print(variable("t1").size);
+                        ~; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
+    }
+  }
+
   static int ec(int t, int s)
   {
     int i0 = t * ~                                            print(variable("transitionStateCount").integer());

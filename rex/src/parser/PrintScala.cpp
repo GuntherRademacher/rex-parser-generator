@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: PrintScala.cpp.template
                                                             #line 1 "PrintScala.cpp.template"
                                                             #include "../common/Memory.hpp"
@@ -1730,6 +1730,15 @@
                                                               }
                                                             #line 1732 "PrintScala.cpp"
   append(L"\n");
+  append(L"  def getExpectedTokenCodes(e: ParseException) = {\n");
+  append(L"    if (e.expected < 0) {\n");
+  append(L"      getTokenSetCodes(- e.state)\n");
+  append(L"    }\n");
+  append(L"    else {\n");
+  append(L"      Array(e.expected)\n");
+  append(L"    }\n");
+  append(L"  }\n");
+  append(L"\n");
   append(L"  def getExpectedTokenSet(e: ParseException) = {\n");
   append(L"    if (e.expected < 0) {\n");
   append(L"      getTokenSet(- e.state)\n");
@@ -1738,10 +1747,10 @@
   append(L"      Array(TOKEN(e.expected))\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 1078 "PrintScala.cpp.template"
+                                                            #line 1087 "PrintScala.cpp.template"
                                                               if (noLexer)
                                                               {
-                                                            #line 1745 "PrintScala.cpp"
+                                                            #line 1754 "PrintScala.cpp"
   append(L"\n");
   append(L"  class Token(var code = 0, var begin = 0, var end = 0) {\n");
   append(L"  }\n");
@@ -1750,13 +1759,13 @@
   append(L"    def reset(input: String): Unit\n");
   append(L"    def matcher(tokenset: Int, token: Token)\n");
   append(L"  }\n");
-                                                            #line 1088 "PrintScala.cpp.template"
+                                                            #line 1097 "PrintScala.cpp.template"
                                                               }
                                                               if (tree)
                                                               {
                                                                 if (emitsEventHandler())
                                                                 {
-                                                            #line 1760 "PrintScala.cpp"
+                                                            #line 1769 "PrintScala.cpp"
   append(L"\n");
   append(L"  trait EventHandler {\n");
   append(L"    def reset(string: String): Unit\n");
@@ -1765,11 +1774,11 @@
   append(L"    def terminal(id: Int, begin: Int, end: Int): Unit\n");
   append(L"    def whitespace(begin: Int, end: Int): Unit\n");
   append(L"  }\n");
-                                                            #line 1101 "PrintScala.cpp.template"
+                                                            #line 1110 "PrintScala.cpp.template"
                                                                 }
                                                                 if (emitsTopDownTreeBuilder())
                                                                 {
-                                                            #line 1773 "PrintScala.cpp"
+                                                            #line 1782 "PrintScala.cpp"
   append(L"\n");
   append(L"  class TopDownTreeBuilder extends EventHandler {\n");
   append(L"    private var input: String = null\n");
@@ -1813,11 +1822,11 @@
   append(L"      stack(0).send(e)\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 1147 "PrintScala.cpp.template"
+                                                            #line 1156 "PrintScala.cpp.template"
                                                                 }
                                                                 if (emitsTreeNodes())
                                                                 {
-                                                            #line 1821 "PrintScala.cpp"
+                                                            #line 1830 "PrintScala.cpp"
   append(L"\n");
   append(L"  abstract class Symbol(i: Int, b: Int, e: Int) {\n");
   append(L"    var id = i\n");
@@ -1844,13 +1853,13 @@
   append(L"\n");
   append(L"    override def getName: String = {\n");
   append(L"      ");
-                                                            #line 1175 "PrintScala.cpp.template"
+                                                            #line 1184 "PrintScala.cpp.template"
                                                                   printSyntheticNamePrefix();
-                                                            #line 1850 "PrintScala.cpp"
+                                                            #line 1859 "PrintScala.cpp"
   append(L"NONTERMINAL(id)");
-                                                            #line 1176 "PrintScala.cpp.template"
+                                                            #line 1185 "PrintScala.cpp.template"
                                                                   printSyntheticNameSuffix();
-                                                            #line 1854 "PrintScala.cpp"
+                                                            #line 1863 "PrintScala.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"\n");
@@ -1866,33 +1875,33 @@
   append(L"      e.endNonterminal(id, end)\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 1192 "PrintScala.cpp.template"
+                                                            #line 1201 "PrintScala.cpp.template"
                                                                 }
                                                                 if (isLrParser)
                                                                 {
-                                                            #line 1874 "PrintScala.cpp"
+                                                            #line 1883 "PrintScala.cpp"
   append(L"\n");
   append(L"  trait BottomUpEventHandler {\n");
   append(L"    def reset(string: String): Unit\n");
   append(L"    def nonterminal(id: Int, begin: Int, end: Int, count: Int): Unit\n");
   append(L"    def terminal(id: Int, begin: Int, end: Int): Unit");
-                                                            #line 1199 "PrintScala.cpp.template"
+                                                            #line 1208 "PrintScala.cpp.template"
                                                                   if (resolvesAmbiguity)
                                                                   {
-                                                            #line 1883 "PrintScala.cpp"
+                                                            #line 1892 "PrintScala.cpp"
   append(L"\n");
   append(L"    def ambiguity(begin: Int, end: Int): Unit");
-                                                            #line 1202 "PrintScala.cpp.template"
+                                                            #line 1211 "PrintScala.cpp.template"
                                                                   }
-                                                            #line 1888 "PrintScala.cpp"
+                                                            #line 1897 "PrintScala.cpp"
   append(L"\n");
   append(L"  }\n");
-                                                            #line 1205 "PrintScala.cpp.template"
+                                                            #line 1214 "PrintScala.cpp.template"
                                                                 }
 
                                                                 if (main)
                                                                 {
-                                                            #line 1896 "PrintScala.cpp"
+                                                            #line 1905 "PrintScala.cpp"
   append(L"\n");
   append(L"  class XmlSerializer(val out: Writer, val indent: Boolean) extends EventHandler {\n");
   append(L"    private var input: String = null\n");
@@ -1990,11 +1999,11 @@
   append(L"      out.write(content)\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 1306 "PrintScala.cpp.template"
+                                                            #line 1315 "PrintScala.cpp.template"
                                                                 }
                                                                 if (emitsParseTreeBuilder())
                                                                 {
-                                                            #line 1998 "PrintScala.cpp"
+                                                            #line 2007 "PrintScala.cpp"
   append(L"\n");
   append(L"  class ParseTreeBuilder extends BottomUpEventHandler {\n");
   append(L"    var input: String = null\n");
@@ -2007,17 +2016,17 @@
   append(L"    }\n");
   append(L"\n");
   append(L"    override def nonterminal(id: Int, begin: Int, end: Int, count: Int): Unit = {");
-                                                            #line 1321 "PrintScala.cpp.template"
+                                                            #line 1330 "PrintScala.cpp.template"
                                                                   if (rejectsAmbiguity())
                                                                   {
-                                                            #line 2014 "PrintScala.cpp"
+                                                            #line 2023 "PrintScala.cpp"
   append(L"\n");
   append(L"      if (count > top + 1) {\n");
   append(L"        val content: ArrayBuffer[Symbol] = pop(top + 1)\n");
   append(L"        nonterminal(");
-                                                            #line 1326 "PrintScala.cpp.template"
+                                                            #line 1335 "PrintScala.cpp.template"
                                                                     print(format.toString<wchar_t>(Grammar::syntheticNonterminalCode(2)));
-                                                            #line 2021 "PrintScala.cpp"
+                                                            #line 2030 "PrintScala.cpp"
   append(L", begin, if (content.length == 0) end else content(0).begin, 0)\n");
   append(L"        for (symbol <- content)\n");
   append(L"          push(symbol)\n");
@@ -2026,32 +2035,32 @@
   append(L"      else {\n");
   append(L"        push(new Nonterminal(id, begin, end, pop(count)))\n");
   append(L"      }");
-                                                            #line 1334 "PrintScala.cpp.template"
+                                                            #line 1343 "PrintScala.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 2034 "PrintScala.cpp"
+                                                            #line 2043 "PrintScala.cpp"
   append(L"\n");
   append(L"      push(new Nonterminal(id, begin, end, pop(count)))");
-                                                            #line 1338 "PrintScala.cpp.template"
+                                                            #line 1347 "PrintScala.cpp.template"
                                                                   }
-                                                            #line 2039 "PrintScala.cpp"
+                                                            #line 2048 "PrintScala.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"\n");
   append(L"    override def terminal(id: Int, begin: Int, end: Int): Unit = {\n");
   append(L"      push(new Terminal(id, begin, end))\n");
   append(L"    }\n");
-                                                            #line 1345 "PrintScala.cpp.template"
+                                                            #line 1354 "PrintScala.cpp.template"
                                                                   if (resolvesAmbiguity)
                                                                   {
-                                                            #line 2049 "PrintScala.cpp"
+                                                            #line 2058 "PrintScala.cpp"
   append(L"\n");
   append(L"    override def ambiguity(begin: Int, end: Int): Unit = {\n");
   append(L"    }\n");
-                                                            #line 1350 "PrintScala.cpp.template"
+                                                            #line 1359 "PrintScala.cpp.template"
                                                                   }
-                                                            #line 2055 "PrintScala.cpp"
+                                                            #line 2064 "PrintScala.cpp"
   append(L"\n");
   append(L"    def getRoot: Symbol = if (top >= 0) stack(0) else null\n");
   append(L"\n");
@@ -2072,11 +2081,11 @@
   append(L"      stack.slice(top + 1, top + count + 1)\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 1371 "PrintScala.cpp.template"
+                                                            #line 1380 "PrintScala.cpp.template"
                                                                 }
                                                                 if (performanceTest)
                                                                 {
-                                                            #line 2080 "PrintScala.cpp"
+                                                            #line 2089 "PrintScala.cpp"
   append(L"\n");
   append(L"  private class ContentCounter extends EventHandler {\n");
   append(L"    var length = 0\n");
@@ -2086,7 +2095,7 @@
   append(L"    def terminal(id: Int, begin: Int, end: Int): Unit = {length += end - begin}\n");
   append(L"    def whitespace(begin: Int, end: Int): Unit = {length += end - begin}\n");
   append(L"  }\n");
-                                                            #line 1383 "PrintScala.cpp.template"
+                                                            #line 1392 "PrintScala.cpp.template"
                                                                 }
                                                               }
                                                             }

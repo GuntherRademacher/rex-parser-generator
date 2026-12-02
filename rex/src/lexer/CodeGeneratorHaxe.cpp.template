@@ -494,11 +494,11 @@
   public static function getTokenSetCount() {return ~           print(variable("entrycount").integer());
                                                     ~;}
 
-  public static function getTokenSet(tokenSetId)~             }
+  public static function getTokenSetCodes(tokenSetId)~        }
                                                               else
                                                               {
 ~
-  private static function getTokenSet(tokenSetId)~            }
+  private static function getTokenSetCodes(tokenSetId)~       }
 ~
   {
     var set = [];~                                            if (! variable("nolexer").boolean())
@@ -528,7 +528,7 @@
       {
         if ((f & 1) != 0)
         {
-          set.push(TOKEN[j]);
+          set.push(j);
         }
         f >>>= 1;
         ++j;
@@ -536,6 +536,12 @@
       i += 32;
     }
     return set;
+  }
+
+  ~                                                           print(variable("nolexer").boolean() ? "public" : "private");
+  ~ static function getTokenSet(tokenSetId)
+  {
+    return getTokenSetCodes(tokenSetId).map(function(code) return TOKEN[code]);
   }~                                                          size_t total = 0;
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)

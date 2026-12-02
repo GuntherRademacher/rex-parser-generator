@@ -544,13 +544,13 @@
   public static int getTokenSetCount() {return ~                print(variable("entrycount").integer());
                                                ~;}
 
-  public static String[] getTokenSet(int tokenSetId) {~       }
+  public static String[] getTokenSetCodes(int tokenSetId) {~  }
                                                               else
                                                               {
 ~
-  private def getTokenSet(tokenSetId: Int) = {~               }
+  private def getTokenSetCodes(tokenSetId: Int) = {~          }
 ~
-    var expected = ArrayBuffer[String]()~                     if (! variable("nolexer").boolean())
+    var expected = ArrayBuffer[Int]()~                        if (! variable("nolexer").boolean())
                                                               {
 ~
     val s = if (tokenSetId < 0) - tokenSetId else INITIAL(tokenSetId) & ~
@@ -573,7 +573,7 @@
 ~
       while (f != 0) {
         if ((f & 1) != 0) {
-          expected += TOKEN(j)
+          expected += j
         }
         f >>>= 1
         j += 1
@@ -581,6 +581,10 @@
       i += 32
     }
     expected.toArray
+  }
+
+  private def getTokenSet(tokenSetId: Int) = {
+    getTokenSetCodes(tokenSetId).map(code => TOKEN(code))
   }~                                                          size_t total = 0;
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)

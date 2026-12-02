@@ -1029,7 +1029,7 @@ public class RExRunner
         ensureScalacAvailable(this);
         Pass.passEarlyIfPossible(this, path);
         if (SCALAC_VERSION[0] > 3 || SCALAC_VERSION[0] ==3 && SCALAC_VERSION[1] >= 5)
-          expectSuccess("Scala compilation", SCALA, "compile " + fileName);
+          expectSuccess("Scala compilation", SCALA, "compile --server=false " + fileName);
         else
           expectSuccess("Scala compilation", SCALAC, fileName);
       }

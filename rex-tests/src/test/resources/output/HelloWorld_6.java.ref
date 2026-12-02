@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:05 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 15:33 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: HelloWorld.ebnf -name HelloWorld_6 -java -tree -main
 
 import java.io.IOException;
@@ -433,6 +433,20 @@ public class HelloWorld_6
     return NONTERMINAL[id];
   }
 
+  public static int[] getExpectedTokenCodes(ParseException e)
+  {
+    int[] expected;
+    if (e.getExpected() >= 0)
+    {
+      expected = new int[]{e.getExpected()};
+    }
+    else
+    {
+      expected = getTokenSetCodes(- e.getState());
+    }
+    return expected;
+  }
+
   public static String[] getExpectedTokenSet(ParseException e)
   {
     String[] expected;
@@ -591,9 +605,10 @@ public class HelloWorld_6
     return (result & 7) - 1;
   }
 
-  private static String[] getTokenSet(int tokenSetId)
+  private static int[] getTokenSetCodes(int tokenSetId)
   {
-    java.util.ArrayList<String> expected = new java.util.ArrayList<>();
+    int[] expected = new int[4];
+    int count = 0;
     int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 15;
     for (int i = 0; i < 4; i += 32)
     {
@@ -604,11 +619,22 @@ public class HelloWorld_6
       {
         if ((f & 1) != 0)
         {
-          expected.add(TOKEN[j]);
+          expected[count++] = j;
         }
       }
     }
-    return expected.toArray(new String[]{});
+    return java.util.Arrays.copyOf(expected, count);
+  }
+
+  private static String[] getTokenSet(int tokenSetId)
+  {
+    int[] codes = getTokenSetCodes(tokenSetId);
+    String[] names = new String[codes.length];
+    for (int i = 0; i < codes.length; ++i)
+    {
+      names[i] = TOKEN[codes[i]];
+    }
+    return names;
   }
 
   private static final int[] MAP0 =

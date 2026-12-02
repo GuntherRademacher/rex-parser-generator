@@ -1,4 +1,4 @@
-// This file was generated on Thu Nov 19, 2026 22:30 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q ambiguousExpr.ebnf -glalr 1 -ambiguity minimal -tree -nobuilder -scala -name ambiguousExpr_glr_nobuilder
 
 import collection.mutable.ArrayBuffer
@@ -28,7 +28,7 @@ class ambiguousExpr_glr_nobuilder {
 
   def getErrorMessage(e: ambiguousExpr_glr_nobuilder.ParseException) = {
     var message = e.getMessage
-    val tokenSet = ambiguousExpr_glr_nobuilder.getExpectedTokenSet(e)
+    val tokenSet = ambiguousExpr_glr_nobuilder.getExpectedTokenCodes(e).map(code => ambiguousExpr_glr_nobuilder.TOKEN(code))
     val found = ambiguousExpr_glr_nobuilder.getOffendingToken(e)
     val size = e.end - e.begin
     message += (if (found == null) "" else ", found " + found) + "\nwhile expecting " +
@@ -529,6 +529,15 @@ object ambiguousExpr_glr_nobuilder {
     var eventHandler: ambiguousExpr_glr_nobuilder.BottomUpEventHandler = null
   }
 
+  def getExpectedTokenCodes(e: ParseException) = {
+    if (e.expected < 0) {
+      getTokenSetCodes(- e.state)
+    }
+    else {
+      Array(e.expected)
+    }
+  }
+
   def getExpectedTokenSet(e: ParseException) = {
     if (e.expected < 0) {
       getTokenSet(- e.state)
@@ -550,8 +559,8 @@ object ambiguousExpr_glr_nobuilder {
     ambiguousExpr_glr_nobuilder.GOTO((i0 & 1) + ambiguousExpr_glr_nobuilder.GOTO(i0 >> 1))
   }
 
-  private def getTokenSet(tokenSetId: Int) = {
-    var expected = ArrayBuffer[String]()
+  private def getTokenSetCodes(tokenSetId: Int) = {
+    var expected = ArrayBuffer[Int]()
     val s = if (tokenSetId < 0) - tokenSetId else INITIAL(tokenSetId) & 3
     var i = 0
     while (i < 5) {
@@ -560,7 +569,7 @@ object ambiguousExpr_glr_nobuilder {
       var f = EXPECTED(i0)
       while (f != 0) {
         if ((f & 1) != 0) {
-          expected += TOKEN(j)
+          expected += j
         }
         f >>>= 1
         j += 1
@@ -568,6 +577,10 @@ object ambiguousExpr_glr_nobuilder {
       i += 32
     }
     expected.toArray
+  }
+
+  private def getTokenSet(tokenSetId: Int) = {
+    getTokenSetCodes(tokenSetId).map(code => TOKEN(code))
   }
 
   private final val MAP0 = Array(

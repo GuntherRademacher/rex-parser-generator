@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorJava.cpp.template
                                                             #line 1 "CodeGeneratorJava.cpp.template"
                                                             // generate CodeGeneratorJava.cpp using this command:
@@ -1136,107 +1136,112 @@
   append(L"  {\n");
   append(L"    return getTokenSet(- state);\n");
   append(L"  }\n");
-                                                            #line 656 "CodeGeneratorJava.cpp.template"
+  append(L"\n");
+  append(L"  public int[] getExpectedTokenCodes()\n");
+  append(L"  {\n");
+  append(L"    return getTokenSetCodes(- state);\n");
+  append(L"  }\n");
+                                                            #line 661 "CodeGeneratorJava.cpp.template"
                                                               }
                                                               if (variable("trace").boolean())
                                                               {
-                                                            #line 1144 "CodeGeneratorJava.cpp"
+                                                            #line 1149 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  private static String xmlEscape(String s)\n");
   append(L"  {\n");
   append(L"    StringBuilder sb = new StringBuilder();\n");
   append(L"    for (int i = 0; i < s.");
-                                                            #line 663 "CodeGeneratorJava.cpp.template"
+                                                            #line 668 "CodeGeneratorJava.cpp.template"
                                                                 if (targetLanguage == JAVA)
                                                                 {
-                                                            #line 1153 "CodeGeneratorJava.cpp"
+                                                            #line 1158 "CodeGeneratorJava.cpp"
   append(L"length()");
-                                                            #line 665 "CodeGeneratorJava.cpp.template"
+                                                            #line 670 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1159 "CodeGeneratorJava.cpp"
+                                                            #line 1164 "CodeGeneratorJava.cpp"
   append(L"Length");
-                                                            #line 668 "CodeGeneratorJava.cpp.template"
-                                                                }
-                                                            #line 1163 "CodeGeneratorJava.cpp"
-  append(L"; ++i)\n");
-  append(L"    {");
-                                                            #line 670 "CodeGeneratorJava.cpp.template"
-                                                                if (targetLanguage == JAVA)
-                                                                {
-                                                            #line 1169 "CodeGeneratorJava.cpp"
-  append(L"\n");
-  append(L"      char c = s.charAt(i);");
                                                             #line 673 "CodeGeneratorJava.cpp.template"
                                                                 }
+                                                            #line 1168 "CodeGeneratorJava.cpp"
+  append(L"; ++i)\n");
+  append(L"    {");
+                                                            #line 675 "CodeGeneratorJava.cpp.template"
+                                                                if (targetLanguage == JAVA)
+                                                                {
+                                                            #line 1174 "CodeGeneratorJava.cpp"
+  append(L"\n");
+  append(L"      char c = s.charAt(i);");
+                                                            #line 678 "CodeGeneratorJava.cpp.template"
+                                                                }
                                                                 else
                                                                 {
-                                                            #line 1176 "CodeGeneratorJava.cpp"
+                                                            #line 1181 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"      char c = s[i];");
-                                                            #line 677 "CodeGeneratorJava.cpp.template"
+                                                            #line 682 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1181 "CodeGeneratorJava.cpp"
+                                                            #line 1186 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"      switch (c)\n");
   append(L"      {\n");
   append(L"      case '<': sb.");
-                                                            #line 681 "CodeGeneratorJava.cpp.template"
-                                                                print(targetLanguage == JAVA ? "a" : "A");
-                                                            #line 1188 "CodeGeneratorJava.cpp"
-  append(L"ppend(\"&lt;\"); break;\n");
-  append(L"      case '\"': sb.");
-                                                            #line 683 "CodeGeneratorJava.cpp.template"
+                                                            #line 686 "CodeGeneratorJava.cpp.template"
                                                                 print(targetLanguage == JAVA ? "a" : "A");
                                                             #line 1193 "CodeGeneratorJava.cpp"
-  append(L"ppend(\"&quot;\"); break;\n");
-  append(L"      case '&': sb.");
-                                                            #line 685 "CodeGeneratorJava.cpp.template"
+  append(L"ppend(\"&lt;\"); break;\n");
+  append(L"      case '\"': sb.");
+                                                            #line 688 "CodeGeneratorJava.cpp.template"
                                                                 print(targetLanguage == JAVA ? "a" : "A");
                                                             #line 1198 "CodeGeneratorJava.cpp"
+  append(L"ppend(\"&quot;\"); break;\n");
+  append(L"      case '&': sb.");
+                                                            #line 690 "CodeGeneratorJava.cpp.template"
+                                                                print(targetLanguage == JAVA ? "a" : "A");
+                                                            #line 1203 "CodeGeneratorJava.cpp"
   append(L"ppend(\"&amp;\"); break;");
-                                                            #line 686 "CodeGeneratorJava.cpp.template"
+                                                            #line 691 "CodeGeneratorJava.cpp.template"
                                                                 if (targetLanguage == JAVA)
                                                                 {
-                                                            #line 1203 "CodeGeneratorJava.cpp"
+                                                            #line 1208 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"      default : sb.append(c); break;");
-                                                            #line 689 "CodeGeneratorJava.cpp.template"
+                                                            #line 694 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1210 "CodeGeneratorJava.cpp"
+                                                            #line 1215 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"      default : sb.Append(c.ToString()); break;");
-                                                            #line 693 "CodeGeneratorJava.cpp.template"
+                                                            #line 698 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1215 "CodeGeneratorJava.cpp"
+                                                            #line 1220 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"      }\n");
   append(L"    }");
-                                                            #line 696 "CodeGeneratorJava.cpp.template"
+                                                            #line 701 "CodeGeneratorJava.cpp.template"
                                                                 if (targetLanguage == JAVA)
                                                                 {
-                                                            #line 1222 "CodeGeneratorJava.cpp"
+                                                            #line 1227 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"    return sb.toString();");
-                                                            #line 699 "CodeGeneratorJava.cpp.template"
+                                                            #line 704 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1229 "CodeGeneratorJava.cpp"
-  append(L"\n");
-  append(L"    return sb.ToString();");
-                                                            #line 703 "CodeGeneratorJava.cpp.template"
-                                                                }
                                                             #line 1234 "CodeGeneratorJava.cpp"
   append(L"\n");
+  append(L"    return sb.ToString();");
+                                                            #line 708 "CodeGeneratorJava.cpp.template"
+                                                                }
+                                                            #line 1239 "CodeGeneratorJava.cpp"
+  append(L"\n");
   append(L"  }\n");
-                                                            #line 706 "CodeGeneratorJava.cpp.template"
+                                                            #line 711 "CodeGeneratorJava.cpp.template"
                                                                 if (targetLanguage == JAVA)
                                                                 {
-                                                            #line 1240 "CodeGeneratorJava.cpp"
+                                                            #line 1245 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  public void setTraceWriter(Writer w)\n");
   append(L"  {\n");
@@ -1254,10 +1259,10 @@
   append(L"      throw new RuntimeException(e);\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 725 "CodeGeneratorJava.cpp.template"
+                                                            #line 730 "CodeGeneratorJava.cpp.template"
                                                                   if (variable("embedded").boolean())
                                                                   {
-                                                            #line 1261 "CodeGeneratorJava.cpp"
+                                                            #line 1266 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  private void flushTrace()\n");
   append(L"  {\n");
@@ -1270,12 +1275,12 @@
   append(L"      throw new RuntimeException(e);\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 739 "CodeGeneratorJava.cpp.template"
+                                                            #line 744 "CodeGeneratorJava.cpp.template"
                                                                   }
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1279 "CodeGeneratorJava.cpp"
+                                                            #line 1284 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  public void setTraceWriter(TextWriter w)\n");
   append(L"  {\n");
@@ -1286,191 +1291,224 @@
   append(L"  {\n");
   append(L"    err.Write(content);\n");
   append(L"  }\n");
-                                                            #line 753 "CodeGeneratorJava.cpp.template"
+                                                            #line 758 "CodeGeneratorJava.cpp.template"
                                                                   if (variable("embedded").boolean())
                                                                   {
-                                                            #line 1293 "CodeGeneratorJava.cpp"
+                                                            #line 1298 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  private void flushTrace()\n");
   append(L"  {\n");
   append(L"    err.Flush();\n");
   append(L"  }\n");
-                                                            #line 760 "CodeGeneratorJava.cpp.template"
+                                                            #line 765 "CodeGeneratorJava.cpp.template"
                                                                   }
                                                                 }
                                                               }
                                                               if (variable("nolexer").boolean())
                                                               {
-                                                            #line 1305 "CodeGeneratorJava.cpp"
+                                                            #line 1310 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  public static int getTokenCount() {return ");
-                                                            #line 766 "CodeGeneratorJava.cpp.template"
-                                                                print(variable("t1").size);
-                                                            #line 1310 "CodeGeneratorJava.cpp"
-  append(L";}\n");
-  append(L"  public static String getTokenName(int code) {return code >= 0 && code < ");
-                                                            #line 769 "CodeGeneratorJava.cpp.template"
+                                                            #line 771 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("t1").size);
                                                             #line 1315 "CodeGeneratorJava.cpp"
+  append(L";}\n");
+  append(L"  public static String getTokenName(int code) {return code >= 0 && code < ");
+                                                            #line 774 "CodeGeneratorJava.cpp.template"
+                                                                print(variable("t1").size);
+                                                            #line 1320 "CodeGeneratorJava.cpp"
   append(L" ? TOKEN[code] : null;}\n");
   append(L"  public static int getTokenSetCount() {return ");
-                                                            #line 771 "CodeGeneratorJava.cpp.template"
+                                                            #line 776 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("entrycount").integer());
-                                                            #line 1320 "CodeGeneratorJava.cpp"
+                                                            #line 1325 "CodeGeneratorJava.cpp"
   append(L";}\n");
   append(L"\n");
-  append(L"  public static String[] getTokenSet(int tokenSetId)");
-                                                            #line 774 "CodeGeneratorJava.cpp.template"
+  append(L"  public static int[] getTokenSetCodes(int tokenSetId)");
+                                                            #line 779 "CodeGeneratorJava.cpp.template"
                                                               }
                                                               else
                                                               {
-                                                            #line 1328 "CodeGeneratorJava.cpp"
-  append(L"\n");
-  append(L"  private static String[] getTokenSet(int tokenSetId)");
-                                                            #line 778 "CodeGeneratorJava.cpp.template"
-                                                              }
                                                             #line 1333 "CodeGeneratorJava.cpp"
   append(L"\n");
+  append(L"  private static int[] getTokenSetCodes(int tokenSetId)");
+                                                            #line 783 "CodeGeneratorJava.cpp.template"
+                                                              }
+                                                            #line 1338 "CodeGeneratorJava.cpp"
+  append(L"\n");
   append(L"  {");
-                                                            #line 780 "CodeGeneratorJava.cpp.template"
+                                                            #line 785 "CodeGeneratorJava.cpp.template"
                                                               if (targetLanguage == JAVA)
                                                               {
-                                                            #line 1339 "CodeGeneratorJava.cpp"
+                                                            #line 1344 "CodeGeneratorJava.cpp"
   append(L"\n");
-  append(L"    java.util.ArrayList<String> expected = new java.util.ArrayList<>();");
-                                                            #line 784 "CodeGeneratorJava.cpp.template"
+  append(L"    int[] expected = new int[");
+                                                            #line 788 "CodeGeneratorJava.cpp.template"
+                                                                print(variable("t1").size);
+                                                            #line 1349 "CodeGeneratorJava.cpp"
+  append(L"];\n");
+  append(L"    int count = 0;");
+                                                            #line 790 "CodeGeneratorJava.cpp.template"
                                                               }
                                                               else
                                                               {
-                                                            #line 1346 "CodeGeneratorJava.cpp"
+                                                            #line 1356 "CodeGeneratorJava.cpp"
   append(L"\n");
-  append(L"    List<String> expected = new List<String>();");
-                                                            #line 788 "CodeGeneratorJava.cpp.template"
+  append(L"    List<int> expected = new List<int>();");
+                                                            #line 794 "CodeGeneratorJava.cpp.template"
                                                               }
 
                                                               if (! variable("nolexer").boolean())
                                                               {
-                                                            #line 1354 "CodeGeneratorJava.cpp"
+                                                            #line 1364 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & ");
-                                                            #line 794 "CodeGeneratorJava.cpp.template"
+                                                            #line 800 "CodeGeneratorJava.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 1359 "CodeGeneratorJava.cpp"
+                                                            #line 1369 "CodeGeneratorJava.cpp"
   append(L";");
-                                                            #line 796 "CodeGeneratorJava.cpp.template"
+                                                            #line 802 "CodeGeneratorJava.cpp.template"
                                                               }
-                                                            #line 1363 "CodeGeneratorJava.cpp"
+                                                            #line 1373 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"    for (int i = 0; i < ");
-                                                            #line 798 "CodeGeneratorJava.cpp.template"
+                                                            #line 804 "CodeGeneratorJava.cpp.template"
                                                               print(variable("t1").size);
-                                                            #line 1368 "CodeGeneratorJava.cpp"
+                                                            #line 1378 "CodeGeneratorJava.cpp"
   append(L"; i += 32)\n");
   append(L"    {\n");
   append(L"      int j = i;\n");
   append(L"      int i0 = (i >> 5) * ");
-                                                            #line 802 "CodeGeneratorJava.cpp.template"
+                                                            #line 808 "CodeGeneratorJava.cpp.template"
                                                               print(variable("transitionStateCount").integer());
-                                                            #line 1375 "CodeGeneratorJava.cpp"
+                                                            #line 1385 "CodeGeneratorJava.cpp"
   append(L" + ");
-                                                            #line 803 "CodeGeneratorJava.cpp.template"
+                                                            #line 809 "CodeGeneratorJava.cpp.template"
                                                               if (variable("nolexer").boolean())
                                                               {
-                                                            #line 1380 "CodeGeneratorJava.cpp"
+                                                            #line 1390 "CodeGeneratorJava.cpp"
   append(L"tokenSetId");
-                                                            #line 805 "CodeGeneratorJava.cpp.template"
+                                                            #line 811 "CodeGeneratorJava.cpp.template"
                                                               }
                                                               else
                                                               {
-                                                            #line 1386 "CodeGeneratorJava.cpp"
+                                                            #line 1396 "CodeGeneratorJava.cpp"
   append(L"s - 1");
-                                                            #line 808 "CodeGeneratorJava.cpp.template"
+                                                            #line 814 "CodeGeneratorJava.cpp.template"
                                                               }
-                                                            #line 1390 "CodeGeneratorJava.cpp"
+                                                            #line 1400 "CodeGeneratorJava.cpp"
   append(L";\n");
-                                                            #line 810 "CodeGeneratorJava.cpp.template"
+                                                            #line 816 "CodeGeneratorJava.cpp.template"
                                                               const char *varName;
                                                               const char *shift;
-                                                              const char *add;
-                                                              const char *toArray;
                                                               if (targetLanguage == JAVA)
                                                               {
                                                                 varName = "int f = ";
                                                                 shift = ">>>=";
-                                                                add = "add";
-                                                                toArray = "toArray(new String[]{})";
                                                               }
                                                               else
                                                               {
                                                                 varName = "uint f = ";
                                                                 shift = ">>=";
-                                                                add = "Add";
-                                                                toArray = "ToArray()";
                                                               }
                                                               compressedMapAccessor(6, "i", varName, "EXPECTED", &variable("t0bits").integer());
-                                                            #line 1412 "CodeGeneratorJava.cpp"
+                                                            #line 1416 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"      for ( ; f != 0; f ");
                                                             #line 830 "CodeGeneratorJava.cpp.template"
                                                               print(shift);
-                                                            #line 1417 "CodeGeneratorJava.cpp"
+                                                            #line 1421 "CodeGeneratorJava.cpp"
   append(L" 1, ++j)\n");
   append(L"      {\n");
   append(L"        if ((f & 1) != 0)\n");
   append(L"        {\n");
-  append(L"          expected.");
+  append(L"          ");
                                                             #line 835 "CodeGeneratorJava.cpp.template"
-                                                              print(add);
-                                                            #line 1425 "CodeGeneratorJava.cpp"
-  append(L"(TOKEN[j]);\n");
+                                                              if (targetLanguage == JAVA)
+                                                              {
+                                                            #line 1430 "CodeGeneratorJava.cpp"
+  append(L"expected[count++] = j;");
+                                                            #line 837 "CodeGeneratorJava.cpp.template"
+                                                              }
+                                                              else
+                                                              {
+                                                            #line 1436 "CodeGeneratorJava.cpp"
+  append(L"expected.Add(j);");
+                                                            #line 840 "CodeGeneratorJava.cpp.template"
+                                                              }
+                                                            #line 1440 "CodeGeneratorJava.cpp"
+  append(L"\n");
   append(L"        }\n");
   append(L"      }\n");
   append(L"    }\n");
-  append(L"    return expected.");
-                                                            #line 840 "CodeGeneratorJava.cpp.template"
-                                                              print(toArray);
-                                                            #line 1433 "CodeGeneratorJava.cpp"
+  append(L"    return ");
+                                                            #line 845 "CodeGeneratorJava.cpp.template"
+                                                              print(targetLanguage == JAVA ? "java.util.Arrays.copyOf(expected, count)" : "expected.ToArray()");
+                                                            #line 1448 "CodeGeneratorJava.cpp"
   append(L";\n");
+  append(L"  }\n");
+  append(L"\n");
+  append(L"  ");
+                                                            #line 849 "CodeGeneratorJava.cpp.template"
+                                                              print(variable("nolexer").boolean() ? "public" : "private");
+                                                            #line 1455 "CodeGeneratorJava.cpp"
+  append(L" static String[] getTokenSet(int tokenSetId)\n");
+  append(L"  {\n");
+  append(L"    int[] codes = getTokenSetCodes(tokenSetId);\n");
+  append(L"    String[] names = new String[codes.");
+                                                            #line 853 "CodeGeneratorJava.cpp.template"
+                                                              print(targetLanguage == JAVA ? "length" : "Length");
+                                                            #line 1462 "CodeGeneratorJava.cpp"
+  append(L"];\n");
+  append(L"    for (int i = 0; i < codes.");
+                                                            #line 855 "CodeGeneratorJava.cpp.template"
+                                                              print(targetLanguage == JAVA ? "length" : "Length");
+                                                            #line 1467 "CodeGeneratorJava.cpp"
+  append(L"; ++i)\n");
+  append(L"    {\n");
+  append(L"      names[i] = TOKEN[codes[i]];\n");
+  append(L"    }\n");
+  append(L"    return names;\n");
   append(L"  }");
-                                                            #line 842 "CodeGeneratorJava.cpp.template"
+                                                            #line 861 "CodeGeneratorJava.cpp.template"
                                                               generateData();
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1440 "CodeGeneratorJava.cpp"
+                                                            #line 1478 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  public enum Token\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 849 "CodeGeneratorJava.cpp.template"
+                                                            #line 868 "CodeGeneratorJava.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 1453 "CodeGeneratorJava.cpp"
+                                                            #line 1491 "CodeGeneratorJava.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 856 "CodeGeneratorJava.cpp.template"
+                                                            #line 875 "CodeGeneratorJava.cpp.template"
                                                                   }
-                                                            #line 1458 "CodeGeneratorJava.cpp"
+                                                            #line 1496 "CodeGeneratorJava.cpp"
   append(L"/* ");
-                                                            #line 857 "CodeGeneratorJava.cpp.template"
+                                                            #line 876 "CodeGeneratorJava.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
-                                                            #line 1462 "CodeGeneratorJava.cpp"
+                                                            #line 1500 "CodeGeneratorJava.cpp"
   append(L" */ ");
-                                                            #line 858 "CodeGeneratorJava.cpp.template"
+                                                            #line 877 "CodeGeneratorJava.cpp.template"
                                                                   print(token.string(i));
                                                                 }
-                                                            #line 1467 "CodeGeneratorJava.cpp"
+                                                            #line 1505 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 861 "CodeGeneratorJava.cpp.template"
+                                                            #line 880 "CodeGeneratorJava.cpp.template"
                                                               }
                                                               if (variable("selfTest").boolean())
                                                               {
-                                                            #line 1474 "CodeGeneratorJava.cpp"
+                                                            #line 1512 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private void selfTest(int set, int tokenId)\n");
@@ -1489,20 +1527,20 @@
   append(L"        int result = match(set, tokenString + \" \");\n");
   append(L"        int resultSize = getSize();\n");
   append(L"        if (result != tokenId || resultSize != tokenString.");
-                                                            #line 881 "CodeGeneratorJava.cpp.template"
+                                                            #line 900 "CodeGeneratorJava.cpp.template"
                                                                 if (codepoints)
                                                                 {
-                                                            #line 1496 "CodeGeneratorJava.cpp"
+                                                            #line 1534 "CodeGeneratorJava.cpp"
   append(L"codePointCount(0, tokenString.length())");
-                                                            #line 884 "CodeGeneratorJava.cpp.template"
+                                                            #line 903 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1502 "CodeGeneratorJava.cpp"
+                                                            #line 1540 "CodeGeneratorJava.cpp"
   append(L"length()");
-                                                            #line 888 "CodeGeneratorJava.cpp.template"
+                                                            #line 907 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1506 "CodeGeneratorJava.cpp"
+                                                            #line 1544 "CodeGeneratorJava.cpp"
   append(L")\n");
   append(L"        {\n");
   append(L"          System.out.println();\n");
@@ -1522,40 +1560,40 @@
   append(L"  public static void main(String[] args)\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 907 "CodeGeneratorJava.cpp.template"
+                                                            #line 926 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1528 "CodeGeneratorJava.cpp"
+                                                            #line 1566 "CodeGeneratorJava.cpp"
   append(L" testee = new ");
-                                                            #line 908 "CodeGeneratorJava.cpp.template"
+                                                            #line 927 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1532 "CodeGeneratorJava.cpp"
+                                                            #line 1570 "CodeGeneratorJava.cpp"
   append(L"();\n");
   append(L"    for (int e = 0; e < ");
-                                                            #line 910 "CodeGeneratorJava.cpp.template"
+                                                            #line 929 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("a0").size);
-                                                            #line 1537 "CodeGeneratorJava.cpp"
+                                                            #line 1575 "CodeGeneratorJava.cpp"
   append(L"; ++e)\n");
   append(L"    {\n");
   append(L"      int s = INITIAL[e] & ");
-                                                            #line 913 "CodeGeneratorJava.cpp.template"
+                                                            #line 932 "CodeGeneratorJava.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 1543 "CodeGeneratorJava.cpp"
+                                                            #line 1581 "CodeGeneratorJava.cpp"
   append(L";\n");
   append(L"      for (int i = 0; i < ");
-                                                            #line 915 "CodeGeneratorJava.cpp.template"
+                                                            #line 934 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("t1").size);
-                                                            #line 1548 "CodeGeneratorJava.cpp"
+                                                            #line 1586 "CodeGeneratorJava.cpp"
   append(L"; i += 32)\n");
   append(L"      {\n");
   append(L"        int j = i;\n");
   append(L"        int i0 = (i >> 5) * ");
-                                                            #line 919 "CodeGeneratorJava.cpp.template"
+                                                            #line 938 "CodeGeneratorJava.cpp.template"
                                                                 print(variable("transitionStateCount").integer());
-                                                            #line 1555 "CodeGeneratorJava.cpp"
+                                                            #line 1593 "CodeGeneratorJava.cpp"
   append(L" + s - 1;\n");
-                                                            #line 921 "CodeGeneratorJava.cpp.template"
+                                                            #line 940 "CodeGeneratorJava.cpp.template"
                                                                 compressedMapAccessor(8, "i", "int f = ", "EXPECTED", &variable("t0bits").integer());
-                                                            #line 1559 "CodeGeneratorJava.cpp"
+                                                            #line 1597 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"        for ( ; f != 0; f >>>= 1, ++j)\n");
   append(L"        {\n");
@@ -1567,77 +1605,77 @@
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 932 "CodeGeneratorJava.cpp.template"
+                                                            #line 951 "CodeGeneratorJava.cpp.template"
                                                               }
-                                                            #line 1573 "CodeGeneratorJava.cpp"
+                                                            #line 1611 "CodeGeneratorJava.cpp"
   append(L"\n");
-                                                            #line 934 "CodeGeneratorJava.cpp.template"
+                                                            #line 953 "CodeGeneratorJava.cpp.template"
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1578 "CodeGeneratorJava.cpp"
+                                                            #line 1616 "CodeGeneratorJava.cpp"
   append(L"}\n");
-                                                            #line 937 "CodeGeneratorJava.cpp.template"
+                                                            #line 956 "CodeGeneratorJava.cpp.template"
                                                               }
                                                             }
 
                                                             void CodeGeneratorJava::generateCompressedMap()
                                                             {
-                                                            #line 1586 "CodeGeneratorJava.cpp"
+                                                            #line 1624 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"public class ");
-                                                            #line 943 "CodeGeneratorJava.cpp.template"
+                                                            #line 962 "CodeGeneratorJava.cpp.template"
                                                               print(variable("classname").string());
-                                                            #line 1591 "CodeGeneratorJava.cpp"
+                                                            #line 1629 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"{\n");
   append(L"  public static int get(int i0)\n");
   append(L"  {\n");
   append(L"    if (i0 < 0 || i0 >= ");
-                                                            #line 948 "CodeGeneratorJava.cpp.template"
+                                                            #line 967 "CodeGeneratorJava.cpp.template"
                                                               print(variable("size").integer());
-                                                            #line 1599 "CodeGeneratorJava.cpp"
+                                                            #line 1637 "CodeGeneratorJava.cpp"
   append(L")\n");
   append(L"      return 0;");
-                                                            #line 950 "CodeGeneratorJava.cpp.template"
+                                                            #line 969 "CodeGeneratorJava.cpp.template"
                                                               size_t i = 4;
                                                               if (variable("rm").size > 0)
                                                               {
                                                                 i += 2;
-                                                            #line 1607 "CodeGeneratorJava.cpp"
+                                                            #line 1645 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"    if (i0 < 0x30000)\n");
   append(L"    {");
-                                                            #line 956 "CodeGeneratorJava.cpp.template"
+                                                            #line 975 "CodeGeneratorJava.cpp.template"
                                                               }
-                                                            #line 1613 "CodeGeneratorJava.cpp"
+                                                            #line 1651 "CodeGeneratorJava.cpp"
   append(L"\n");
-                                                            #line 958 "CodeGeneratorJava.cpp.template"
+                                                            #line 977 "CodeGeneratorJava.cpp.template"
                                                               compressedMapAccessor(i, "i", "return ", "LOW", &variable("dtbits").integer());
                                                               if (variable("rm").size > 0)
                                                               {
-                                                            #line 1619 "CodeGeneratorJava.cpp"
+                                                            #line 1657 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"    else\n");
   append(L"    {");
-                                                            #line 964 "CodeGeneratorJava.cpp.template"
+                                                            #line 983 "CodeGeneratorJava.cpp.template"
                                                                 indent += 3;
                                                                 generateBinarySearch("i0", "return ", "", "HIGH", variable("rm").size);
                                                                 indent -= 3;
-                                                            #line 1628 "CodeGeneratorJava.cpp"
+                                                            #line 1666 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"    }");
-                                                            #line 968 "CodeGeneratorJava.cpp.template"
+                                                            #line 987 "CodeGeneratorJava.cpp.template"
                                                               }
-                                                            #line 1633 "CodeGeneratorJava.cpp"
+                                                            #line 1671 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  }");
-                                                            #line 970 "CodeGeneratorJava.cpp.template"
+                                                            #line 989 "CodeGeneratorJava.cpp.template"
                                                               generateData();
-                                                            #line 1638 "CodeGeneratorJava.cpp"
+                                                            #line 1676 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"}\n");
-                                                            #line 973 "CodeGeneratorJava.cpp.template"
+                                                            #line 992 "CodeGeneratorJava.cpp.template"
                                                             }
 
                                                             void CodeGeneratorJava::generateData()
@@ -1658,7 +1696,7 @@
                                                                            : 4095;
                                                               if (asString)
                                                               {
-                                                            #line 1662 "CodeGeneratorJava.cpp"
+                                                            #line 1700 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private static void decode(String[] chunks, int[] target)\n");
@@ -1689,7 +1727,7 @@
   append(L"      target[n++] = negative ? - value : value;\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 1022 "CodeGeneratorJava.cpp.template"
+                                                            #line 1041 "CodeGeneratorJava.cpp.template"
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
@@ -1698,59 +1736,59 @@
                                                                     && (a->hasType(CGVariable::INTEGER) || a->hasType(CGVariable::UNSIGNED))
                                                                     && strlen(a->name) == 2)
                                                               {
-                                                            #line 1702 "CodeGeneratorJava.cpp"
+                                                            #line 1740 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private static ");
-                                                            #line 1032 "CodeGeneratorJava.cpp.template"
+                                                            #line 1051 "CodeGeneratorJava.cpp.template"
                                                                 if (targetLanguage == JAVA)
                                                                 {
-                                                            #line 1709 "CodeGeneratorJava.cpp"
+                                                            #line 1747 "CodeGeneratorJava.cpp"
   append(L"final");
-                                                            #line 1034 "CodeGeneratorJava.cpp.template"
+                                                            #line 1053 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1715 "CodeGeneratorJava.cpp"
+                                                            #line 1753 "CodeGeneratorJava.cpp"
   append(L"readonly");
-                                                            #line 1037 "CodeGeneratorJava.cpp.template"
+                                                            #line 1056 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1719 "CodeGeneratorJava.cpp"
+                                                            #line 1757 "CodeGeneratorJava.cpp"
   append(L" ");
-                                                            #line 1038 "CodeGeneratorJava.cpp.template"
+                                                            #line 1057 "CodeGeneratorJava.cpp.template"
                                                                 if (a->hasType(CGVariable::UNSIGNED))
                                                                 {
-                                                            #line 1724 "CodeGeneratorJava.cpp"
+                                                            #line 1762 "CodeGeneratorJava.cpp"
   append(L"u");
-                                                            #line 1040 "CodeGeneratorJava.cpp.template"
+                                                            #line 1059 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1728 "CodeGeneratorJava.cpp"
+                                                            #line 1766 "CodeGeneratorJava.cpp"
   append(L"int[] ");
-                                                            #line 1041 "CodeGeneratorJava.cpp.template"
+                                                            #line 1060 "CodeGeneratorJava.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1732 "CodeGeneratorJava.cpp"
+                                                            #line 1770 "CodeGeneratorJava.cpp"
   append(L" =");
-                                                            #line 1042 "CodeGeneratorJava.cpp.template"
+                                                            #line 1061 "CodeGeneratorJava.cpp.template"
                                                                 if (asString)
                                                                 {
-                                                            #line 1737 "CodeGeneratorJava.cpp"
+                                                            #line 1775 "CodeGeneratorJava.cpp"
   append(L" new int[");
-                                                            #line 1044 "CodeGeneratorJava.cpp.template"
+                                                            #line 1063 "CodeGeneratorJava.cpp.template"
                                                                   print(a->size);
-                                                            #line 1741 "CodeGeneratorJava.cpp"
+                                                            #line 1779 "CodeGeneratorJava.cpp"
   append(L"];\n");
   append(L"  static\n");
   append(L"  {\n");
   append(L"    final String s1[] =\n");
   append(L"    {");
-                                                            #line 1049 "CodeGeneratorJava.cpp.template"
+                                                            #line 1068 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1751 "CodeGeneratorJava.cpp"
+                                                            #line 1789 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  {");
-                                                            #line 1053 "CodeGeneratorJava.cpp.template"
+                                                            #line 1072 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
@@ -1758,24 +1796,24 @@
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + (asString ? 3 : 2) > limit)
                                                                   {
                                                                     if (j) print(asString ? "\"," : ",");
-                                                            #line 1762 "CodeGeneratorJava.cpp"
+                                                            #line 1800 "CodeGeneratorJava.cpp"
   append(L"\n");
-                                                            #line 1061 "CodeGeneratorJava.cpp.template"
+                                                            #line 1080 "CodeGeneratorJava.cpp.template"
                                                                     if (asString) print("  ");
-                                                            #line 1766 "CodeGeneratorJava.cpp"
+                                                            #line 1804 "CodeGeneratorJava.cpp"
   append(L"    /* ");
-                                                            #line 1062 "CodeGeneratorJava.cpp.template"
+                                                            #line 1081 "CodeGeneratorJava.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 1770 "CodeGeneratorJava.cpp"
+                                                            #line 1808 "CodeGeneratorJava.cpp"
   append(L" */ ");
-                                                            #line 1063 "CodeGeneratorJava.cpp.template"
+                                                            #line 1082 "CodeGeneratorJava.cpp.template"
                                                                     if (asString) print("\"");
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 1777 "CodeGeneratorJava.cpp"
+                                                            #line 1815 "CodeGeneratorJava.cpp"
   append(L", ");
-                                                            #line 1067 "CodeGeneratorJava.cpp.template"
+                                                            #line 1086 "CodeGeneratorJava.cpp.template"
                                                                   }
                                                                   if (a->hasType(CGVariable::UNSIGNED))
                                                                   {
@@ -1788,23 +1826,23 @@
                                                                 }
                                                                 if (asString)
                                                                 {
-                                                            #line 1792 "CodeGeneratorJava.cpp"
+                                                            #line 1830 "CodeGeneratorJava.cpp"
   append(L"\"\n");
   append(L"    };\n");
   append(L"    decode(s1, ");
-                                                            #line 1081 "CodeGeneratorJava.cpp.template"
+                                                            #line 1100 "CodeGeneratorJava.cpp.template"
                                                                   print(a->longName);
-                                                            #line 1798 "CodeGeneratorJava.cpp"
+                                                            #line 1836 "CodeGeneratorJava.cpp"
   append(L");\n");
   append(L"  }");
-                                                            #line 1083 "CodeGeneratorJava.cpp.template"
+                                                            #line 1102 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1805 "CodeGeneratorJava.cpp"
+                                                            #line 1843 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 1087 "CodeGeneratorJava.cpp.template"
+                                                            #line 1106 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
@@ -1813,46 +1851,46 @@
                                                               {
                                                                 bool isPublic = (variable("tree").boolean() && variable("embedded").boolean())
                                                                              || (variable("nolexer").boolean() && strcmp(a->longName, "TOKEN") == 0);
-                                                            #line 1817 "CodeGeneratorJava.cpp"
+                                                            #line 1855 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 1097 "CodeGeneratorJava.cpp.template"
+                                                            #line 1116 "CodeGeneratorJava.cpp.template"
                                                                 print(isPublic ? "public" : "private");
-                                                            #line 1823 "CodeGeneratorJava.cpp"
+                                                            #line 1861 "CodeGeneratorJava.cpp"
   append(L" static ");
-                                                            #line 1098 "CodeGeneratorJava.cpp.template"
+                                                            #line 1117 "CodeGeneratorJava.cpp.template"
                                                                 if (targetLanguage == JAVA)
                                                                 {
-                                                            #line 1828 "CodeGeneratorJava.cpp"
+                                                            #line 1866 "CodeGeneratorJava.cpp"
   append(L"final");
-                                                            #line 1100 "CodeGeneratorJava.cpp.template"
+                                                            #line 1119 "CodeGeneratorJava.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1834 "CodeGeneratorJava.cpp"
+                                                            #line 1872 "CodeGeneratorJava.cpp"
   append(L"readonly");
-                                                            #line 1103 "CodeGeneratorJava.cpp.template"
+                                                            #line 1122 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1838 "CodeGeneratorJava.cpp"
+                                                            #line 1876 "CodeGeneratorJava.cpp"
   append(L" String[] ");
-                                                            #line 1104 "CodeGeneratorJava.cpp.template"
+                                                            #line 1123 "CodeGeneratorJava.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1842 "CodeGeneratorJava.cpp"
+                                                            #line 1880 "CodeGeneratorJava.cpp"
   append(L" =\n");
   append(L"  {\n");
-                                                            #line 1107 "CodeGeneratorJava.cpp.template"
+                                                            #line 1126 "CodeGeneratorJava.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1850 "CodeGeneratorJava.cpp"
+                                                            #line 1888 "CodeGeneratorJava.cpp"
   append(L",\n");
-                                                            #line 1112 "CodeGeneratorJava.cpp.template"
+                                                            #line 1131 "CodeGeneratorJava.cpp.template"
                                                                   }
-                                                            #line 1854 "CodeGeneratorJava.cpp"
+                                                            #line 1892 "CodeGeneratorJava.cpp"
   append(L"    \"");
-                                                            #line 1113 "CodeGeneratorJava.cpp.template"
+                                                            #line 1132 "CodeGeneratorJava.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1865,79 +1903,79 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1869 "CodeGeneratorJava.cpp"
+                                                            #line 1907 "CodeGeneratorJava.cpp"
   append(L"\"");
-                                                            #line 1125 "CodeGeneratorJava.cpp.template"
+                                                            #line 1144 "CodeGeneratorJava.cpp.template"
                                                                 }
-                                                            #line 1873 "CodeGeneratorJava.cpp"
+                                                            #line 1911 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 1127 "CodeGeneratorJava.cpp.template"
+                                                            #line 1146 "CodeGeneratorJava.cpp.template"
                                                               }
                                                             }
 
                                                             void CodeGeneratorJava::generateBinarySearch(const char *input, const char *outputPrefix, const char *outputSuffix, const char *map, size_t size)
                                                             {
-                                                            #line 1882 "CodeGeneratorJava.cpp"
+                                                            #line 1920 "CodeGeneratorJava.cpp"
   append(L"\n");
   append(L"int lo = 0, hi = ");
-                                                            #line 1133 "CodeGeneratorJava.cpp.template"
+                                                            #line 1152 "CodeGeneratorJava.cpp.template"
                                                               print(size / 3 - 1);
-                                                            #line 1887 "CodeGeneratorJava.cpp"
+                                                            #line 1925 "CodeGeneratorJava.cpp"
   append(L";\n");
   append(L"for (int m = ");
-                                                            #line 1135 "CodeGeneratorJava.cpp.template"
+                                                            #line 1154 "CodeGeneratorJava.cpp.template"
                                                               print((size / 3) >> 1);
-                                                            #line 1892 "CodeGeneratorJava.cpp"
+                                                            #line 1930 "CodeGeneratorJava.cpp"
   append(L"; ; m = (hi + lo) >> 1)\n");
   append(L"{\n");
   append(L"  if (");
-                                                            #line 1138 "CodeGeneratorJava.cpp.template"
+                                                            #line 1157 "CodeGeneratorJava.cpp.template"
                                                               print(map);
-                                                            #line 1898 "CodeGeneratorJava.cpp"
+                                                            #line 1936 "CodeGeneratorJava.cpp"
   append(L"[m] > ");
-                                                            #line 1139 "CodeGeneratorJava.cpp.template"
+                                                            #line 1158 "CodeGeneratorJava.cpp.template"
                                                               print(input);
-                                                            #line 1902 "CodeGeneratorJava.cpp"
+                                                            #line 1940 "CodeGeneratorJava.cpp"
   append(L") {hi = m - 1;}\n");
   append(L"  else if (");
-                                                            #line 1141 "CodeGeneratorJava.cpp.template"
+                                                            #line 1160 "CodeGeneratorJava.cpp.template"
                                                               print(map);
-                                                            #line 1907 "CodeGeneratorJava.cpp"
+                                                            #line 1945 "CodeGeneratorJava.cpp"
   append(L"[");
-                                                            #line 1142 "CodeGeneratorJava.cpp.template"
+                                                            #line 1161 "CodeGeneratorJava.cpp.template"
                                                               print(size / 3);
-                                                            #line 1911 "CodeGeneratorJava.cpp"
+                                                            #line 1949 "CodeGeneratorJava.cpp"
   append(L" + m] < ");
-                                                            #line 1143 "CodeGeneratorJava.cpp.template"
+                                                            #line 1162 "CodeGeneratorJava.cpp.template"
                                                               print(input);
-                                                            #line 1915 "CodeGeneratorJava.cpp"
+                                                            #line 1953 "CodeGeneratorJava.cpp"
   append(L") {lo = m + 1;}\n");
   append(L"  else {");
-                                                            #line 1145 "CodeGeneratorJava.cpp.template"
+                                                            #line 1164 "CodeGeneratorJava.cpp.template"
                                                               print(outputPrefix);
                                                               print(map);
-                                                            #line 1921 "CodeGeneratorJava.cpp"
+                                                            #line 1959 "CodeGeneratorJava.cpp"
   append(L"[");
-                                                            #line 1147 "CodeGeneratorJava.cpp.template"
+                                                            #line 1166 "CodeGeneratorJava.cpp.template"
                                                               print(size / 3 * 2);
-                                                            #line 1925 "CodeGeneratorJava.cpp"
+                                                            #line 1963 "CodeGeneratorJava.cpp"
   append(L" + m]");
-                                                            #line 1148 "CodeGeneratorJava.cpp.template"
+                                                            #line 1167 "CodeGeneratorJava.cpp.template"
                                                               print(outputSuffix);
-                                                            #line 1929 "CodeGeneratorJava.cpp"
+                                                            #line 1967 "CodeGeneratorJava.cpp"
   append(L";}\n");
   append(L"  if (lo > hi) {");
-                                                            #line 1150 "CodeGeneratorJava.cpp.template"
+                                                            #line 1169 "CodeGeneratorJava.cpp.template"
                                                               print(outputPrefix);
-                                                            #line 1934 "CodeGeneratorJava.cpp"
+                                                            #line 1972 "CodeGeneratorJava.cpp"
   append(L"0");
-                                                            #line 1151 "CodeGeneratorJava.cpp.template"
+                                                            #line 1170 "CodeGeneratorJava.cpp.template"
                                                               print(outputSuffix);
-                                                            #line 1938 "CodeGeneratorJava.cpp"
+                                                            #line 1976 "CodeGeneratorJava.cpp"
   append(L";}\n");
   append(L"}");
-                                                            #line 1153 "CodeGeneratorJava.cpp.template"
+                                                            #line 1172 "CodeGeneratorJava.cpp.template"
                                                             }
 
 // End

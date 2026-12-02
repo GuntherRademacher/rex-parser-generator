@@ -1,4 +1,4 @@
-// This file was generated on Thu Nov 19, 2026 22:29 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q EcmaScript.ebnf -ll 1 -backtrack -asi -javascript -main
 
 function EcmaScript(string)
@@ -69,6 +69,20 @@ function EcmaScript(string)
   {
     var o = e.getOffending();
     return o >= 0 ? EcmaScript.TOKEN[o] : null;
+  };
+
+  this.getExpectedTokenCodes = function(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = EcmaScript.getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
   };
 
   this.getExpectedTokenSet = function(e)
@@ -4963,7 +4977,7 @@ function EcmaScript(string)
 
 }
 
-EcmaScript.getTokenSet = function(tokenSetId)
+EcmaScript.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];
   var s = tokenSetId < 0 ? - tokenSetId : EcmaScript.INITIAL[tokenSetId] & 511;
@@ -4976,11 +4990,16 @@ EcmaScript.getTokenSet = function(tokenSetId)
     {
       if ((f & 1) != 0)
       {
-        set.push(EcmaScript.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+EcmaScript.getTokenSet = function(tokenSetId)
+{
+  return EcmaScript.getTokenSetCodes(tokenSetId).map(function(code) {return EcmaScript.TOKEN[code];});
 };
 
 EcmaScript.MAP0 =

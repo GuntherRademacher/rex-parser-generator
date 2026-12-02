@@ -1,4 +1,4 @@
-// This file was generated on Thu Dec 26, 2024 06:58 (UTC+01) by REx v6.1-SNAPSHOT which is Copyright (c) 1979-2024 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q XmlParser.ebnf -cpp -a XmlEventHandler
 
 #ifndef XMLPARSER_HPP
@@ -136,6 +136,23 @@ public:
     return e.getOffending() < 0 ? 0 : TOKEN[e.getOffending()];
   }
 
+  static void getExpectedTokenCodes(const ParseException &e, int *set, int size)
+  {
+    if (e.expected < 0)
+    {
+      getTokenSetCodes(- e.state, set, size);
+    }
+    else if (size == 1)
+    {
+      set[0] = -1;
+    }
+    else if (size > 1)
+    {
+      set[0] = e.expected;
+      set[1] = -1;
+    }
+  }
+
   static void getExpectedTokenSet(const ParseException &e, const wchar_t **set, int size)
   {
     if (e.expected < 0)
@@ -227,7 +244,7 @@ public:
   {
                                                             #line 73 "XmlParser.ebnf"
                                                             eh->startDocument();
-                                                            #line 231 "XmlParser.hpp"
+                                                            #line 248 "XmlParser.hpp"
     parse_prolog();
     parse_element();
     for (;;)
@@ -242,7 +259,7 @@ public:
     consume(1);                     // EOF
                                                             #line 74 "XmlParser.ebnf"
                                                             eh->endDocument();
-                                                            #line 246 "XmlParser.hpp"
+                                                            #line 263 "XmlParser.hpp"
   }
 
 private:
@@ -535,7 +552,7 @@ private:
                                                             int bn = b0;
                                                             int ln = e0 - bn;
                                                             eh->startElement(input + bn, ln);
-                                                            #line 539 "XmlParser.hpp"
+                                                            #line 556 "XmlParser.hpp"
     for (;;)
     {
       lookahead1(47);               // S | '/>' | '>'
@@ -561,7 +578,7 @@ private:
     }
                                                             #line 96 "XmlParser.ebnf"
                                                             eh->endAttributeList();
-                                                            #line 565 "XmlParser.hpp"
+                                                            #line 582 "XmlParser.hpp"
     lookahead1(37);                 // '/>' | '>'
     switch (l1)
     {
@@ -570,7 +587,7 @@ private:
         consume(31);                // '/>'
                                                             #line 97 "XmlParser.ebnf"
                                                             eh->endElement(input + bn, ln, input + e0, 0);
-                                                            #line 574 "XmlParser.hpp"
+                                                            #line 591 "XmlParser.hpp"
       }
       break;
     default:
@@ -578,11 +595,11 @@ private:
         consume(42);                // '>'
                                                             #line 98 "XmlParser.ebnf"
                                                             int bc = e0;
-                                                            #line 582 "XmlParser.hpp"
+                                                            #line 599 "XmlParser.hpp"
         parse_content();
                                                             #line 99 "XmlParser.ebnf"
                                                             beginContent = bc;
-                                                            #line 586 "XmlParser.hpp"
+                                                            #line 603 "XmlParser.hpp"
         parse_ETag();
       }
       break;
@@ -595,13 +612,13 @@ private:
     consume(3);                     // Name
                                                             #line 108 "XmlParser.ebnf"
                                                             attrName(input + b0, e0 - b0);
-                                                            #line 599 "XmlParser.hpp"
+                                                            #line 616 "XmlParser.hpp"
     parse_Eq();
     lookahead1(3);                  // AttValue
     consume(6);                     // AttValue
                                                             #line 109 "XmlParser.ebnf"
                                                             attrValue(input + b0 + 1, e0 - b0 - 2);
-                                                            #line 605 "XmlParser.hpp"
+                                                            #line 622 "XmlParser.hpp"
   }
 
   void parse_ETag()
@@ -609,12 +626,12 @@ private:
     consume(39);                    // '</'
                                                             #line 114 "XmlParser.ebnf"
                                                             size_t contentLength = b0 - beginContent;
-                                                            #line 613 "XmlParser.hpp"
+                                                            #line 630 "XmlParser.hpp"
     lookahead1(1);                  // Name
     consume(3);                     // Name
                                                             #line 115 "XmlParser.ebnf"
                                                             eh->endElement(input + b0, e0 - b0, input + beginContent, contentLength);
-                                                            #line 618 "XmlParser.hpp"
+                                                            #line 635 "XmlParser.hpp"
     lookahead1(27);                 // S | '>'
     if (l1 == 2)                    // S
     {
@@ -632,7 +649,7 @@ private:
       consume(9);                   // CharData
                                                             #line 119 "XmlParser.ebnf"
                                                             eh->characters(input + b0, e0 - b0);
-                                                            #line 636 "XmlParser.hpp"
+                                                            #line 653 "XmlParser.hpp"
     }
     for (;;)
     {
@@ -665,7 +682,7 @@ private:
         consume(9);                 // CharData
                                                             #line 127 "XmlParser.ebnf"
                                                             eh->characters(input + b0, e0 - b0);
-                                                            #line 669 "XmlParser.hpp"
+                                                            #line 686 "XmlParser.hpp"
       }
     }
   }
@@ -1531,6 +1548,31 @@ private:
     if (size > 0)
     {
       set[0] = 0;
+    }
+  }
+
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 511;
+    for (int i = 0; i < 67; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
     }
   }
 

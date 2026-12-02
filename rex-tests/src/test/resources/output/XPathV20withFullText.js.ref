@@ -1,4 +1,4 @@
-// This file was generated on Thu Nov 19, 2026 22:29 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q XPathV20withFullText.ebnf -javascript
 
 function XPathV20withFullText(string)
@@ -69,6 +69,20 @@ function XPathV20withFullText(string)
   {
     var o = e.getOffending();
     return o >= 0 ? XPathV20withFullText.TOKEN[o] : null;
+  };
+
+  this.getExpectedTokenCodes = function(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = XPathV20withFullText.getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
   };
 
   this.getExpectedTokenSet = function(e)
@@ -2683,7 +2697,7 @@ function XPathV20withFullText(string)
 
 }
 
-XPathV20withFullText.getTokenSet = function(tokenSetId)
+XPathV20withFullText.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];
   var s = tokenSetId < 0 ? - tokenSetId : XPathV20withFullText.INITIAL[tokenSetId] & 1023;
@@ -2697,11 +2711,16 @@ XPathV20withFullText.getTokenSet = function(tokenSetId)
     {
       if ((f & 1) != 0)
       {
-        set.push(XPathV20withFullText.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+XPathV20withFullText.getTokenSet = function(tokenSetId)
+{
+  return XPathV20withFullText.getTokenSetCodes(tokenSetId).map(function(code) {return XPathV20withFullText.TOKEN[code];});
 };
 
 XPathV20withFullText.MAP0 =

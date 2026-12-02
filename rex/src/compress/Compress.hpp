@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: Compress.ebnf -cpp -char -a rex
 
 #ifndef COMPRESS_HPP
@@ -103,6 +103,23 @@ public:
     return e.getOffending() < 0 ? 0 : TOKEN[e.getOffending()];
   }
 
+  static void getExpectedTokenCodes(const ParseException &e, int *set, int size)
+  {
+    if (e.expected < 0)
+    {
+      getTokenSetCodes(- e.state, set, size);
+    }
+    else if (size == 1)
+    {
+      set[0] = -1;
+    }
+    else if (size > 1)
+    {
+      set[0] = e.expected;
+      set[1] = -1;
+    }
+  }
+
   static void getExpectedTokenSet(const ParseException &e, const char **set, int size)
   {
     if (e.expected < 0)
@@ -196,7 +213,7 @@ public:
     consume(2);                     // Integer
                                                             #line 33 "Compress.ebnf"
                                                             add();
-                                                            #line 200 "Compress.hpp"
+                                                            #line 217 "Compress.hpp"
     for (;;)
     {
       lookahead1W(1);               // Whitespace | Integer | ','
@@ -208,7 +225,7 @@ public:
       consume(2);                   // Integer
                                                             #line 36 "Compress.ebnf"
                                                             add();
-                                                            #line 212 "Compress.hpp"
+                                                            #line 229 "Compress.hpp"
       lookahead1W(2);               // Whitespace | Integer | EOF | ','
       if (l1 == 3)                  // EOF
       {
@@ -366,11 +383,37 @@ private:
         }
       }
     }
-    if (size > 0)
+        if (size > 0)
     {
       set[0] = 0;
     }
   }
+
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 7;
+    for (int i = 0; i < 5; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
+    }
+  }
+
 
   static int ec(int t, int s)
   {

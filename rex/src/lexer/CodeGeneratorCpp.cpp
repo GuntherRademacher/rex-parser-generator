@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorCpp.cpp.template
                                                             #line 1 "CodeGeneratorCpp.cpp.template"
                                                             #include "../common/Memory.hpp"
@@ -1130,31 +1130,64 @@
   append(L"    }\n");
   append(L"  }\n");
   append(L"\n");
+  append(L"  static void getTokenSetCodes(int tokenSetId, int *set, int size)\n");
+  append(L"  {\n");
+  append(L"    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & ");
+                                                            #line 595 "CodeGeneratorCpp.cpp.template"
+                                                              print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
+                                                            #line 1139 "CodeGeneratorCpp.cpp"
+  append(L";\n");
+  append(L"    for (int i = 0; i < ");
+                                                            #line 597 "CodeGeneratorCpp.cpp.template"
+                                                              print(variable("t1").size);
+                                                            #line 1144 "CodeGeneratorCpp.cpp"
+  append(L"; i += 32)\n");
+  append(L"    {\n");
+  append(L"      int j = i;\n");
+  append(L"      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)\n");
+  append(L"      {\n");
+  append(L"        if ((f & 1) != 0)\n");
+  append(L"        {\n");
+  append(L"          if (size > 1)\n");
+  append(L"          {\n");
+  append(L"            set[0] = j;\n");
+  append(L"            ++set;\n");
+  append(L"            --size;\n");
+  append(L"          }\n");
+  append(L"        }\n");
+  append(L"      }\n");
+  append(L"    }\n");
+  append(L"    if (size > 0)\n");
+  append(L"    {\n");
+  append(L"      set[0] = -1;\n");
+  append(L"    }\n");
+  append(L"  }\n");
+  append(L"\n");
   append(L"  static int ec(int t, int s)\n");
   append(L"  {\n");
   append(L"    int i0 = t * ");
-                                                            #line 594 "CodeGeneratorCpp.cpp.template"
+                                                            #line 622 "CodeGeneratorCpp.cpp.template"
                                                               print(variable("transitionStateCount").integer());
-                                                            #line 1139 "CodeGeneratorCpp.cpp"
+                                                            #line 1172 "CodeGeneratorCpp.cpp"
   append(L" + s - 1;\n");
-                                                            #line 596 "CodeGeneratorCpp.cpp.template"
+                                                            #line 624 "CodeGeneratorCpp.cpp.template"
                                                               compressedMapAccessor(4, "i", "return ", "EXPECTED", &variable("t0bits").integer());
-                                                            #line 1143 "CodeGeneratorCpp.cpp"
+                                                            #line 1176 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"  }\n");
-                                                            #line 599 "CodeGeneratorCpp.cpp.template"
+                                                            #line 627 "CodeGeneratorCpp.cpp.template"
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::INTEGER) && strlen(a->name) == 2)
                                                               {
-                                                            #line 1151 "CodeGeneratorCpp.cpp"
+                                                            #line 1184 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"  static const int ");
-                                                            #line 604 "CodeGeneratorCpp.cpp.template"
+                                                            #line 632 "CodeGeneratorCpp.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1156 "CodeGeneratorCpp.cpp"
+                                                            #line 1189 "CodeGeneratorCpp.cpp"
   append(L"[];");
-                                                            #line 605 "CodeGeneratorCpp.cpp.template"
+                                                            #line 633 "CodeGeneratorCpp.cpp.template"
                                                               }
                                                               bool publicLabel = false;
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
@@ -1168,58 +1201,58 @@
                                                                   publicLabel = isPublic;
                                                                   if(isPublic) print(L"\npublic:");
                                                                 }
-                                                            #line 1172 "CodeGeneratorCpp.cpp"
+                                                            #line 1205 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"  static const ");
-                                                            #line 619 "CodeGeneratorCpp.cpp.template"
+                                                            #line 647 "CodeGeneratorCpp.cpp.template"
                                                                 print(variable("stringType").string());
                                                                 print(a->longName);
-                                                            #line 1178 "CodeGeneratorCpp.cpp"
+                                                            #line 1211 "CodeGeneratorCpp.cpp"
   append(L"[];");
-                                                            #line 621 "CodeGeneratorCpp.cpp.template"
+                                                            #line 649 "CodeGeneratorCpp.cpp.template"
                                                               }
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1184 "CodeGeneratorCpp.cpp"
+                                                            #line 1217 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  enum Token\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 628 "CodeGeneratorCpp.cpp.template"
+                                                            #line 656 "CodeGeneratorCpp.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 1197 "CodeGeneratorCpp.cpp"
+                                                            #line 1230 "CodeGeneratorCpp.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 635 "CodeGeneratorCpp.cpp.template"
+                                                            #line 663 "CodeGeneratorCpp.cpp.template"
                                                                   }
-                                                            #line 1202 "CodeGeneratorCpp.cpp"
+                                                            #line 1235 "CodeGeneratorCpp.cpp"
   append(L"/* ");
-                                                            #line 636 "CodeGeneratorCpp.cpp.template"
+                                                            #line 664 "CodeGeneratorCpp.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
-                                                            #line 1206 "CodeGeneratorCpp.cpp"
+                                                            #line 1239 "CodeGeneratorCpp.cpp"
   append(L" */ ");
-                                                            #line 637 "CodeGeneratorCpp.cpp.template"
+                                                            #line 665 "CodeGeneratorCpp.cpp.template"
                                                                   print(token.string(i));
                                                                 }
-                                                            #line 1211 "CodeGeneratorCpp.cpp"
+                                                            #line 1244 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 640 "CodeGeneratorCpp.cpp.template"
+                                                            #line 668 "CodeGeneratorCpp.cpp.template"
                                                               }
-                                                            #line 1216 "CodeGeneratorCpp.cpp"
+                                                            #line 1249 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"};\n");
-                                                            #line 643 "CodeGeneratorCpp.cpp.template"
+                                                            #line 671 "CodeGeneratorCpp.cpp.template"
                                                               generateData();
                                                               if (variable("selfTest").boolean())
                                                               {
-                                                            #line 1223 "CodeGeneratorCpp.cpp"
+                                                            #line 1256 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"  void selfTest(int set, int tokenId)\n");
   append(L"  {\n");
@@ -1255,25 +1288,25 @@
   append(L"  static void main(String[] args)\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 680 "CodeGeneratorCpp.cpp.template"
+                                                            #line 708 "CodeGeneratorCpp.cpp.template"
                                                                 print(Format::acceptableName<CString>(variable("classname").string()).c_str());
-                                                            #line 1261 "CodeGeneratorCpp.cpp"
+                                                            #line 1294 "CodeGeneratorCpp.cpp"
   append(L" testee();\n");
   append(L"    for (int e = 0; e < ");
-                                                            #line 682 "CodeGeneratorCpp.cpp.template"
+                                                            #line 710 "CodeGeneratorCpp.cpp.template"
                                                                 print(variable("a0").size);
-                                                            #line 1266 "CodeGeneratorCpp.cpp"
+                                                            #line 1299 "CodeGeneratorCpp.cpp"
   append(L"; ++e)\n");
   append(L"    {\n");
   append(L"      int s = INITIAL[e] & ");
-                                                            #line 685 "CodeGeneratorCpp.cpp.template"
+                                                            #line 713 "CodeGeneratorCpp.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 1272 "CodeGeneratorCpp.cpp"
+                                                            #line 1305 "CodeGeneratorCpp.cpp"
   append(L";\n");
   append(L"      for (int i = 0; i < ");
-                                                            #line 687 "CodeGeneratorCpp.cpp.template"
+                                                            #line 715 "CodeGeneratorCpp.cpp.template"
                                                                 print(variable("t1").size);
-                                                            #line 1277 "CodeGeneratorCpp.cpp"
+                                                            #line 1310 "CodeGeneratorCpp.cpp"
   append(L"; i += 32)\n");
   append(L"      {\n");
   append(L"        int j = i;\n");
@@ -1287,7 +1320,7 @@
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }\n");
-                                                            #line 701 "CodeGeneratorCpp.cpp.template"
+                                                            #line 729 "CodeGeneratorCpp.cpp.template"
                                                               }
                                                             }
 
@@ -1297,39 +1330,39 @@
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::INTEGER) && strlen(a->name) == 2)
                                                               {
-                                                            #line 1301 "CodeGeneratorCpp.cpp"
+                                                            #line 1334 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"const int ");
-                                                            #line 711 "CodeGeneratorCpp.cpp.template"
+                                                            #line 739 "CodeGeneratorCpp.cpp.template"
                                                                 print(Format::acceptableName<CString>(variable("classname").string()).c_str());
-                                                            #line 1306 "CodeGeneratorCpp.cpp"
+                                                            #line 1339 "CodeGeneratorCpp.cpp"
   append(L"::");
-                                                            #line 712 "CodeGeneratorCpp.cpp.template"
+                                                            #line 740 "CodeGeneratorCpp.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1310 "CodeGeneratorCpp.cpp"
+                                                            #line 1343 "CodeGeneratorCpp.cpp"
   append(L"[] =\n");
   append(L"{");
-                                                            #line 714 "CodeGeneratorCpp.cpp.template"
+                                                            #line 742 "CodeGeneratorCpp.cpp.template"
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + 2 > 119)
                                                                   {
                                                                     if (j) print(",");
-                                                            #line 1320 "CodeGeneratorCpp.cpp"
+                                                            #line 1353 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"/* ");
-                                                            #line 721 "CodeGeneratorCpp.cpp.template"
+                                                            #line 749 "CodeGeneratorCpp.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 1325 "CodeGeneratorCpp.cpp"
+                                                            #line 1358 "CodeGeneratorCpp.cpp"
   append(L" */ ");
-                                                            #line 722 "CodeGeneratorCpp.cpp.template"
+                                                            #line 750 "CodeGeneratorCpp.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 1331 "CodeGeneratorCpp.cpp"
+                                                            #line 1364 "CodeGeneratorCpp.cpp"
   append(L", ");
-                                                            #line 725 "CodeGeneratorCpp.cpp.template"
+                                                            #line 753 "CodeGeneratorCpp.cpp.template"
                                                                   }
                                                                   if (a->integer(j) != (int) 0x80000000)
                                                                   {
@@ -1337,50 +1370,50 @@
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 1341 "CodeGeneratorCpp.cpp"
+                                                            #line 1374 "CodeGeneratorCpp.cpp"
   append(L"(int) ");
-                                                            #line 732 "CodeGeneratorCpp.cpp.template"
+                                                            #line 760 "CodeGeneratorCpp.cpp.template"
                                                                     print(format.toString<char>(a->integer(j), 16, 0, 0, "0x", "0123456789abcdef"));
                                                                   }
                                                                 }
-                                                            #line 1347 "CodeGeneratorCpp.cpp"
+                                                            #line 1380 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"};\n");
-                                                            #line 737 "CodeGeneratorCpp.cpp.template"
+                                                            #line 765 "CodeGeneratorCpp.cpp.template"
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
-                                                            #line 1356 "CodeGeneratorCpp.cpp"
+                                                            #line 1389 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"const ");
-                                                            #line 743 "CodeGeneratorCpp.cpp.template"
+                                                            #line 771 "CodeGeneratorCpp.cpp.template"
                                                                 print(variable("stringType").string());
                                                                 print(Format::acceptableName<CString>(variable("classname").string()).c_str());
-                                                            #line 1362 "CodeGeneratorCpp.cpp"
+                                                            #line 1395 "CodeGeneratorCpp.cpp"
   append(L"::");
-                                                            #line 745 "CodeGeneratorCpp.cpp.template"
+                                                            #line 773 "CodeGeneratorCpp.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1366 "CodeGeneratorCpp.cpp"
+                                                            #line 1399 "CodeGeneratorCpp.cpp"
   append(L"[] =\n");
   append(L"{\n");
-                                                            #line 748 "CodeGeneratorCpp.cpp.template"
+                                                            #line 776 "CodeGeneratorCpp.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1374 "CodeGeneratorCpp.cpp"
+                                                            #line 1407 "CodeGeneratorCpp.cpp"
   append(L",\n");
-                                                            #line 753 "CodeGeneratorCpp.cpp.template"
+                                                            #line 781 "CodeGeneratorCpp.cpp.template"
                                                                   }
-                                                            #line 1378 "CodeGeneratorCpp.cpp"
+                                                            #line 1411 "CodeGeneratorCpp.cpp"
   append(L"  ");
-                                                            #line 754 "CodeGeneratorCpp.cpp.template"
+                                                            #line 782 "CodeGeneratorCpp.cpp.template"
                                                                   print(variable("stringPrefix").string());
-                                                            #line 1382 "CodeGeneratorCpp.cpp"
+                                                            #line 1415 "CodeGeneratorCpp.cpp"
   append(L"\"");
-                                                            #line 755 "CodeGeneratorCpp.cpp.template"
+                                                            #line 783 "CodeGeneratorCpp.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1393,15 +1426,15 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1397 "CodeGeneratorCpp.cpp"
+                                                            #line 1430 "CodeGeneratorCpp.cpp"
   append(L"\"");
-                                                            #line 767 "CodeGeneratorCpp.cpp.template"
+                                                            #line 795 "CodeGeneratorCpp.cpp.template"
                                                                   print(variable("stringSuffix").string());
                                                                 }
-                                                            #line 1402 "CodeGeneratorCpp.cpp"
+                                                            #line 1435 "CodeGeneratorCpp.cpp"
   append(L"\n");
   append(L"};\n");
-                                                            #line 771 "CodeGeneratorCpp.cpp.template"
+                                                            #line 799 "CodeGeneratorCpp.cpp.template"
                                                               }
                                                             }
 

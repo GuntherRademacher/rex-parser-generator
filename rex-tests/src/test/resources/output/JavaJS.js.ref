@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:17 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q Java.ebnf -backtrack -ll 2 -tree -main -javascript -name JavaJS
 
 function JavaJS(string, parsingEventHandler)
@@ -82,6 +82,20 @@ function JavaJS(string, parsingEventHandler)
   this.getNonterminalName = function(id)
   {
     return JavaJS.NONTERMINAL[id];
+  };
+
+  this.getExpectedTokenCodes = function(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = JavaJS.getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
   };
 
   this.getExpectedTokenSet = function(e)
@@ -9955,7 +9969,7 @@ JavaJS.XmlSerializer = function(log, indent)
   }
 };
 
-JavaJS.getTokenSet = function(tokenSetId)
+JavaJS.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];
   var s = tokenSetId < 0 ? - tokenSetId : JavaJS.INITIAL[tokenSetId] & 1023;
@@ -9969,11 +9983,16 @@ JavaJS.getTokenSet = function(tokenSetId)
     {
       if ((f & 1) != 0)
       {
-        set.push(JavaJS.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+JavaJS.getTokenSet = function(tokenSetId)
+{
+  return JavaJS.getTokenSetCodes(tokenSetId).map(function(code) {return JavaJS.TOKEN[code];});
 };
 
 JavaJS.TopDownTreeBuilder = function()

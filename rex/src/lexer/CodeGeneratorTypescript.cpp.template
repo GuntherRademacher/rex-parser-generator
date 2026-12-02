@@ -395,6 +395,11 @@
   {
     return getTokenSet(- state);
   }
+
+  getExpectedTokenCodes()
+  {
+    return getTokenSetCodes(- state);
+  }
 ~                                                             }
                                                               if (variable("trace").boolean())
                                                               {
@@ -437,9 +442,9 @@
   getTokenName(code) {return code >= 0 && code < Parser.TOKEN.length ? Parser.TOKEN[code] : null;}
 ~                                                             }
 ~
-  private static getTokenSet(tokenSetId: number)
+  private static getTokenSetCodes(tokenSetId: number): number[]
   {
-    var set: string[] = [];~                                  if (! variable("nolexer").boolean())
+    var set: number[] = [];~                                  if (! variable("nolexer").boolean())
                                                               {
 ~
     var s = tokenSetId < 0 ? - tokenSetId : Parser.INITIAL[tokenSetId] & ~
@@ -465,11 +470,16 @@
       {
         if ((f & 1) != 0)
         {
-          set.push(Parser.TOKEN[j]);
+          set.push(j);
         }
       }
     }
     return set;
+  }
+
+  private static getTokenSet(tokenSetId: number)
+  {
+    return Parser.getTokenSetCodes(tokenSetId).map(code => Parser.TOKEN[code]);
   }
 ~                                                             for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)

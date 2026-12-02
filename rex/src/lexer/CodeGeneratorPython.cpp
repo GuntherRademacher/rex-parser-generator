@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorPython.cpp.template
                                                             #line 1 "CodeGeneratorPython.cpp.template"
                                                             // generate CodeGeneratorPython.cpp using this command:
@@ -680,7 +680,7 @@
                                                             #line 681 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"@staticmethod\n");
-  append(L"def getTokenSet(tokenSetId):");
+  append(L"def getTokenSetCodes(tokenSetId):");
                                                             #line 382 "CodeGeneratorPython.cpp.template"
                                                               }
                                                               if (! variable("nolexer").boolean())
@@ -734,63 +734,71 @@
   append(L"\n");
   append(L"    while f != 0:\n");
   append(L"      if (f & 1) != 0:\n");
-  append(L"        tokenSet.append(");
-                                                            #line 410 "CodeGeneratorPython.cpp.template"
-                                                              print(variable("classname").string());
-                                                            #line 741 "CodeGeneratorPython.cpp"
-  append(L".TOKEN[j])\n");
+  append(L"        tokenSet.append(j)\n");
   append(L"        size += 1\n");
   append(L"      j += 1\n");
   append(L"      f = (f >> 1) & 0x7fffffff\n");
-  append(L"  return tokenSet");
-                                                            #line 415 "CodeGeneratorPython.cpp.template"
+  append(L"  return tokenSet\n");
+  append(L"\n");
+  append(L"@staticmethod\n");
+  append(L"def getTokenSet(tokenSetId):\n");
+  append(L"  return [");
+                                                            #line 418 "CodeGeneratorPython.cpp.template"
+                                                              print(variable("classname").string());
+                                                            #line 749 "CodeGeneratorPython.cpp"
+  append(L".TOKEN[code] for code in ");
+                                                            #line 419 "CodeGeneratorPython.cpp.template"
+                                                              print(variable("classname").string());
+                                                            #line 753 "CodeGeneratorPython.cpp"
+  append(L".getTokenSetCodes(tokenSetId)]");
+                                                            #line 421 "CodeGeneratorPython.cpp.template"
                                                               generateData();
                                                               indent--;
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 752 "CodeGeneratorPython.cpp"
+                                                            #line 760 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  public enum Token\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 423 "CodeGeneratorPython.cpp.template"
+                                                            #line 429 "CodeGeneratorPython.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 765 "CodeGeneratorPython.cpp"
+                                                            #line 773 "CodeGeneratorPython.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 430 "CodeGeneratorPython.cpp.template"
+                                                            #line 436 "CodeGeneratorPython.cpp.template"
                                                                   }
-                                                            #line 770 "CodeGeneratorPython.cpp"
+                                                            #line 778 "CodeGeneratorPython.cpp"
   append(L"/* ");
-                                                            #line 431 "CodeGeneratorPython.cpp.template"
+                                                            #line 437 "CodeGeneratorPython.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
-                                                            #line 774 "CodeGeneratorPython.cpp"
+                                                            #line 782 "CodeGeneratorPython.cpp"
   append(L" */ ");
-                                                            #line 432 "CodeGeneratorPython.cpp.template"
+                                                            #line 438 "CodeGeneratorPython.cpp.template"
                                                                   print(token.string(i));
                                                                 }
-                                                            #line 779 "CodeGeneratorPython.cpp"
+                                                            #line 787 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 435 "CodeGeneratorPython.cpp.template"
+                                                            #line 441 "CodeGeneratorPython.cpp.template"
                                                               }
                                                               if (variable("selfTest").boolean())
                                                               {
-                                                            #line 786 "CodeGeneratorPython.cpp"
+                                                            #line 794 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private void selfTest(int set, int tokenId)\n");
   append(L"  {\n");
   append(L"    String tokenString = ");
-                                                            #line 442 "CodeGeneratorPython.cpp.template"
+                                                            #line 448 "CodeGeneratorPython.cpp.template"
                                                                 print(clazz);
-                                                            #line 794 "CodeGeneratorPython.cpp"
+                                                            #line 802 "CodeGeneratorPython.cpp"
   append(L".TOKEN[tokenId];\n");
   append(L"    if (tokenString.startsWith(\"'\"))\n");
   append(L"    {\n");
@@ -823,40 +831,40 @@
   append(L"  public static void main(String[] args)\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 474 "CodeGeneratorPython.cpp.template"
+                                                            #line 480 "CodeGeneratorPython.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 829 "CodeGeneratorPython.cpp"
+                                                            #line 837 "CodeGeneratorPython.cpp"
   append(L" testee = new ");
-                                                            #line 475 "CodeGeneratorPython.cpp.template"
+                                                            #line 481 "CodeGeneratorPython.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 833 "CodeGeneratorPython.cpp"
+                                                            #line 841 "CodeGeneratorPython.cpp"
   append(L"();\n");
   append(L"    for (int e = 0; e < ");
-                                                            #line 477 "CodeGeneratorPython.cpp.template"
+                                                            #line 483 "CodeGeneratorPython.cpp.template"
                                                                 print(variable("a0").size);
-                                                            #line 838 "CodeGeneratorPython.cpp"
+                                                            #line 846 "CodeGeneratorPython.cpp"
   append(L"; ++e)\n");
   append(L"    {\n");
   append(L"      int s = INITIAL[e] & ");
-                                                            #line 480 "CodeGeneratorPython.cpp.template"
+                                                            #line 486 "CodeGeneratorPython.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 844 "CodeGeneratorPython.cpp"
+                                                            #line 852 "CodeGeneratorPython.cpp"
   append(L";\n");
   append(L"      for (int i = 0; i < ");
-                                                            #line 482 "CodeGeneratorPython.cpp.template"
+                                                            #line 488 "CodeGeneratorPython.cpp.template"
                                                                 print(variable("t1").size);
-                                                            #line 849 "CodeGeneratorPython.cpp"
+                                                            #line 857 "CodeGeneratorPython.cpp"
   append(L"; i += 32)\n");
   append(L"      {\n");
   append(L"        int j = i;\n");
   append(L"        int i0 = (i >> 5) * ");
-                                                            #line 486 "CodeGeneratorPython.cpp.template"
+                                                            #line 492 "CodeGeneratorPython.cpp.template"
                                                                 print(variable("transitionStateCount").integer());
-                                                            #line 856 "CodeGeneratorPython.cpp"
+                                                            #line 864 "CodeGeneratorPython.cpp"
   append(L" + s - 1;\n");
-                                                            #line 488 "CodeGeneratorPython.cpp.template"
+                                                            #line 494 "CodeGeneratorPython.cpp.template"
                                                                 compressedMapAccessor(8, "i", "f = ", "EXPECTED", &variable("t0bits").integer());
-                                                            #line 860 "CodeGeneratorPython.cpp"
+                                                            #line 868 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"        for ( ; f != 0; f >>>= 1, ++j)\n");
   append(L"        {\n");
@@ -868,54 +876,54 @@
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 499 "CodeGeneratorPython.cpp.template"
+                                                            #line 505 "CodeGeneratorPython.cpp.template"
                                                               }
-                                                            #line 874 "CodeGeneratorPython.cpp"
+                                                            #line 882 "CodeGeneratorPython.cpp"
   append(L"\n");
-                                                            #line 501 "CodeGeneratorPython.cpp.template"
+                                                            #line 507 "CodeGeneratorPython.cpp.template"
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 879 "CodeGeneratorPython.cpp"
+                                                            #line 887 "CodeGeneratorPython.cpp"
   append(L"}\n");
-                                                            #line 504 "CodeGeneratorPython.cpp.template"
+                                                            #line 510 "CodeGeneratorPython.cpp.template"
                                                               }
                                                             }
 
                                                             void CodeGeneratorPython::generateCompressedMap()
                                                             {
-                                                            #line 887 "CodeGeneratorPython.cpp"
+                                                            #line 895 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"public class ");
-                                                            #line 510 "CodeGeneratorPython.cpp.template"
+                                                            #line 516 "CodeGeneratorPython.cpp.template"
                                                               print(variable("classname").string());
-                                                            #line 892 "CodeGeneratorPython.cpp"
+                                                            #line 900 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"{\n");
   append(L"  public static int get(int i0)\n");
   append(L"  {\n");
   append(L"    if (i0 < 0x30000)\n");
   append(L"    {\n");
-                                                            #line 517 "CodeGeneratorPython.cpp.template"
+                                                            #line 523 "CodeGeneratorPython.cpp.template"
                                                               compressedMapAccessor(6, "i", "return ", "low", &variable("dtbits").integer());
-                                                            #line 901 "CodeGeneratorPython.cpp"
+                                                            #line 909 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"    else\n");
   append(L"    {");
-                                                            #line 521 "CodeGeneratorPython.cpp.template"
+                                                            #line 527 "CodeGeneratorPython.cpp.template"
                                                               indent += 3;
                                                               generateBinarySearch("i0", "return ", "", "HIGH", variable("rm").size);
                                                               indent -= 3;
-                                                            #line 910 "CodeGeneratorPython.cpp"
+                                                            #line 918 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 526 "CodeGeneratorPython.cpp.template"
+                                                            #line 532 "CodeGeneratorPython.cpp.template"
                                                               generateData();
-                                                            #line 916 "CodeGeneratorPython.cpp"
+                                                            #line 924 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"}\n");
-                                                            #line 529 "CodeGeneratorPython.cpp.template"
+                                                            #line 535 "CodeGeneratorPython.cpp.template"
                                                             }
 
                                                             void CodeGeneratorPython::generateData()
@@ -938,14 +946,14 @@
                                                                     && (a->hasType(CGVariable::INTEGER) || a->hasType(CGVariable::UNSIGNED))
                                                                     && strlen(a->name) == 2)
                                                               {
-                                                            #line 942 "CodeGeneratorPython.cpp"
+                                                            #line 950 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"\n");
-                                                            #line 553 "CodeGeneratorPython.cpp.template"
+                                                            #line 559 "CodeGeneratorPython.cpp.template"
                                                                 print(a->longName);
-                                                            #line 947 "CodeGeneratorPython.cpp"
+                                                            #line 955 "CodeGeneratorPython.cpp"
   append(L" = [");
-                                                            #line 554 "CodeGeneratorPython.cpp.template"
+                                                            #line 560 "CodeGeneratorPython.cpp.template"
                                                                 ++indent;
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
@@ -953,24 +961,24 @@
                                                                   {
                                                                     if (j)
                                                                     {
-                                                            #line 957 "CodeGeneratorPython.cpp"
+                                                            #line 965 "CodeGeneratorPython.cpp"
   append(L", ");
-                                                            #line 561 "CodeGeneratorPython.cpp.template"
+                                                            #line 567 "CodeGeneratorPython.cpp.template"
                                                                     }
                                                                     print(limit + 2 - lineLength(), " ");
-                                                            #line 962 "CodeGeneratorPython.cpp"
+                                                            #line 970 "CodeGeneratorPython.cpp"
   append(L"# ");
-                                                            #line 563 "CodeGeneratorPython.cpp.template"
+                                                            #line 569 "CodeGeneratorPython.cpp.template"
                                                                     print(format.toString<char>(j, 10, size));
-                                                            #line 966 "CodeGeneratorPython.cpp"
+                                                            #line 974 "CodeGeneratorPython.cpp"
   append(L"\n");
-                                                            #line 565 "CodeGeneratorPython.cpp.template"
+                                                            #line 571 "CodeGeneratorPython.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 972 "CodeGeneratorPython.cpp"
+                                                            #line 980 "CodeGeneratorPython.cpp"
   append(L", ");
-                                                            #line 568 "CodeGeneratorPython.cpp.template"
+                                                            #line 574 "CodeGeneratorPython.cpp.template"
                                                                   }
                                                                   if (a->hasType(CGVariable::UNSIGNED))
                                                                   {
@@ -981,34 +989,34 @@
                                                                     print(a->integer(j));
                                                                   }
                                                                 }
-                                                            #line 985 "CodeGeneratorPython.cpp"
+                                                            #line 993 "CodeGeneratorPython.cpp"
   append(L"]");
-                                                            #line 578 "CodeGeneratorPython.cpp.template"
+                                                            #line 584 "CodeGeneratorPython.cpp.template"
                                                                 --indent;
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
-                                                            #line 994 "CodeGeneratorPython.cpp"
+                                                            #line 1002 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"\n");
-                                                            #line 586 "CodeGeneratorPython.cpp.template"
+                                                            #line 592 "CodeGeneratorPython.cpp.template"
                                                                 print(a->longName);
-                                                            #line 999 "CodeGeneratorPython.cpp"
+                                                            #line 1007 "CodeGeneratorPython.cpp"
   append(L" = [\n");
-                                                            #line 588 "CodeGeneratorPython.cpp.template"
+                                                            #line 594 "CodeGeneratorPython.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1006 "CodeGeneratorPython.cpp"
+                                                            #line 1014 "CodeGeneratorPython.cpp"
   append(L",\n");
-                                                            #line 593 "CodeGeneratorPython.cpp.template"
+                                                            #line 599 "CodeGeneratorPython.cpp.template"
                                                                   }
-                                                            #line 1010 "CodeGeneratorPython.cpp"
+                                                            #line 1018 "CodeGeneratorPython.cpp"
   append(L"    \"");
-                                                            #line 594 "CodeGeneratorPython.cpp.template"
+                                                            #line 600 "CodeGeneratorPython.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1021,79 +1029,79 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1025 "CodeGeneratorPython.cpp"
+                                                            #line 1033 "CodeGeneratorPython.cpp"
   append(L"\"");
-                                                            #line 606 "CodeGeneratorPython.cpp.template"
+                                                            #line 612 "CodeGeneratorPython.cpp.template"
                                                                 }
-                                                            #line 1029 "CodeGeneratorPython.cpp"
+                                                            #line 1037 "CodeGeneratorPython.cpp"
   append(L"]");
-                                                            #line 607 "CodeGeneratorPython.cpp.template"
+                                                            #line 613 "CodeGeneratorPython.cpp.template"
                                                               }
                                                             }
 
                                                             void CodeGeneratorPython::generateBinarySearch(const char *input, const char *outputPrefix, const char *outputSuffix, const char *map, size_t size)
                                                             {
-                                                            #line 1037 "CodeGeneratorPython.cpp"
+                                                            #line 1045 "CodeGeneratorPython.cpp"
   append(L"\n");
   append(L"int lo = 0, hi = ");
-                                                            #line 613 "CodeGeneratorPython.cpp.template"
+                                                            #line 619 "CodeGeneratorPython.cpp.template"
                                                               print(size / 3 - 1);
-                                                            #line 1042 "CodeGeneratorPython.cpp"
+                                                            #line 1050 "CodeGeneratorPython.cpp"
   append(L";\n");
   append(L"for (int m = ");
-                                                            #line 615 "CodeGeneratorPython.cpp.template"
+                                                            #line 621 "CodeGeneratorPython.cpp.template"
                                                               print((size / 3) >> 1);
-                                                            #line 1047 "CodeGeneratorPython.cpp"
+                                                            #line 1055 "CodeGeneratorPython.cpp"
   append(L"; ; m = (hi + lo) >> 1)\n");
   append(L"{\n");
   append(L"  if (");
-                                                            #line 618 "CodeGeneratorPython.cpp.template"
+                                                            #line 624 "CodeGeneratorPython.cpp.template"
                                                               print(map);
-                                                            #line 1053 "CodeGeneratorPython.cpp"
+                                                            #line 1061 "CodeGeneratorPython.cpp"
   append(L"[m] > ");
-                                                            #line 619 "CodeGeneratorPython.cpp.template"
+                                                            #line 625 "CodeGeneratorPython.cpp.template"
                                                               print(input);
-                                                            #line 1057 "CodeGeneratorPython.cpp"
+                                                            #line 1065 "CodeGeneratorPython.cpp"
   append(L") {hi = m - 1;}\n");
   append(L"  elif ");
-                                                            #line 621 "CodeGeneratorPython.cpp.template"
+                                                            #line 627 "CodeGeneratorPython.cpp.template"
                                                               print(map);
-                                                            #line 1062 "CodeGeneratorPython.cpp"
-  append(L"[");
-                                                            #line 622 "CodeGeneratorPython.cpp.template"
-                                                              print(size / 3);
-                                                            #line 1066 "CodeGeneratorPython.cpp"
-  append(L" + m] < ");
-                                                            #line 623 "CodeGeneratorPython.cpp.template"
-                                                              print(input);
                                                             #line 1070 "CodeGeneratorPython.cpp"
+  append(L"[");
+                                                            #line 628 "CodeGeneratorPython.cpp.template"
+                                                              print(size / 3);
+                                                            #line 1074 "CodeGeneratorPython.cpp"
+  append(L" + m] < ");
+                                                            #line 629 "CodeGeneratorPython.cpp.template"
+                                                              print(input);
+                                                            #line 1078 "CodeGeneratorPython.cpp"
   append(L":\n");
   append(L"    lo = m + 1\n");
   append(L"  else:");
-                                                            #line 626 "CodeGeneratorPython.cpp.template"
+                                                            #line 632 "CodeGeneratorPython.cpp.template"
                                                               print(outputPrefix);
                                                               print(map);
-                                                            #line 1077 "CodeGeneratorPython.cpp"
-  append(L"[");
-                                                            #line 628 "CodeGeneratorPython.cpp.template"
-                                                              print(size / 3 * 2);
-                                                            #line 1081 "CodeGeneratorPython.cpp"
-  append(L" + m]");
-                                                            #line 629 "CodeGeneratorPython.cpp.template"
-                                                              print(outputSuffix);
                                                             #line 1085 "CodeGeneratorPython.cpp"
+  append(L"[");
+                                                            #line 634 "CodeGeneratorPython.cpp.template"
+                                                              print(size / 3 * 2);
+                                                            #line 1089 "CodeGeneratorPython.cpp"
+  append(L" + m]");
+                                                            #line 635 "CodeGeneratorPython.cpp.template"
+                                                              print(outputSuffix);
+                                                            #line 1093 "CodeGeneratorPython.cpp"
   append(L";}\n");
   append(L"  if (lo > hi) {");
-                                                            #line 631 "CodeGeneratorPython.cpp.template"
+                                                            #line 637 "CodeGeneratorPython.cpp.template"
                                                               print(outputPrefix);
-                                                            #line 1090 "CodeGeneratorPython.cpp"
+                                                            #line 1098 "CodeGeneratorPython.cpp"
   append(L"0");
-                                                            #line 632 "CodeGeneratorPython.cpp.template"
+                                                            #line 638 "CodeGeneratorPython.cpp.template"
                                                               print(outputSuffix);
-                                                            #line 1094 "CodeGeneratorPython.cpp"
+                                                            #line 1102 "CodeGeneratorPython.cpp"
   append(L";}\n");
   append(L"}");
-                                                            #line 634 "CodeGeneratorPython.cpp.template"
+                                                            #line 640 "CodeGeneratorPython.cpp.template"
                                                             }
 
 // End

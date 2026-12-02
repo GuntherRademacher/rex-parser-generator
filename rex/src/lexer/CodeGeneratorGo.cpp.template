@@ -417,11 +417,11 @@ func flushTrace() {
   public static int getTokenSetCount() {return ~                print(variable("entrycount").integer());
                                                ~;}
 
-func GetTokenSet(tokenSetId int) []string {~                  }
+func GetTokenSetCodes(tokenSetId int) []int {~                }
                                                               else
                                                               {
 ~
-func getTokenSet(tokenSetId int) []string {~                  }
+func getTokenSetCodes(tokenSetId int) []int {~                }
                                                               if (! variable("nolexer").boolean())
                                                               {
 ~
@@ -433,7 +433,7 @@ func getTokenSet(tokenSetId int) []string {~                  }
                               ~
   }~                                                          }
 ~
-  set := []string {}
+  set := []int {}
   size := 0
   for i := 0; i < ~                                           print(variable("t1").size);
                   ~; i += 32 {
@@ -450,14 +450,32 @@ func getTokenSet(tokenSetId int) []string {~                  }
 ~)
     for ; f != 0; f >>= 1 {
       if (f & 1) != 0 {
-        set = append(set, ~                                   print(variable("tree").boolean() || variable("nolexer").boolean() ? "TOKEN" : "token");
-~[j])
+        set = append(set, j)
         size++
       }
       j++
     }
   }
   return set[:size]
+}
+
+~                                                             if (variable("nolexer").boolean())
+                                                              {
+~
+func GetTokenSet(tokenSetId int) []string {
+  codes := GetTokenSetCodes(tokenSetId)~                      }
+                                                              else
+                                                              {
+~
+func getTokenSet(tokenSetId int) []string {
+  codes := getTokenSetCodes(tokenSetId)~                      }
+~
+  set := make([]string, len(codes))
+  for i, code := range codes {
+    set[i] = ~                                                print(variable("tree").boolean() || variable("nolexer").boolean() ? "TOKEN" : "token");
+             ~[code]
+  }
+  return set
 }~                                                            generateData();
                                                               if (! variable("embedded").boolean())
                                                               {

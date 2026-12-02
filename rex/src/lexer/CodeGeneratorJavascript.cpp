@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorJavascript.cpp.template
                                                             #line 1 "CodeGeneratorJavascript.cpp.template"
                                                             #include "../common/Memory.hpp"
@@ -739,7 +739,7 @@
                                                             #line 438 "CodeGeneratorJavascript.cpp.template"
                                                               print(variable("classname").string());
                                                             #line 742 "CodeGeneratorJavascript.cpp"
-  append(L".getTokenSet = function(tokenSetId)\n");
+  append(L".getTokenSetCodes = function(tokenSetId)\n");
   append(L"{\n");
   append(L"  var set = [];");
                                                             #line 441 "CodeGeneratorJavascript.cpp.template"
@@ -795,41 +795,53 @@
   append(L"    {\n");
   append(L"      if ((f & 1) != 0)\n");
   append(L"      {\n");
-  append(L"        set.push(");
-                                                            #line 468 "CodeGeneratorJavascript.cpp.template"
-                                                              print(variable("classname").string());
-                                                            #line 802 "CodeGeneratorJavascript.cpp"
-  append(L".TOKEN[j]);\n");
+  append(L"        set.push(j);\n");
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }\n");
   append(L"  return set;\n");
   append(L"};\n");
+  append(L"\n");
                                                             #line 475 "CodeGeneratorJavascript.cpp.template"
+                                                              print(variable("classname").string());
+                                                            #line 808 "CodeGeneratorJavascript.cpp"
+  append(L".getTokenSet = function(tokenSetId)\n");
+  append(L"{\n");
+  append(L"  return ");
+                                                            #line 478 "CodeGeneratorJavascript.cpp.template"
+                                                              print(variable("classname").string());
+                                                            #line 814 "CodeGeneratorJavascript.cpp"
+  append(L".getTokenSetCodes(tokenSetId).map(function(code) {return ");
+                                                            #line 480 "CodeGeneratorJavascript.cpp.template"
+                                                              print(variable("classname").string());
+                                                            #line 818 "CodeGeneratorJavascript.cpp"
+  append(L".TOKEN[code];});\n");
+  append(L"};\n");
+                                                            #line 483 "CodeGeneratorJavascript.cpp.template"
                                                               if (variable("tree").boolean())
                                                               {
                                                                 if (variable("emitParseTreeBuilder").boolean())
                                                                 {
-                                                            #line 814 "CodeGeneratorJavascript.cpp"
+                                                            #line 826 "CodeGeneratorJavascript.cpp"
   append(L"\n");
-                                                            #line 480 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 488 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 818 "CodeGeneratorJavascript.cpp"
+                                                            #line 830 "CodeGeneratorJavascript.cpp"
   append(L".ParseTreeBuilder = function()\n");
   append(L"{\n");
   append(L"  var input;\n");
   append(L"  var stack;\n");
   append(L"  var top;\n");
-                                                            #line 486 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 494 "CodeGeneratorJavascript.cpp.template"
                                                                   if (variable("useGlr").boolean() && ! variable("resolvesAmbiguity").boolean())
                                                                   {
-                                                            #line 827 "CodeGeneratorJavascript.cpp"
+                                                            #line 839 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"  this.getStack = function() {return stack;}\n");
   append(L"  this.getTop = function() {return top;}\n");
-                                                            #line 491 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 499 "CodeGeneratorJavascript.cpp.template"
                                                                   }
-                                                            #line 833 "CodeGeneratorJavascript.cpp"
+                                                            #line 845 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"  this.reset = function(string)\n");
   append(L"  {\n");
@@ -840,18 +852,18 @@
   append(L"\n");
   append(L"  this.nonterminal = function(id, begin, end, count)\n");
   append(L"  {");
-                                                            #line 501 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 509 "CodeGeneratorJavascript.cpp.template"
                                                                   if (variable("useGlr").boolean() && ! variable("resolvesAmbiguity").boolean())
                                                                   {
-                                                            #line 847 "CodeGeneratorJavascript.cpp"
+                                                            #line 859 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"    if (count > top + 1)\n");
   append(L"    {\n");
   append(L"      var content = this.pop(top + 1);\n");
   append(L"      this.nonterminal(");
-                                                            #line 507 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 515 "CodeGeneratorJavascript.cpp.template"
                                                                     print(variable("unambiguousId").integer());
-                                                            #line 855 "CodeGeneratorJavascript.cpp"
+                                                            #line 867 "CodeGeneratorJavascript.cpp"
   append(L", begin, content.length == 0 ? end : content[0].begin, 0);\n");
   append(L"      for (var i = 0; i < content.length; ++i)\n");
   append(L"      {\n");
@@ -859,34 +871,34 @@
   append(L"      }\n");
   append(L"      count = top + 1;\n");
   append(L"    }");
-                                                            #line 514 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 522 "CodeGeneratorJavascript.cpp.template"
                                                                   }
-                                                            #line 865 "CodeGeneratorJavascript.cpp"
+                                                            #line 877 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"    this.push(new ");
-                                                            #line 516 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 524 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 870 "CodeGeneratorJavascript.cpp"
+                                                            #line 882 "CodeGeneratorJavascript.cpp"
   append(L".Nonterminal(id, begin, end, this.pop(count)));\n");
   append(L"  };\n");
-                                                            #line 519 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 527 "CodeGeneratorJavascript.cpp.template"
                                                                   if (variable("useGlr").boolean() && variable("resolvesAmbiguity").boolean())
                                                                   {
-                                                            #line 876 "CodeGeneratorJavascript.cpp"
+                                                            #line 888 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"  this.ambiguity = function(begin, end)\n");
   append(L"  {\n");
   append(L"  };\n");
-                                                            #line 525 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 533 "CodeGeneratorJavascript.cpp.template"
                                                                   }
-                                                            #line 883 "CodeGeneratorJavascript.cpp"
+                                                            #line 895 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"  this.terminal = function(id, begin, end)\n");
   append(L"  {\n");
   append(L"    this.push(new ");
-                                                            #line 529 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 537 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 890 "CodeGeneratorJavascript.cpp"
+                                                            #line 902 "CodeGeneratorJavascript.cpp"
   append(L".Terminal(id, begin, end));\n");
   append(L"  };\n");
   append(L"\n");
@@ -912,15 +924,15 @@
   append(L"    return stack.slice(top + 1, top + 1 + count);\n");
   append(L"  };\n");
   append(L"};\n");
-                                                            #line 555 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 563 "CodeGeneratorJavascript.cpp.template"
                                                                 }
                                                                 if (variable("emitTopDownTreeBuilder").boolean())
                                                                 {
-                                                            #line 920 "CodeGeneratorJavascript.cpp"
+                                                            #line 932 "CodeGeneratorJavascript.cpp"
   append(L"\n");
-                                                            #line 559 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 567 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 924 "CodeGeneratorJavascript.cpp"
+                                                            #line 936 "CodeGeneratorJavascript.cpp"
   append(L".TopDownTreeBuilder = function()\n");
   append(L"{\n");
   append(L"  var input = null;\n");
@@ -935,9 +947,9 @@
   append(L"  this.startNonterminal = function(id, begin)\n");
   append(L"  {\n");
   append(L"    var nonterminal = new ");
-                                                            #line 573 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 581 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 941 "CodeGeneratorJavascript.cpp"
+                                                            #line 953 "CodeGeneratorJavascript.cpp"
   append(L".Nonterminal(id, begin, begin, []);\n");
   append(L"    if (stack.length > 0) addChild(nonterminal);\n");
   append(L"    stack.push(nonterminal);\n");
@@ -952,9 +964,9 @@
   append(L"  this.terminal = function(id, begin, end)\n");
   append(L"  {\n");
   append(L"    addChild(new ");
-                                                            #line 587 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 595 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 958 "CodeGeneratorJavascript.cpp"
+                                                            #line 970 "CodeGeneratorJavascript.cpp"
   append(L".Terminal(id, begin, end));\n");
   append(L"  };\n");
   append(L"\n");
@@ -976,15 +988,15 @@
   append(L"    stack[0].send(e);\n");
   append(L"  };\n");
   append(L"};\n");
-                                                            #line 609 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 617 "CodeGeneratorJavascript.cpp.template"
                                                                 }
                                                                 if (variable("emitTreeNodes").boolean())
                                                                 {
-                                                            #line 984 "CodeGeneratorJavascript.cpp"
+                                                            #line 996 "CodeGeneratorJavascript.cpp"
   append(L"\n");
-                                                            #line 613 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 621 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 988 "CodeGeneratorJavascript.cpp"
+                                                            #line 1000 "CodeGeneratorJavascript.cpp"
   append(L".Terminal = function(id, begin, end)\n");
   append(L"{\n");
   append(L"  this.id = id;\n");
@@ -994,9 +1006,9 @@
   append(L"  this.getName = function()\n");
   append(L"  {\n");
   append(L"    return ");
-                                                            #line 622 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 630 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 1000 "CodeGeneratorJavascript.cpp"
+                                                            #line 1012 "CodeGeneratorJavascript.cpp"
   append(L".TOKEN[id];\n");
   append(L"  };\n");
   append(L"\n");
@@ -1006,9 +1018,9 @@
   append(L"  };\n");
   append(L"};\n");
   append(L"\n");
-                                                            #line 632 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 640 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("classname").string());
-                                                            #line 1012 "CodeGeneratorJavascript.cpp"
+                                                            #line 1024 "CodeGeneratorJavascript.cpp"
   append(L".Nonterminal = function(id, begin, end, children)\n");
   append(L"{\n");
   append(L"  this.id = id;\n");
@@ -1019,20 +1031,20 @@
   append(L"  this.getName = function()\n");
   append(L"  {\n");
   append(L"    return ");
-                                                            #line 642 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 650 "CodeGeneratorJavascript.cpp.template"
                                                                   if (variable("useGlr").boolean() && ! variable("resolvesAmbiguity").boolean())
                                                                   {
                                                                     print(L"id >= 0 ? ");
                                                                   }
                                                                   print(variable("classname").string());
-                                                            #line 1029 "CodeGeneratorJavascript.cpp"
+                                                            #line 1041 "CodeGeneratorJavascript.cpp"
   append(L".NONTERMINAL[id]");
-                                                            #line 647 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 655 "CodeGeneratorJavascript.cpp.template"
                                                                   if (variable("useGlr").boolean() && ! variable("resolvesAmbiguity").boolean())
                                                                   {
                                                                     print(L" : id == -2 ? \"ALTERNATIVE\" : id == -3 ? \"AMBIGUOUS\" : id == -4 ? \"UNAMBIGUOUS\" : null");
                                                                   }
-                                                            #line 1036 "CodeGeneratorJavascript.cpp"
+                                                            #line 1048 "CodeGeneratorJavascript.cpp"
   append(L";\n");
   append(L"  };\n");
   append(L"\n");
@@ -1054,45 +1066,45 @@
   append(L"    e.endNonterminal(id, end);\n");
   append(L"  };\n");
   append(L"};\n");
-                                                            #line 672 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 680 "CodeGeneratorJavascript.cpp.template"
                                                                 }
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::INTEGER) && strlen(a->name) == 2)
                                                               {
-                                                            #line 1065 "CodeGeneratorJavascript.cpp"
+                                                            #line 1077 "CodeGeneratorJavascript.cpp"
   append(L"\n");
-                                                            #line 679 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 687 "CodeGeneratorJavascript.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1069 "CodeGeneratorJavascript.cpp"
+                                                            #line 1081 "CodeGeneratorJavascript.cpp"
   append(L".");
-                                                            #line 680 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 688 "CodeGeneratorJavascript.cpp.template"
                                                                 print(a->getLongName());
-                                                            #line 1073 "CodeGeneratorJavascript.cpp"
+                                                            #line 1085 "CodeGeneratorJavascript.cpp"
   append(L" =\n");
   append(L"[");
-                                                            #line 682 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 690 "CodeGeneratorJavascript.cpp.template"
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + 2 > 119)
                                                                   {
                                                                     if (j) print(",");
-                                                            #line 1083 "CodeGeneratorJavascript.cpp"
+                                                            #line 1095 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"  /* ");
-                                                            #line 689 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 697 "CodeGeneratorJavascript.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 1088 "CodeGeneratorJavascript.cpp"
+                                                            #line 1100 "CodeGeneratorJavascript.cpp"
   append(L" */ ");
-                                                            #line 690 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 698 "CodeGeneratorJavascript.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 1094 "CodeGeneratorJavascript.cpp"
+                                                            #line 1106 "CodeGeneratorJavascript.cpp"
   append(L", ");
-                                                            #line 693 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 701 "CodeGeneratorJavascript.cpp.template"
                                                                   }
                                                                   if (a->integer(j) != (int) 0x80000000)
                                                                   {
@@ -1103,42 +1115,42 @@
                                                                     print(format.toString<char>(a->integer(j), 16, 0, 0, "0x", "0123456789abcdef"));
                                                                   }
                                                                 }
-                                                            #line 1107 "CodeGeneratorJavascript.cpp"
+                                                            #line 1119 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"];\n");
-                                                            #line 705 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 713 "CodeGeneratorJavascript.cpp.template"
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
-                                                            #line 1116 "CodeGeneratorJavascript.cpp"
+                                                            #line 1128 "CodeGeneratorJavascript.cpp"
   append(L"\n");
-                                                            #line 711 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 719 "CodeGeneratorJavascript.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1120 "CodeGeneratorJavascript.cpp"
+                                                            #line 1132 "CodeGeneratorJavascript.cpp"
   append(L".");
-                                                            #line 712 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 720 "CodeGeneratorJavascript.cpp.template"
                                                                 print(a->getLongName());
-                                                            #line 1124 "CodeGeneratorJavascript.cpp"
+                                                            #line 1136 "CodeGeneratorJavascript.cpp"
   append(L" =\n");
   append(L"[\n");
-                                                            #line 715 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 723 "CodeGeneratorJavascript.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1132 "CodeGeneratorJavascript.cpp"
+                                                            #line 1144 "CodeGeneratorJavascript.cpp"
   append(L",\n");
-                                                            #line 720 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 728 "CodeGeneratorJavascript.cpp.template"
                                                                   }
-                                                            #line 1136 "CodeGeneratorJavascript.cpp"
+                                                            #line 1148 "CodeGeneratorJavascript.cpp"
   append(L"  ");
-                                                            #line 721 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 729 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("stringPrefix").string());
-                                                            #line 1140 "CodeGeneratorJavascript.cpp"
+                                                            #line 1152 "CodeGeneratorJavascript.cpp"
   append(L"\"");
-                                                            #line 722 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 730 "CodeGeneratorJavascript.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1151,49 +1163,49 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1155 "CodeGeneratorJavascript.cpp"
+                                                            #line 1167 "CodeGeneratorJavascript.cpp"
   append(L"\"");
-                                                            #line 734 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 742 "CodeGeneratorJavascript.cpp.template"
                                                                   print(variable("stringSuffix").string());
                                                                 }
-                                                            #line 1160 "CodeGeneratorJavascript.cpp"
+                                                            #line 1172 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"];\n");
-                                                            #line 738 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 746 "CodeGeneratorJavascript.cpp.template"
                                                               }
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1167 "CodeGeneratorJavascript.cpp"
+                                                            #line 1179 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"var ");
-                                                            #line 742 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 750 "CodeGeneratorJavascript.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 1172 "CodeGeneratorJavascript.cpp"
+                                                            #line 1184 "CodeGeneratorJavascript.cpp"
   append(L".Token =\n");
   append(L"{\n");
   append(L"  ");
-                                                            #line 745 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 753 "CodeGeneratorJavascript.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 1183 "CodeGeneratorJavascript.cpp"
+                                                            #line 1195 "CodeGeneratorJavascript.cpp"
   append(L",\n");
   append(L"  ");
-                                                            #line 752 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 760 "CodeGeneratorJavascript.cpp.template"
                                                                   }
                                                                   print(token.string(i));
-                                                            #line 1189 "CodeGeneratorJavascript.cpp"
+                                                            #line 1201 "CodeGeneratorJavascript.cpp"
   append(L":");
-                                                            #line 754 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 762 "CodeGeneratorJavascript.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
                                                                 }
-                                                            #line 1194 "CodeGeneratorJavascript.cpp"
+                                                            #line 1206 "CodeGeneratorJavascript.cpp"
   append(L"\n");
   append(L"};\n");
-                                                            #line 758 "CodeGeneratorJavascript.cpp.template"
+                                                            #line 766 "CodeGeneratorJavascript.cpp.template"
                                                               }
                                                             }
 

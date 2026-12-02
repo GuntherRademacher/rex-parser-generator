@@ -436,7 +436,7 @@
 ~                                                             }
 ~
 ~                                                             print(variable("classname").string());
-~.getTokenSet = function(tokenSetId)
+~.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];~                                              if (! variable("nolexer").boolean())
                                                               {
@@ -465,12 +465,20 @@
     {
       if ((f & 1) != 0)
       {
-        set.push(~                                            print(variable("classname").string());
-                 ~.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+~                                                             print(variable("classname").string());
+~.getTokenSet = function(tokenSetId)
+{
+  return ~                                                    print(variable("classname").string());
+         ~.getTokenSetCodes(tokenSetId).map(function(code) {return ~
+                                                              print(variable("classname").string());
+                                                                   ~.TOKEN[code];});
 };
 ~                                                             if (variable("tree").boolean())
                                                               {

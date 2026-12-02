@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorTypescript.cpp.template
                                                             #line 1 "CodeGeneratorTypescript.cpp.template"
                                                             #include "../common/Memory.hpp"
@@ -728,11 +728,16 @@
   append(L"  {\n");
   append(L"    return getTokenSet(- state);\n");
   append(L"  }\n");
-                                                            #line 398 "CodeGeneratorTypescript.cpp.template"
+  append(L"\n");
+  append(L"  getExpectedTokenCodes()\n");
+  append(L"  {\n");
+  append(L"    return getTokenSetCodes(- state);\n");
+  append(L"  }\n");
+                                                            #line 403 "CodeGeneratorTypescript.cpp.template"
                                                               }
                                                               if (variable("trace").boolean())
                                                               {
-                                                            #line 736 "CodeGeneratorTypescript.cpp"
+                                                            #line 741 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  static xmlEscape(s: string): string\n");
   append(L"  {\n");
@@ -755,139 +760,144 @@
   append(L"  {\n");
   append(L"    (globalThis as any).process.stderr.write(trace);\n");
   append(L"  }\n");
-                                                            #line 423 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 428 "CodeGeneratorTypescript.cpp.template"
                                                                 if (variable("embedded").boolean())
                                                                 {
-                                                            #line 762 "CodeGeneratorTypescript.cpp"
+                                                            #line 767 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  flushTrace()\n");
   append(L"  {\n");
   append(L"  }\n");
-                                                            #line 429 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 434 "CodeGeneratorTypescript.cpp.template"
                                                                 }
                                                               }
                                                               if (variable("nolexer").boolean())
                                                               {
-                                                            #line 772 "CodeGeneratorTypescript.cpp"
+                                                            #line 777 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  getTokenSetCount() {return ");
-                                                            #line 435 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 440 "CodeGeneratorTypescript.cpp.template"
                                                                 print(variable("entrycount").integer());
-                                                            #line 778 "CodeGeneratorTypescript.cpp"
+                                                            #line 783 "CodeGeneratorTypescript.cpp"
   append(L";}\n");
   append(L"  getTokenName(code) {return code >= 0 && code < Parser.TOKEN.length ? Parser.TOKEN[code] : null;}\n");
-                                                            #line 438 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 443 "CodeGeneratorTypescript.cpp.template"
                                                               }
-                                                            #line 783 "CodeGeneratorTypescript.cpp"
+                                                            #line 788 "CodeGeneratorTypescript.cpp"
   append(L"\n");
-  append(L"  private static getTokenSet(tokenSetId: number)\n");
+  append(L"  private static getTokenSetCodes(tokenSetId: number): number[]\n");
   append(L"  {\n");
-  append(L"    var set: string[] = [];");
-                                                            #line 442 "CodeGeneratorTypescript.cpp.template"
+  append(L"    var set: number[] = [];");
+                                                            #line 447 "CodeGeneratorTypescript.cpp.template"
                                                               if (! variable("nolexer").boolean())
                                                               {
-                                                            #line 791 "CodeGeneratorTypescript.cpp"
+                                                            #line 796 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"    var s = tokenSetId < 0 ? - tokenSetId : Parser.INITIAL[tokenSetId] & ");
-                                                            #line 446 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 451 "CodeGeneratorTypescript.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 796 "CodeGeneratorTypescript.cpp"
+                                                            #line 801 "CodeGeneratorTypescript.cpp"
   append(L";");
-                                                            #line 448 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 453 "CodeGeneratorTypescript.cpp.template"
                                                               }
-                                                            #line 800 "CodeGeneratorTypescript.cpp"
+                                                            #line 805 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"    for (var i = 0; i < ");
-                                                            #line 450 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 455 "CodeGeneratorTypescript.cpp.template"
                                                               print(variable("t1").size);
-                                                            #line 805 "CodeGeneratorTypescript.cpp"
+                                                            #line 810 "CodeGeneratorTypescript.cpp"
   append(L"; i += 32)\n");
   append(L"    {\n");
   append(L"      var j = i;\n");
   append(L"      var i0 = (i >> 5) * ");
-                                                            #line 454 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 459 "CodeGeneratorTypescript.cpp.template"
                                                               print(variable("transitionStateCount").integer());
-                                                            #line 812 "CodeGeneratorTypescript.cpp"
+                                                            #line 817 "CodeGeneratorTypescript.cpp"
   append(L" + ");
-                                                            #line 455 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 460 "CodeGeneratorTypescript.cpp.template"
                                                               if (variable("nolexer").boolean())
                                                               {
-                                                            #line 817 "CodeGeneratorTypescript.cpp"
+                                                            #line 822 "CodeGeneratorTypescript.cpp"
   append(L"tokenSetId");
-                                                            #line 457 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 462 "CodeGeneratorTypescript.cpp.template"
                                                               }
                                                               else
                                                               {
-                                                            #line 823 "CodeGeneratorTypescript.cpp"
+                                                            #line 828 "CodeGeneratorTypescript.cpp"
   append(L"s - 1");
-                                                            #line 460 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 465 "CodeGeneratorTypescript.cpp.template"
                                                               }
-                                                            #line 827 "CodeGeneratorTypescript.cpp"
+                                                            #line 832 "CodeGeneratorTypescript.cpp"
   append(L";\n");
-                                                            #line 462 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 467 "CodeGeneratorTypescript.cpp.template"
                                                               compressedMapAccessor(6, "i", "var f = ", "EXPECTED", &variable("t0bits").integer());
-                                                            #line 831 "CodeGeneratorTypescript.cpp"
+                                                            #line 836 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"      for ( ; f != 0; f >>>= 1, ++j)\n");
   append(L"      {\n");
   append(L"        if ((f & 1) != 0)\n");
   append(L"        {\n");
-  append(L"          set.push(Parser.TOKEN[j]);\n");
+  append(L"          set.push(j);\n");
   append(L"        }\n");
   append(L"      }\n");
   append(L"    }\n");
   append(L"    return set;\n");
   append(L"  }\n");
-                                                            #line 474 "CodeGeneratorTypescript.cpp.template"
+  append(L"\n");
+  append(L"  private static getTokenSet(tokenSetId: number)\n");
+  append(L"  {\n");
+  append(L"    return Parser.getTokenSetCodes(tokenSetId).map(code => Parser.TOKEN[code]);\n");
+  append(L"  }\n");
+                                                            #line 484 "CodeGeneratorTypescript.cpp.template"
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::INTEGER) && strlen(a->name) == 2)
                                                               {
-                                                            #line 848 "CodeGeneratorTypescript.cpp"
+                                                            #line 858 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 479 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 489 "CodeGeneratorTypescript.cpp.template"
                                                                 if (variable("useGlr").boolean())
                                                                 {
-                                                            #line 854 "CodeGeneratorTypescript.cpp"
+                                                            #line 864 "CodeGeneratorTypescript.cpp"
   append(L"public");
-                                                            #line 481 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 491 "CodeGeneratorTypescript.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 860 "CodeGeneratorTypescript.cpp"
+                                                            #line 870 "CodeGeneratorTypescript.cpp"
   append(L"private");
-                                                            #line 484 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 494 "CodeGeneratorTypescript.cpp.template"
                                                                 }
-                                                            #line 864 "CodeGeneratorTypescript.cpp"
+                                                            #line 874 "CodeGeneratorTypescript.cpp"
   append(L" static ");
-                                                            #line 485 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 495 "CodeGeneratorTypescript.cpp.template"
                                                                 print(a->getLongName());
-                                                            #line 868 "CodeGeneratorTypescript.cpp"
+                                                            #line 878 "CodeGeneratorTypescript.cpp"
   append(L": number[] =\n");
   append(L"  [");
-                                                            #line 487 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 497 "CodeGeneratorTypescript.cpp.template"
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + 2 > 119)
                                                                   {
                                                                     if (j) print(",");
-                                                            #line 878 "CodeGeneratorTypescript.cpp"
+                                                            #line 888 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"    /* ");
-                                                            #line 494 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 504 "CodeGeneratorTypescript.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 883 "CodeGeneratorTypescript.cpp"
+                                                            #line 893 "CodeGeneratorTypescript.cpp"
   append(L" */ ");
-                                                            #line 495 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 505 "CodeGeneratorTypescript.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 889 "CodeGeneratorTypescript.cpp"
+                                                            #line 899 "CodeGeneratorTypescript.cpp"
   append(L", ");
-                                                            #line 498 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 508 "CodeGeneratorTypescript.cpp.template"
                                                                   }
                                                                   if (a->integer(j) != (int) 0x80000000)
                                                                   {
@@ -898,44 +908,44 @@
                                                                     print(format.toString<char>(a->integer(j), 16, 0, 0, "0x", "0123456789abcdef"));
                                                                   }
                                                                 }
-                                                            #line 902 "CodeGeneratorTypescript.cpp"
+                                                            #line 912 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  ];\n");
-                                                            #line 510 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 520 "CodeGeneratorTypescript.cpp.template"
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
                                                                 bool isPublic = variable("tree").boolean() || variable("useGlr").boolean() || (variable("nolexer").boolean() && strcmp(a->longName, "TOKEN") == 0);
-                                                            #line 912 "CodeGeneratorTypescript.cpp"
+                                                            #line 922 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 517 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 527 "CodeGeneratorTypescript.cpp.template"
                                                                 print(isPublic ? "public" : "private");
-                                                            #line 917 "CodeGeneratorTypescript.cpp"
+                                                            #line 927 "CodeGeneratorTypescript.cpp"
   append(L" static ");
-                                                            #line 518 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 528 "CodeGeneratorTypescript.cpp.template"
                                                                 print(a->getLongName());
-                                                            #line 921 "CodeGeneratorTypescript.cpp"
+                                                            #line 931 "CodeGeneratorTypescript.cpp"
   append(L": string [] =\n");
   append(L"  [\n");
-                                                            #line 521 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 531 "CodeGeneratorTypescript.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 929 "CodeGeneratorTypescript.cpp"
+                                                            #line 939 "CodeGeneratorTypescript.cpp"
   append(L",\n");
-                                                            #line 526 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 536 "CodeGeneratorTypescript.cpp.template"
                                                                   }
-                                                            #line 933 "CodeGeneratorTypescript.cpp"
+                                                            #line 943 "CodeGeneratorTypescript.cpp"
   append(L"    ");
-                                                            #line 527 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 537 "CodeGeneratorTypescript.cpp.template"
                                                                   print(variable("stringPrefix").string());
-                                                            #line 937 "CodeGeneratorTypescript.cpp"
+                                                            #line 947 "CodeGeneratorTypescript.cpp"
   append(L"\"");
-                                                            #line 528 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 538 "CodeGeneratorTypescript.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -948,49 +958,49 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 952 "CodeGeneratorTypescript.cpp"
+                                                            #line 962 "CodeGeneratorTypescript.cpp"
   append(L"\"");
-                                                            #line 540 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 550 "CodeGeneratorTypescript.cpp.template"
                                                                   print(variable("stringSuffix").string());
                                                                 }
-                                                            #line 957 "CodeGeneratorTypescript.cpp"
+                                                            #line 967 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  ];\n");
-                                                            #line 544 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 554 "CodeGeneratorTypescript.cpp.template"
                                                               }
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 964 "CodeGeneratorTypescript.cpp"
+                                                            #line 974 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  var ");
-                                                            #line 548 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 558 "CodeGeneratorTypescript.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 969 "CodeGeneratorTypescript.cpp"
+                                                            #line 979 "CodeGeneratorTypescript.cpp"
   append(L".Token =\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 551 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 561 "CodeGeneratorTypescript.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 980 "CodeGeneratorTypescript.cpp"
+                                                            #line 990 "CodeGeneratorTypescript.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 558 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 568 "CodeGeneratorTypescript.cpp.template"
                                                                   }
                                                                   print(token.string(i));
-                                                            #line 986 "CodeGeneratorTypescript.cpp"
+                                                            #line 996 "CodeGeneratorTypescript.cpp"
   append(L":");
-                                                            #line 560 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 570 "CodeGeneratorTypescript.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
                                                                 }
-                                                            #line 991 "CodeGeneratorTypescript.cpp"
+                                                            #line 1001 "CodeGeneratorTypescript.cpp"
   append(L"\n");
   append(L"  };\n");
-                                                            #line 564 "CodeGeneratorTypescript.cpp.template"
+                                                            #line 574 "CodeGeneratorTypescript.cpp.template"
                                                               }
                                                             }
 

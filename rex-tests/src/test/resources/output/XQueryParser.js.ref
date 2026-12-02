@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:17 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q XQueryParser.ebnf -ll 2 -backtrack -tree -javascript -a xquery.rex
 
                                                             // line 2 "XQueryParser.ebnf"
@@ -115,6 +115,20 @@
   this.getNonterminalName = function(id)
   {
     return XQueryParser.NONTERMINAL[id];
+  };
+
+  this.getExpectedTokenCodes = function(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = XQueryParser.getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
   };
 
   this.getExpectedTokenSet = function(e)
@@ -29738,7 +29752,7 @@
 
 }
 
-XQueryParser.getTokenSet = function(tokenSetId)
+XQueryParser.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];
   var s = tokenSetId < 0 ? - tokenSetId : XQueryParser.INITIAL[tokenSetId] & 4095;
@@ -29753,11 +29767,16 @@ XQueryParser.getTokenSet = function(tokenSetId)
     {
       if ((f & 1) != 0)
       {
-        set.push(XQueryParser.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+XQueryParser.getTokenSet = function(tokenSetId)
+{
+  return XQueryParser.getTokenSetCodes(tokenSetId).map(function(code) {return XQueryParser.TOKEN[code];});
 };
 
 XQueryParser.TopDownTreeBuilder = function()
@@ -33597,5 +33616,5 @@ XQueryParser.NONTERMINAL =
 
                                                             // line 1123 "XQueryParser.ebnf"
                                                             });
-                                                            // line 33601 "XQueryParser.js"
+                                                            // line 33620 "XQueryParser.js"
 // End

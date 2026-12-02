@@ -2007,6 +2007,14 @@ def getNonterminalName(id):
                                                               }
                                                               else
                                                               {
+                                                                if (isJava() && useGlr)
+                                                                {
+~
+public void reset(int l, int b, int e)
+{
+  thread.reset(l, b, e);
+}
+~                                                               }
                                                                 openMethod(stringType(), L"static ", L"getOffendingToken", L"ParseException e");
                                                                 print(leftBrace());
 ~
@@ -2042,7 +2050,28 @@ private ~                                                           print(classN
 
                                                               if (isJavascript() || isTypescript() || isHaxe())
                                                               {
-                                                                openMethod(L"", L"static ", L"getExpectedTokenSet", L"ParseException e");
+                                                                openMethod(L"", L"static ", L"getExpectedTokenCodes", L"ParseException e");
+                                                                print(leftBrace());
+~
+  var expected~                                                 if (isTypescript())
+                                                                {
+              ~: number[]~                                      }
+              ~;
+  if (e.getExpected() < 0)
+  {
+    expected = ~                                                print(staticPrefix());
+               ~getTokenSetCodes(- e.getState());
+  }
+  else
+  {
+    expected = [e.getExpected()];
+  }
+  return expected;
+}~                                                              if (! isTypescript())
+                                                                {
+ ~;~                                                            }
+ ~
+~                                                               openMethod(L"", L"static ", L"getExpectedTokenSet", L"ParseException e");
                                                                 print(leftBrace());
 ~
   var expected~                                                 if (isTypescript())
@@ -2093,11 +2122,15 @@ if ~                                                              print(ifLeftPa
                                                                   print(L"this.");
                                                                 }
               ~getOffendingToken(e);
-  var tokenSet = ~                                              if (! isHaxe())
+  var tokenSet = ~                                              if (isHaxe())
                                                                 {
-                                                                  print(L"this.");
+                                                                  print(L"getExpectedTokenCodes(e).map(function(code) return TOKEN[code]);");
                                                                 }
-                 ~getExpectedTokenSet(e);
+                                                                else
+                                                                {
+                                                                  print(L"this.getExpectedTokenSet(e);");
+                                                                }
+~
   var size = e.getEnd() - e.getBegin();
   message += (found == null ? "" : ", found " + found)
           + "\nwhile expecting "
@@ -2142,7 +2175,27 @@ if ~                                                              print(ifLeftPa
 ~                                                             }
                                                               else if (isJava())
                                                               {
-                                                                openMethod(L"String[] ", L"static ", L"getExpectedTokenSet", L"ParseException e");
+                                                                openMethod(L"int[] ", L"static ", L"getExpectedTokenCodes", L"ParseException e");
+                                                                print(leftBrace());
+~
+  int[] expected~                                               if (rejectsAmbiguity())
+                                                                {
+               ~ = {}~                                          }
+               ~;
+  if (e.getExpected() >= 0)
+  {
+    expected = new int[]{e.getExpected()};
+  }
+  else~                                                         if (rejectsAmbiguity())
+                                                                {
+      ~ if (! e.isAmbiguousInput())~                            }
+~
+  {
+    expected = getTokenSetCodes(- e.getState());
+  }
+  return expected;
+}
+~                                                               openMethod(L"String[] ", L"static ", L"getExpectedTokenSet", L"ParseException e");
                                                                 print(leftBrace());
 ~
   String[] expected~                                            if (rejectsAmbiguity())
@@ -2227,7 +2280,21 @@ public void parse()
                                                               }
                                                               else if (isCSharp())
                                                               {
-                                                                openMethod(L"static String[] ", L"", L"getExpectedTokenSet", L"ParseException e");
+                                                                openMethod(L"static int[] ", L"", L"getExpectedTokenCodes", L"ParseException e");
+                                                                print(leftBrace());
+~
+  int[] expected;
+  if (e.getExpected() < 0)
+  {
+    expected = getTokenSetCodes(- e.getState());
+  }
+  else
+  {
+    expected = new int[]{e.getExpected()};
+  }
+  return expected;
+}
+~                                                               openMethod(L"static String[] ", L"", L"getExpectedTokenSet", L"ParseException e");
                                                                 print(leftBrace());
 ~
   String[] expected;
@@ -2255,7 +2322,7 @@ public String getErrorMessage(ParseException e)
   {~                                                              increaseIndent();
                                                                 }
 ~
-  String[] tokenSet = getExpectedTokenSet(e);
+  String[] tokenSet = System.Array.ConvertAll(getExpectedTokenCodes(e), code => TOKEN[code]);
   String found = getOffendingToken(e);
   int size = e.getEnd() - e.getBegin();
   message += (found == null ? "" : ", found " + found)
@@ -2290,9 +2357,19 @@ public void parse()
                                                               else if (isGo())
                                                               {
 ~
+func GetExpectedTokenCodes(e ParseError) []int {
+  if e.expected < 0 {
+    return ~                                                    print(noLexer ? L"GetTokenSetCodes" : L"getTokenSetCodes");
+           ~(- e.state)
+  } else {
+    return []int {e.expected}
+  }
+}
+
 func GetExpectedTokenSet(e ParseError) []string {
   if e.expected < 0 {
-    return getTokenSet(- e.state)
+    return ~                                                    print(noLexer ? L"GetTokenSet" : L"getTokenSet");
+           ~(- e.state)
   } else {
     singleton := [...]string {~                                 print(tokenTableName());
                               ~[e.expected]}
@@ -2378,6 +2455,14 @@ public void parse()
                                                               {
 ~
 @staticmethod
+def getExpectedTokenCodes(e):
+  if e.expected < 0:
+    return ~                                                    print(className.c_str());
+           ~.getTokenSetCodes(- e.state)
+  else:
+    return [e.expected]
+
+@staticmethod
 def getExpectedTokenSet(e):
   if e.expected < 0:
     return ~                                                    print(className.c_str());
@@ -2456,11 +2541,28 @@ public void parse()
                                                               }
                                                               else
                                                               {
-                                                                WString args(L"const ParseException &e, ");
-                                                                args += stringType();
-                                                                args += L"*set, int size";
-                                                                openMethod(L"static void ", L"", L"getExpectedTokenSet", args.c_str());
+                                                                openMethod(L"static void ", L"", L"getExpectedTokenCodes", L"const ParseException &e, int *set, int size");
                                                                 print(leftBrace());
+~
+  if (e.expected < 0)
+  {
+    getTokenSetCodes(- e.state, set, size);
+  }
+  else if (size == 1)
+  {
+    set[0] = -1;
+  }
+  else if (size > 1)
+  {
+    set[0] = e.expected;
+    set[1] = -1;
+  }
+}
+~                                                               WString args(L"const ParseException &e, ");
+                                                                                                                 args += stringType();
+                                                                                                                 args += L"*set, int size";
+                                                                                                                 openMethod(L"static void ", L"", L"getExpectedTokenSet", args.c_str());
+                                                                                                                 print(leftBrace());
 ~
   if (e.expected < 0)
   {
@@ -2840,7 +2942,8 @@ return ~                                                        if (isPython())
                                                                 }
 ~
     val tokenSet = ~                                            print(className.c_str());
-                   ~.getExpectedTokenSet(e)
+                   ~.getExpectedTokenCodes(e).map(code => ~     print(className.c_str());
+                                                          ~.TOKEN(code))
     val found = ~                                               print(className.c_str());
                 ~.getOffendingToken(e)
     val size = e.end - e.begin

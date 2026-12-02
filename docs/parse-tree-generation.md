@@ -15,6 +15,7 @@ The following is explained in this document:
 
  - [Identifying Nonterminals and Terminals](#identifying-nonterminals-and-terminals)
  - [Migrating from Names to Codes](#migrating-from-names-to-codes)
+ - [Expected Token Codes](#expected-token-codes)
  - [Top-Down Parsing: `EventHandler` Interface](#top-down-parsing-eventhandler-interface)
    - [`reset(input)`](#resetinput)
    - [`startNonterminal(id, begin)`](#startnonterminalid-begin)
@@ -94,6 +95,20 @@ Earlier releases passed names to the event handler methods. When updating an app
    and `getTerminalName(id)`.
  - Replace the `name` field of `Symbol` by `id`, and use `getName()` where the name is needed.
  - Do not carry codes over from one parser to another, they are grammar specific.
+
+## Expected Token Codes
+
+After a `ParseException`, the set of tokens the parser would have accepted is available as token codes
+through `getExpectedTokenCodes(e)`, which takes the exception and returns an array of integer token
+codes. It is a static method (a function in Go, a method of the companion object in Scala), except in
+JavaScript and TypeScript, where it is an instance method of the parser. In the C++ target,
+`getExpectedTokenCodes(e, set, size)` fills the `int` array `set`, terminated by `-1`.
+
+Where the token names are accessible, i.e. with `-tree` or `-nolexer`, codes can be resolved to names as
+described [above](#identifying-nonterminals-and-terminals).
+
+The method `getExpectedTokenSet` returns the same set as token names, which can be convenient for
+diagnostics. Its results are the names of the codes returned by `getExpectedTokenCodes`.
 
 ## Top-Down Parsing: `EventHandler` Interface
 

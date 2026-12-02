@@ -24,7 +24,7 @@ With `-nolexer` in effect, the generated Java parser includes
  - `Token`: a class holding token code and positions,
  - `Lexer`: the external lexer interface,
  - `getTokenCount`, `getTokenName`: static methods for getting token information,
- - `getTokenSetCount`, `getTokenSet`: static methods for getting token set information.
+ - `getTokenSetCount`, `getTokenSetCodes`, `getTokenSet`: static methods for getting token set information.
 
 ## Token
 
@@ -90,20 +90,21 @@ It returns the name of the token that is identified by `code`, as a string. Toke
 
 ## Getting Token Set Information
 
-There are two static methods in the parser that provide information on token sets:
+There are three static methods in the parser that provide information on token sets:
 
 ```java
   public static int getTokenSetCount();
+  public static int[] getTokenSetCodes(int tokenSetId);
   public static String[] getTokenSet(int tokenSetId);
 ```
 
 Method `getTokenSetCount` returns the number of distinct token sets that are used by the parser. Token sets are numbered from `0` to  `getTokenSetCount() - 1`. A token set can be retrieved by passing its id to `getTokenSet`.
 
-Method `getTokenSet` has one argument:
+Methods `getTokenSetCodes` and `getTokenSet` have one argument:
 
  - `tokenSetId`: the token set id, a value in the range `0` to `getTokenSetCount() - 1`.
 
-It returns the token set, that is identified by `tokenSetId`, as an array of strings. The strings are token names as returned by `getTokenName`.
+`getTokenSetCodes` returns the token set, that is identified by `tokenSetId`, as an array of token codes, as used by `getTokenName`. `getTokenSet` returns the same set as an array of strings, which are the token names as returned by `getTokenName`.
 
 ## External Lexer Sample Code
 

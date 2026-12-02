@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:07 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q exprBNF.ebnf -lalr 1 -tree -main -nobuilder -scala -name exprBNF_nobuilder
 
 import java.io.OutputStreamWriter
@@ -49,7 +49,7 @@ class exprBNF_nobuilder {
 
   def getErrorMessage(e: exprBNF_nobuilder.ParseException) = {
     var message = e.getMessage
-    val tokenSet = exprBNF_nobuilder.getExpectedTokenSet(e)
+    val tokenSet = exprBNF_nobuilder.getExpectedTokenCodes(e).map(code => exprBNF_nobuilder.TOKEN(code))
     val found = exprBNF_nobuilder.getOffendingToken(e)
     val size = e.end - e.begin
     message += (if (found == null) "" else ", found " + found) + "\nwhile expecting " +
@@ -279,6 +279,15 @@ object exprBNF_nobuilder {
 
     override def getMessage = {
       if (offending < 0) "lexical analysis failed" else "syntax error"
+    }
+  }
+
+  def getExpectedTokenCodes(e: ParseException) = {
+    if (e.expected < 0) {
+      getTokenSetCodes(- e.state)
+    }
+    else {
+      Array(e.expected)
     }
   }
 
@@ -533,8 +542,8 @@ object exprBNF_nobuilder {
     exprBNF_nobuilder.GOTO((i0 & 3) + exprBNF_nobuilder.GOTO(i0 >> 2))
   }
 
-  private def getTokenSet(tokenSetId: Int) = {
-    var expected = ArrayBuffer[String]()
+  private def getTokenSetCodes(tokenSetId: Int) = {
+    var expected = ArrayBuffer[Int]()
     val s = if (tokenSetId < 0) - tokenSetId else INITIAL(tokenSetId) & 7
     var i = 0
     while (i < 10) {
@@ -543,7 +552,7 @@ object exprBNF_nobuilder {
       var f = EXPECTED(i0)
       while (f != 0) {
         if ((f & 1) != 0) {
-          expected += TOKEN(j)
+          expected += j
         }
         f >>>= 1
         j += 1
@@ -551,6 +560,10 @@ object exprBNF_nobuilder {
       i += 32
     }
     expected.toArray
+  }
+
+  private def getTokenSet(tokenSetId: Int) = {
+    getTokenSetCodes(tokenSetId).map(code => TOKEN(code))
   }
 
   private final val MAP0 = Array(

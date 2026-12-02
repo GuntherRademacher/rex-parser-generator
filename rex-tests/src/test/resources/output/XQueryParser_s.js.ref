@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:17 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q XQueryParser.ebnf -ll 2 -backtrack -tree -javascript -a xquery.rex -smaller -name XQueryParser_s
 
                                                             // line 2 "XQueryParser.ebnf"
@@ -115,6 +115,20 @@
   this.getNonterminalName = function(id)
   {
     return XQueryParser_s.NONTERMINAL[id];
+  };
+
+  this.getExpectedTokenCodes = function(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = XQueryParser_s.getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
   };
 
   this.getExpectedTokenSet = function(e)
@@ -29739,7 +29753,7 @@
 
 }
 
-XQueryParser_s.getTokenSet = function(tokenSetId)
+XQueryParser_s.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];
   var s = tokenSetId < 0 ? - tokenSetId : XQueryParser_s.INITIAL[tokenSetId] & 4095;
@@ -29754,11 +29768,16 @@ XQueryParser_s.getTokenSet = function(tokenSetId)
     {
       if ((f & 1) != 0)
       {
-        set.push(XQueryParser_s.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+XQueryParser_s.getTokenSet = function(tokenSetId)
+{
+  return XQueryParser_s.getTokenSetCodes(tokenSetId).map(function(code) {return XQueryParser_s.TOKEN[code];});
 };
 
 XQueryParser_s.TopDownTreeBuilder = function()
@@ -32795,5 +32814,5 @@ XQueryParser_s.NONTERMINAL =
 
                                                             // line 1123 "XQueryParser.ebnf"
                                                             });
-                                                            // line 32799 "XQueryParser_s.js"
+                                                            // line 32818 "XQueryParser_s.js"
 // End

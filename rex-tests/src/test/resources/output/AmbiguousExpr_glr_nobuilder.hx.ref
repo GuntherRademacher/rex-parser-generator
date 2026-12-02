@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:05 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 15:33 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q ambiguousExpr.ebnf -glalr 1 -ambiguity minimal -tree -main -nobuilder -haxe -name ambiguousExpr_glr_nobuilder
 
 import haxe.io.Bytes;
@@ -665,6 +665,20 @@ class AmbiguousExpr_glr_nobuilder
     return NONTERMINAL[id];
   }
 
+  public static function getExpectedTokenCodes(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
+  };
+
   public static function getExpectedTokenSet(e)
   {
     var expected;
@@ -683,7 +697,7 @@ class AmbiguousExpr_glr_nobuilder
   {
     var message = e.getMessage();
     var found = getOffendingToken(e);
-    var tokenSet = getExpectedTokenSet(e);
+    var tokenSet = getExpectedTokenCodes(e).map(function(code) return TOKEN[code]);
     var size = e.getEnd() - e.getBegin();
     message += (found == null ? "" : ", found " + found)
             + "\nwhile expecting "
@@ -796,7 +810,7 @@ class AmbiguousExpr_glr_nobuilder
     return GOTO[(i0 & 1) + GOTO[i0 >> 1]];
   }
 
-  private static function getTokenSet(tokenSetId)
+  private static function getTokenSetCodes(tokenSetId)
   {
     var set = [];
     var s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 3;
@@ -810,7 +824,7 @@ class AmbiguousExpr_glr_nobuilder
       {
         if ((f & 1) != 0)
         {
-          set.push(TOKEN[j]);
+          set.push(j);
         }
         f >>>= 1;
         ++j;
@@ -818,6 +832,11 @@ class AmbiguousExpr_glr_nobuilder
       i += 32;
     }
     return set;
+  }
+
+  private static function getTokenSet(tokenSetId)
+  {
+    return getTokenSetCodes(tokenSetId).map(function(code) return TOKEN[code]);
   }
 
   public static var MAP0 =

@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorScala.cpp.template
                                                             #line 1 "CodeGeneratorScala.cpp.template"
                                                             // generate CodeGeneratorScala.cpp using this command:
@@ -1014,19 +1014,19 @@
                                                             #line 1015 "CodeGeneratorScala.cpp"
   append(L";}\n");
   append(L"\n");
-  append(L"  public static String[] getTokenSet(int tokenSetId) {");
+  append(L"  public static String[] getTokenSetCodes(int tokenSetId) {");
                                                             #line 547 "CodeGeneratorScala.cpp.template"
                                                               }
                                                               else
                                                               {
                                                             #line 1023 "CodeGeneratorScala.cpp"
   append(L"\n");
-  append(L"  private def getTokenSet(tokenSetId: Int) = {");
+  append(L"  private def getTokenSetCodes(tokenSetId: Int) = {");
                                                             #line 551 "CodeGeneratorScala.cpp.template"
                                                               }
                                                             #line 1028 "CodeGeneratorScala.cpp"
   append(L"\n");
-  append(L"    var expected = ArrayBuffer[String]()");
+  append(L"    var expected = ArrayBuffer[Int]()");
                                                             #line 553 "CodeGeneratorScala.cpp.template"
                                                               if (! variable("nolexer").boolean())
                                                               {
@@ -1071,7 +1071,7 @@
   append(L"\n");
   append(L"      while (f != 0) {\n");
   append(L"        if ((f & 1) != 0) {\n");
-  append(L"          expected += TOKEN(j)\n");
+  append(L"          expected += j\n");
   append(L"        }\n");
   append(L"        f >>>= 1\n");
   append(L"        j += 1\n");
@@ -1079,8 +1079,12 @@
   append(L"      i += 32\n");
   append(L"    }\n");
   append(L"    expected.toArray\n");
+  append(L"  }\n");
+  append(L"\n");
+  append(L"  private def getTokenSet(tokenSetId: Int) = {\n");
+  append(L"    getTokenSetCodes(tokenSetId).map(code => TOKEN(code))\n");
   append(L"  }");
-                                                            #line 584 "CodeGeneratorScala.cpp.template"
+                                                            #line 588 "CodeGeneratorScala.cpp.template"
                                                               size_t total = 0;
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
@@ -1099,36 +1103,36 @@
                                                                     && (a->hasType(CGVariable::INTEGER) || a->hasType(CGVariable::UNSIGNED))
                                                                     && strlen(a->name) == 2)
                                                               {
-                                                            #line 1103 "CodeGeneratorScala.cpp"
+                                                            #line 1107 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private final val ");
-                                                            #line 604 "CodeGeneratorScala.cpp.template"
+                                                            #line 608 "CodeGeneratorScala.cpp.template"
                                                                 print(a->longName);
-                                                            #line 1109 "CodeGeneratorScala.cpp"
+                                                            #line 1113 "CodeGeneratorScala.cpp"
   append(L" = Array(");
-                                                            #line 605 "CodeGeneratorScala.cpp.template"
+                                                            #line 609 "CodeGeneratorScala.cpp.template"
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + (asString ? 3 : 2) > limit)
                                                                   {
                                                                     if (j) print(asString ? "\"," : ",");
-                                                            #line 1118 "CodeGeneratorScala.cpp"
+                                                            #line 1122 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"    /* ");
-                                                            #line 612 "CodeGeneratorScala.cpp.template"
+                                                            #line 616 "CodeGeneratorScala.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 1123 "CodeGeneratorScala.cpp"
+                                                            #line 1127 "CodeGeneratorScala.cpp"
   append(L" */ ");
-                                                            #line 613 "CodeGeneratorScala.cpp.template"
+                                                            #line 617 "CodeGeneratorScala.cpp.template"
                                                                     if (asString) print("\"");
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 1130 "CodeGeneratorScala.cpp"
+                                                            #line 1134 "CodeGeneratorScala.cpp"
   append(L", ");
-                                                            #line 617 "CodeGeneratorScala.cpp.template"
+                                                            #line 621 "CodeGeneratorScala.cpp.template"
                                                                   }
                                                                   if (a->hasType(CGVariable::UNSIGNED))
                                                                   {
@@ -1141,17 +1145,17 @@
                                                                 }
                                                                 if (asString)
                                                                 {
-                                                            #line 1145 "CodeGeneratorScala.cpp"
+                                                            #line 1149 "CodeGeneratorScala.cpp"
   append(L"\"\n");
   append(L"  ).flatMap(_.split(\", \").map(_.toInt))");
-                                                            #line 630 "CodeGeneratorScala.cpp.template"
+                                                            #line 634 "CodeGeneratorScala.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 1152 "CodeGeneratorScala.cpp"
+                                                            #line 1156 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"  )");
-                                                            #line 634 "CodeGeneratorScala.cpp.template"
+                                                            #line 638 "CodeGeneratorScala.cpp.template"
                                                                 }
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
@@ -1159,30 +1163,30 @@
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
                                                                 bool isPublic = variable("tree").boolean() || (variable("nolexer").boolean() && strcmp(a->longName, "TOKEN") == 0);
-                                                            #line 1163 "CodeGeneratorScala.cpp"
+                                                            #line 1167 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 643 "CodeGeneratorScala.cpp.template"
+                                                            #line 647 "CodeGeneratorScala.cpp.template"
                                                                 print(isPublic ? L"" : L"private ");
-                                                            #line 1169 "CodeGeneratorScala.cpp"
-  append(L"final val ");
-                                                            #line 644 "CodeGeneratorScala.cpp.template"
-                                                                print(a->longName);
                                                             #line 1173 "CodeGeneratorScala.cpp"
+  append(L"final val ");
+                                                            #line 648 "CodeGeneratorScala.cpp.template"
+                                                                print(a->longName);
+                                                            #line 1177 "CodeGeneratorScala.cpp"
   append(L" = Array(\n");
-                                                            #line 646 "CodeGeneratorScala.cpp.template"
+                                                            #line 650 "CodeGeneratorScala.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1180 "CodeGeneratorScala.cpp"
-  append(L",\n");
-                                                            #line 651 "CodeGeneratorScala.cpp.template"
-                                                                  }
                                                             #line 1184 "CodeGeneratorScala.cpp"
+  append(L",\n");
+                                                            #line 655 "CodeGeneratorScala.cpp.template"
+                                                                  }
+                                                            #line 1188 "CodeGeneratorScala.cpp"
   append(L"    \"");
-                                                            #line 652 "CodeGeneratorScala.cpp.template"
+                                                            #line 656 "CodeGeneratorScala.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1195,52 +1199,52 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1199 "CodeGeneratorScala.cpp"
-  append(L"\"");
-                                                            #line 664 "CodeGeneratorScala.cpp.template"
-                                                                }
                                                             #line 1203 "CodeGeneratorScala.cpp"
+  append(L"\"");
+                                                            #line 668 "CodeGeneratorScala.cpp.template"
+                                                                }
+                                                            #line 1207 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"  )");
-                                                            #line 666 "CodeGeneratorScala.cpp.template"
+                                                            #line 670 "CodeGeneratorScala.cpp.template"
                                                               }
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1210 "CodeGeneratorScala.cpp"
+                                                            #line 1214 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  public enum Token\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 673 "CodeGeneratorScala.cpp.template"
+                                                            #line 677 "CodeGeneratorScala.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 1223 "CodeGeneratorScala.cpp"
+                                                            #line 1227 "CodeGeneratorScala.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 680 "CodeGeneratorScala.cpp.template"
+                                                            #line 684 "CodeGeneratorScala.cpp.template"
                                                                   }
-                                                            #line 1228 "CodeGeneratorScala.cpp"
-  append(L"/* ");
-                                                            #line 681 "CodeGeneratorScala.cpp.template"
-                                                                  print(format.toString<char>(i, 10, w));
                                                             #line 1232 "CodeGeneratorScala.cpp"
+  append(L"/* ");
+                                                            #line 685 "CodeGeneratorScala.cpp.template"
+                                                                  print(format.toString<char>(i, 10, w));
+                                                            #line 1236 "CodeGeneratorScala.cpp"
   append(L" */ ");
-                                                            #line 682 "CodeGeneratorScala.cpp.template"
+                                                            #line 686 "CodeGeneratorScala.cpp.template"
                                                                   print(token.string(i));
                                                                 }
-                                                            #line 1237 "CodeGeneratorScala.cpp"
+                                                            #line 1241 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 685 "CodeGeneratorScala.cpp.template"
+                                                            #line 689 "CodeGeneratorScala.cpp.template"
                                                               }
                                                               if (variable("selfTest").boolean())
                                                               {
-                                                            #line 1244 "CodeGeneratorScala.cpp"
+                                                            #line 1248 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private void selfTest(int set, int tokenId)\n");
@@ -1277,40 +1281,40 @@
   append(L"  public static void main(String[] args)\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 723 "CodeGeneratorScala.cpp.template"
-                                                                print(variable("classname").string());
-                                                            #line 1283 "CodeGeneratorScala.cpp"
-  append(L" testee = new ");
-                                                            #line 724 "CodeGeneratorScala.cpp.template"
+                                                            #line 727 "CodeGeneratorScala.cpp.template"
                                                                 print(variable("classname").string());
                                                             #line 1287 "CodeGeneratorScala.cpp"
+  append(L" testee = new ");
+                                                            #line 728 "CodeGeneratorScala.cpp.template"
+                                                                print(variable("classname").string());
+                                                            #line 1291 "CodeGeneratorScala.cpp"
   append(L"();\n");
   append(L"    for (int e = 0; e < ");
-                                                            #line 726 "CodeGeneratorScala.cpp.template"
+                                                            #line 730 "CodeGeneratorScala.cpp.template"
                                                                 print(variable("a0").size);
-                                                            #line 1292 "CodeGeneratorScala.cpp"
+                                                            #line 1296 "CodeGeneratorScala.cpp"
   append(L"; ++e)\n");
   append(L"    {\n");
   append(L"      int s = INITIAL[e] & ");
-                                                            #line 729 "CodeGeneratorScala.cpp.template"
+                                                            #line 733 "CodeGeneratorScala.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 1298 "CodeGeneratorScala.cpp"
+                                                            #line 1302 "CodeGeneratorScala.cpp"
   append(L";\n");
   append(L"      for (int i = 0; i < ");
-                                                            #line 731 "CodeGeneratorScala.cpp.template"
+                                                            #line 735 "CodeGeneratorScala.cpp.template"
                                                                 print(variable("t1").size);
-                                                            #line 1303 "CodeGeneratorScala.cpp"
+                                                            #line 1307 "CodeGeneratorScala.cpp"
   append(L"; i += 32)\n");
   append(L"      {\n");
   append(L"        int j = i;\n");
   append(L"        int i0 = (i >> 5) * ");
-                                                            #line 735 "CodeGeneratorScala.cpp.template"
+                                                            #line 739 "CodeGeneratorScala.cpp.template"
                                                                 print(variable("transitionStateCount").integer());
-                                                            #line 1310 "CodeGeneratorScala.cpp"
-  append(L" + s - 1;\n");
-                                                            #line 737 "CodeGeneratorScala.cpp.template"
-                                                                compressedMapAccessor(8, "i", "int f = ", "EXPECTED", &variable("t0bits").integer());
                                                             #line 1314 "CodeGeneratorScala.cpp"
+  append(L" + s - 1;\n");
+                                                            #line 741 "CodeGeneratorScala.cpp.template"
+                                                                compressedMapAccessor(8, "i", "int f = ", "EXPECTED", &variable("t0bits").integer());
+                                                            #line 1318 "CodeGeneratorScala.cpp"
   append(L"\n");
   append(L"        for ( ; f != 0; f >>>= 1, ++j)\n");
   append(L"        {\n");
@@ -1322,16 +1326,16 @@
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 748 "CodeGeneratorScala.cpp.template"
+                                                            #line 752 "CodeGeneratorScala.cpp.template"
                                                               }
-                                                            #line 1328 "CodeGeneratorScala.cpp"
+                                                            #line 1332 "CodeGeneratorScala.cpp"
   append(L"\n");
-                                                            #line 750 "CodeGeneratorScala.cpp.template"
+                                                            #line 754 "CodeGeneratorScala.cpp.template"
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 1333 "CodeGeneratorScala.cpp"
+                                                            #line 1337 "CodeGeneratorScala.cpp"
   append(L"}\n");
-                                                            #line 753 "CodeGeneratorScala.cpp.template"
+                                                            #line 757 "CodeGeneratorScala.cpp.template"
                                                               }
                                                             }
 

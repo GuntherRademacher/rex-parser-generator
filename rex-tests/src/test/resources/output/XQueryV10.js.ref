@@ -1,4 +1,4 @@
-// This file was generated on Thu Nov 19, 2026 22:30 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 23:34 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q XQueryV10.ebnf -javascript
 
 function XQueryV10(string)
@@ -69,6 +69,20 @@ function XQueryV10(string)
   {
     var o = e.getOffending();
     return o >= 0 ? XQueryV10.TOKEN[o] : null;
+  };
+
+  this.getExpectedTokenCodes = function(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = XQueryV10.getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
   };
 
   this.getExpectedTokenSet = function(e)
@@ -5158,7 +5172,7 @@ function XQueryV10(string)
 
 }
 
-XQueryV10.getTokenSet = function(tokenSetId)
+XQueryV10.getTokenSetCodes = function(tokenSetId)
 {
   var set = [];
   var s = tokenSetId < 0 ? - tokenSetId : XQueryV10.INITIAL[tokenSetId] & 2047;
@@ -5173,11 +5187,16 @@ XQueryV10.getTokenSet = function(tokenSetId)
     {
       if ((f & 1) != 0)
       {
-        set.push(XQueryV10.TOKEN[j]);
+        set.push(j);
       }
     }
   }
   return set;
+};
+
+XQueryV10.getTokenSet = function(tokenSetId)
+{
+  return XQueryV10.getTokenSetCodes(tokenSetId).map(function(code) {return XQueryV10.TOKEN[code];});
 };
 
 XQueryV10.MAP0 =

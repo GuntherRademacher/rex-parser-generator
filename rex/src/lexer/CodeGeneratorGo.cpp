@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeGeneratorGo.cpp.template
                                                             #line 1 "CodeGeneratorGo.cpp.template"
                                                             // generate CodeGeneratorGo.cpp using this command:
@@ -704,14 +704,14 @@
                                                             #line 705 "CodeGeneratorGo.cpp"
   append(L";}\n");
   append(L"\n");
-  append(L"func GetTokenSet(tokenSetId int) []string {");
+  append(L"func GetTokenSetCodes(tokenSetId int) []int {");
                                                             #line 420 "CodeGeneratorGo.cpp.template"
                                                               }
                                                               else
                                                               {
                                                             #line 713 "CodeGeneratorGo.cpp"
   append(L"\n");
-  append(L"func getTokenSet(tokenSetId int) []string {");
+  append(L"func getTokenSetCodes(tokenSetId int) []int {");
                                                             #line 424 "CodeGeneratorGo.cpp.template"
                                                               }
                                                               if (! variable("nolexer").boolean())
@@ -732,7 +732,7 @@
                                                               }
                                                             #line 734 "CodeGeneratorGo.cpp"
   append(L"\n");
-  append(L"  set := []string {}\n");
+  append(L"  set := []int {}\n");
   append(L"  size := 0\n");
   append(L"  for i := 0; i < ");
                                                             #line 438 "CodeGeneratorGo.cpp.template"
@@ -766,57 +766,83 @@
   append(L")\n");
   append(L"    for ; f != 0; f >>= 1 {\n");
   append(L"      if (f & 1) != 0 {\n");
-  append(L"        set = append(set, ");
-                                                            #line 453 "CodeGeneratorGo.cpp.template"
-                                                              print(variable("tree").boolean() || variable("nolexer").boolean() ? "TOKEN" : "token");
-                                                            #line 773 "CodeGeneratorGo.cpp"
-  append(L"[j])\n");
+  append(L"        set = append(set, j)\n");
   append(L"        size++\n");
   append(L"      }\n");
   append(L"      j++\n");
   append(L"    }\n");
   append(L"  }\n");
   append(L"  return set[:size]\n");
+  append(L"}\n");
+  append(L"\n");
+                                                            #line 462 "CodeGeneratorGo.cpp.template"
+                                                              if (variable("nolexer").boolean())
+                                                              {
+                                                            #line 782 "CodeGeneratorGo.cpp"
+  append(L"\n");
+  append(L"func GetTokenSet(tokenSetId int) []string {\n");
+  append(L"  codes := GetTokenSetCodes(tokenSetId)");
+                                                            #line 466 "CodeGeneratorGo.cpp.template"
+                                                              }
+                                                              else
+                                                              {
+                                                            #line 790 "CodeGeneratorGo.cpp"
+  append(L"\n");
+  append(L"func getTokenSet(tokenSetId int) []string {\n");
+  append(L"  codes := getTokenSetCodes(tokenSetId)");
+                                                            #line 471 "CodeGeneratorGo.cpp.template"
+                                                              }
+                                                            #line 796 "CodeGeneratorGo.cpp"
+  append(L"\n");
+  append(L"  set := make([]string, len(codes))\n");
+  append(L"  for i, code := range codes {\n");
+  append(L"    set[i] = ");
+                                                            #line 475 "CodeGeneratorGo.cpp.template"
+                                                              print(variable("tree").boolean() || variable("nolexer").boolean() ? "TOKEN" : "token");
+                                                            #line 803 "CodeGeneratorGo.cpp"
+  append(L"[code]\n");
+  append(L"  }\n");
+  append(L"  return set\n");
   append(L"}");
-                                                            #line 461 "CodeGeneratorGo.cpp.template"
+                                                            #line 479 "CodeGeneratorGo.cpp.template"
                                                               generateData();
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 786 "CodeGeneratorGo.cpp"
+                                                            #line 812 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  public enum Token\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 468 "CodeGeneratorGo.cpp.template"
+                                                            #line 486 "CodeGeneratorGo.cpp.template"
                                                                 const CGVariable &token = variable("token");
                                                                 int w = (int) Format::width(token.size);
                                                                 for (size_t i = 0; i < token.size; ++i)
                                                                 {
                                                                   if (i)
                                                                   {
-                                                            #line 799 "CodeGeneratorGo.cpp"
+                                                            #line 825 "CodeGeneratorGo.cpp"
   append(L",\n");
   append(L"    ");
-                                                            #line 475 "CodeGeneratorGo.cpp.template"
+                                                            #line 493 "CodeGeneratorGo.cpp.template"
                                                                   }
-                                                            #line 804 "CodeGeneratorGo.cpp"
+                                                            #line 830 "CodeGeneratorGo.cpp"
   append(L"/* ");
-                                                            #line 476 "CodeGeneratorGo.cpp.template"
+                                                            #line 494 "CodeGeneratorGo.cpp.template"
                                                                   print(format.toString<char>(i, 10, w));
-                                                            #line 808 "CodeGeneratorGo.cpp"
+                                                            #line 834 "CodeGeneratorGo.cpp"
   append(L" */ ");
-                                                            #line 477 "CodeGeneratorGo.cpp.template"
+                                                            #line 495 "CodeGeneratorGo.cpp.template"
                                                                   print(token.string(i));
                                                                 }
-                                                            #line 813 "CodeGeneratorGo.cpp"
+                                                            #line 839 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"  };");
-                                                            #line 480 "CodeGeneratorGo.cpp.template"
+                                                            #line 498 "CodeGeneratorGo.cpp.template"
                                                               }
                                                               if (variable("selfTest").boolean())
                                                               {
-                                                            #line 820 "CodeGeneratorGo.cpp"
+                                                            #line 846 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  private void selfTest(int set, int tokenId)\n");
@@ -853,40 +879,40 @@
   append(L"  public static void main(String[] args)\n");
   append(L"  {\n");
   append(L"    ");
-                                                            #line 518 "CodeGeneratorGo.cpp.template"
+                                                            #line 536 "CodeGeneratorGo.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 859 "CodeGeneratorGo.cpp"
+                                                            #line 885 "CodeGeneratorGo.cpp"
   append(L" testee = new ");
-                                                            #line 519 "CodeGeneratorGo.cpp.template"
+                                                            #line 537 "CodeGeneratorGo.cpp.template"
                                                                 print(variable("classname").string());
-                                                            #line 863 "CodeGeneratorGo.cpp"
+                                                            #line 889 "CodeGeneratorGo.cpp"
   append(L"();\n");
   append(L"    for (int e = 0; e < ");
-                                                            #line 521 "CodeGeneratorGo.cpp.template"
+                                                            #line 539 "CodeGeneratorGo.cpp.template"
                                                                 print(variable("a0").size);
-                                                            #line 868 "CodeGeneratorGo.cpp"
+                                                            #line 894 "CodeGeneratorGo.cpp"
   append(L"; ++e)\n");
   append(L"    {\n");
   append(L"      int s = INITIAL[e] & ");
-                                                            #line 524 "CodeGeneratorGo.cpp.template"
+                                                            #line 542 "CodeGeneratorGo.cpp.template"
                                                                 print(Math::powerof(2, variable("stateCodeBits").integer()) - 1);
-                                                            #line 874 "CodeGeneratorGo.cpp"
+                                                            #line 900 "CodeGeneratorGo.cpp"
   append(L";\n");
   append(L"      for (int i = 0; i < ");
-                                                            #line 526 "CodeGeneratorGo.cpp.template"
+                                                            #line 544 "CodeGeneratorGo.cpp.template"
                                                                 print(variable("t1").size);
-                                                            #line 879 "CodeGeneratorGo.cpp"
+                                                            #line 905 "CodeGeneratorGo.cpp"
   append(L"; i += 32)\n");
   append(L"      {\n");
   append(L"        int j = i;\n");
   append(L"        int i0 = (i >> 5) * ");
-                                                            #line 530 "CodeGeneratorGo.cpp.template"
+                                                            #line 548 "CodeGeneratorGo.cpp.template"
                                                                 print(variable("transitionStateCount").integer());
-                                                            #line 886 "CodeGeneratorGo.cpp"
+                                                            #line 912 "CodeGeneratorGo.cpp"
   append(L" + s - 1;\n");
-                                                            #line 532 "CodeGeneratorGo.cpp.template"
+                                                            #line 550 "CodeGeneratorGo.cpp.template"
                                                                 compressedMapAccessor(8, "i", "f := ", "expected", &variable("t0bits").integer());
-                                                            #line 890 "CodeGeneratorGo.cpp"
+                                                            #line 916 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"        for ( ; f != 0; f >>>= 1, ++j)\n");
   append(L"        {\n");
@@ -898,54 +924,54 @@
   append(L"      }\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 543 "CodeGeneratorGo.cpp.template"
+                                                            #line 561 "CodeGeneratorGo.cpp.template"
                                                               }
-                                                            #line 904 "CodeGeneratorGo.cpp"
+                                                            #line 930 "CodeGeneratorGo.cpp"
   append(L"\n");
-                                                            #line 545 "CodeGeneratorGo.cpp.template"
+                                                            #line 563 "CodeGeneratorGo.cpp.template"
                                                               if (! variable("embedded").boolean())
                                                               {
-                                                            #line 909 "CodeGeneratorGo.cpp"
+                                                            #line 935 "CodeGeneratorGo.cpp"
   append(L"}\n");
-                                                            #line 548 "CodeGeneratorGo.cpp.template"
+                                                            #line 566 "CodeGeneratorGo.cpp.template"
                                                               }
                                                             }
 
                                                             void CodeGeneratorGo::generateCompressedMap()
                                                             {
-                                                            #line 917 "CodeGeneratorGo.cpp"
+                                                            #line 943 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"public class ");
-                                                            #line 554 "CodeGeneratorGo.cpp.template"
+                                                            #line 572 "CodeGeneratorGo.cpp.template"
                                                               print(variable("classname").string());
-                                                            #line 922 "CodeGeneratorGo.cpp"
+                                                            #line 948 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"{\n");
   append(L"  public static int get(int i0)\n");
   append(L"  {\n");
   append(L"    if (i0 < 0x30000)\n");
   append(L"    {\n");
-                                                            #line 561 "CodeGeneratorGo.cpp.template"
+                                                            #line 579 "CodeGeneratorGo.cpp.template"
                                                               compressedMapAccessor(6, "i", "return ", "low", &variable("dtbits").integer());
-                                                            #line 931 "CodeGeneratorGo.cpp"
+                                                            #line 957 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"    else\n");
   append(L"    {");
-                                                            #line 565 "CodeGeneratorGo.cpp.template"
+                                                            #line 583 "CodeGeneratorGo.cpp.template"
                                                               indent += 3;
                                                               generateBinarySearch("i0", "return ", "", "HIGH", variable("rm").size);
                                                               indent -= 3;
-                                                            #line 940 "CodeGeneratorGo.cpp"
+                                                            #line 966 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"    }\n");
   append(L"  }");
-                                                            #line 570 "CodeGeneratorGo.cpp.template"
+                                                            #line 588 "CodeGeneratorGo.cpp.template"
                                                               generateData();
-                                                            #line 946 "CodeGeneratorGo.cpp"
+                                                            #line 972 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"}\n");
-                                                            #line 573 "CodeGeneratorGo.cpp.template"
+                                                            #line 591 "CodeGeneratorGo.cpp.template"
                                                             }
 
                                                             void CodeGeneratorGo::generateData()
@@ -958,11 +984,11 @@
                                                                     && (a->hasType(CGVariable::INTEGER) || a->hasType(CGVariable::UNSIGNED))
                                                                     && strlen(a->name) == 2)
                                                               {
-                                                            #line 962 "CodeGeneratorGo.cpp"
+                                                            #line 988 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"\n");
   append(L"var ");
-                                                            #line 587 "CodeGeneratorGo.cpp.template"
+                                                            #line 605 "CodeGeneratorGo.cpp.template"
                                                                 if (strcmp(a->longName, "GOTO") == 0)
                                                                 {
                                                                   print("goTo");
@@ -976,38 +1002,38 @@
                                                                     print(name);
                                                                   }
                                                                 }
-                                                            #line 980 "CodeGeneratorGo.cpp"
+                                                            #line 1006 "CodeGeneratorGo.cpp"
   append(L" = [...]");
-                                                            #line 600 "CodeGeneratorGo.cpp.template"
+                                                            #line 618 "CodeGeneratorGo.cpp.template"
                                                                 if ( a->hasType(CGVariable::UNSIGNED))
                                                                 {
-                                                            #line 985 "CodeGeneratorGo.cpp"
+                                                            #line 1011 "CodeGeneratorGo.cpp"
   append(L"u");
-                                                            #line 602 "CodeGeneratorGo.cpp.template"
+                                                            #line 620 "CodeGeneratorGo.cpp.template"
                                                                 }
-                                                            #line 989 "CodeGeneratorGo.cpp"
+                                                            #line 1015 "CodeGeneratorGo.cpp"
   append(L"int {");
-                                                            #line 603 "CodeGeneratorGo.cpp.template"
+                                                            #line 621 "CodeGeneratorGo.cpp.template"
                                                                 int w = (int) Format::width(a->size);
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j == 0 || lineLength() + Format::width(a->integer(j)) + 2 > limit)
                                                                   {
                                                                     if (j) print(",");
-                                                            #line 998 "CodeGeneratorGo.cpp"
+                                                            #line 1024 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"/* ");
-                                                            #line 610 "CodeGeneratorGo.cpp.template"
+                                                            #line 628 "CodeGeneratorGo.cpp.template"
                                                                     print(format.toString<char>(j, 10, w));
-                                                            #line 1003 "CodeGeneratorGo.cpp"
+                                                            #line 1029 "CodeGeneratorGo.cpp"
   append(L" */ ");
-                                                            #line 611 "CodeGeneratorGo.cpp.template"
+                                                            #line 629 "CodeGeneratorGo.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 1009 "CodeGeneratorGo.cpp"
+                                                            #line 1035 "CodeGeneratorGo.cpp"
   append(L", ");
-                                                            #line 614 "CodeGeneratorGo.cpp.template"
+                                                            #line 632 "CodeGeneratorGo.cpp.template"
                                                                   }
                                                                   if (a->hasType(CGVariable::UNSIGNED))
                                                                   {
@@ -1018,19 +1044,19 @@
                                                                     print(a->integer(j));
                                                                   }
                                                                 }
-                                                            #line 1022 "CodeGeneratorGo.cpp"
+                                                            #line 1048 "CodeGeneratorGo.cpp"
   append(L"}");
-                                                            #line 624 "CodeGeneratorGo.cpp.template"
+                                                            #line 642 "CodeGeneratorGo.cpp.template"
                                                               }
                                                               for (VarsInInsertionOrder::iterator a(varsInInsertionOrder.begin());
                                                                    a != varsInInsertionOrder.end(); ++a)
                                                                 if (a->isArray() && a->size > 0 && a->hasType(CGVariable::STRING) && strlen(a->name) == 2)
                                                               {
-                                                            #line 1030 "CodeGeneratorGo.cpp"
+                                                            #line 1056 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"\n");
   append(L"var ");
-                                                            #line 631 "CodeGeneratorGo.cpp.template"
+                                                            #line 649 "CodeGeneratorGo.cpp.template"
                                                                 if (strcmp(a->longName, "TOKEN") == 0)
                                                                 {
                                                                   print(variable("tree").boolean() || variable("nolexer").boolean() ? "TOKEN" : "token");
@@ -1039,20 +1065,20 @@
                                                                 {
                                                                   print(variable("tree").boolean() ? "NONTERMINAL" : "nonterminal");
                                                                 }
-                                                            #line 1043 "CodeGeneratorGo.cpp"
+                                                            #line 1069 "CodeGeneratorGo.cpp"
   append(L" = [...]string {\n");
-                                                            #line 640 "CodeGeneratorGo.cpp.template"
+                                                            #line 658 "CodeGeneratorGo.cpp.template"
                                                                 for (size_t j = 0; j < a->size; ++j)
                                                                 {
                                                                   if (j)
                                                                   {
-                                                            #line 1050 "CodeGeneratorGo.cpp"
+                                                            #line 1076 "CodeGeneratorGo.cpp"
   append(L",\n");
-                                                            #line 645 "CodeGeneratorGo.cpp.template"
+                                                            #line 663 "CodeGeneratorGo.cpp.template"
                                                                   }
-                                                            #line 1054 "CodeGeneratorGo.cpp"
+                                                            #line 1080 "CodeGeneratorGo.cpp"
   append(L"    \"");
-                                                            #line 646 "CodeGeneratorGo.cpp.template"
+                                                            #line 664 "CodeGeneratorGo.cpp.template"
                                                                   const char *s = a->string(j);
                                                                   const char *c = s;
                                                                   for (; *c; ++c)
@@ -1065,78 +1091,78 @@
                                                                     }
                                                                   }
                                                                   print(s, c - s);
-                                                            #line 1069 "CodeGeneratorGo.cpp"
+                                                            #line 1095 "CodeGeneratorGo.cpp"
   append(L"\"");
-                                                            #line 658 "CodeGeneratorGo.cpp.template"
+                                                            #line 676 "CodeGeneratorGo.cpp.template"
                                                                 }
-                                                            #line 1073 "CodeGeneratorGo.cpp"
+                                                            #line 1099 "CodeGeneratorGo.cpp"
   append(L"}");
-                                                            #line 659 "CodeGeneratorGo.cpp.template"
+                                                            #line 677 "CodeGeneratorGo.cpp.template"
                                                               }
                                                             }
 
                                                             void CodeGeneratorGo::generateBinarySearch(const char *input, const char *outputPrefix, const char *outputSuffix, const char *map, size_t size)
                                                             {
-                                                            #line 1081 "CodeGeneratorGo.cpp"
+                                                            #line 1107 "CodeGeneratorGo.cpp"
   append(L"\n");
   append(L"int lo = 0, hi = ");
-                                                            #line 665 "CodeGeneratorGo.cpp.template"
+                                                            #line 683 "CodeGeneratorGo.cpp.template"
                                                               print(size / 3 - 1);
-                                                            #line 1086 "CodeGeneratorGo.cpp"
+                                                            #line 1112 "CodeGeneratorGo.cpp"
   append(L";\n");
   append(L"for (int m = ");
-                                                            #line 667 "CodeGeneratorGo.cpp.template"
+                                                            #line 685 "CodeGeneratorGo.cpp.template"
                                                               print((size / 3) >> 1);
-                                                            #line 1091 "CodeGeneratorGo.cpp"
+                                                            #line 1117 "CodeGeneratorGo.cpp"
   append(L"; ; m = (hi + lo) >> 1)\n");
   append(L"{\n");
   append(L"  if (");
-                                                            #line 670 "CodeGeneratorGo.cpp.template"
+                                                            #line 688 "CodeGeneratorGo.cpp.template"
                                                               print(map);
-                                                            #line 1097 "CodeGeneratorGo.cpp"
+                                                            #line 1123 "CodeGeneratorGo.cpp"
   append(L"[m] > ");
-                                                            #line 671 "CodeGeneratorGo.cpp.template"
+                                                            #line 689 "CodeGeneratorGo.cpp.template"
                                                               print(input);
-                                                            #line 1101 "CodeGeneratorGo.cpp"
+                                                            #line 1127 "CodeGeneratorGo.cpp"
   append(L") {hi = m - 1;}\n");
   append(L"  else if (");
-                                                            #line 673 "CodeGeneratorGo.cpp.template"
+                                                            #line 691 "CodeGeneratorGo.cpp.template"
                                                               print(map);
-                                                            #line 1106 "CodeGeneratorGo.cpp"
+                                                            #line 1132 "CodeGeneratorGo.cpp"
   append(L"[");
-                                                            #line 674 "CodeGeneratorGo.cpp.template"
+                                                            #line 692 "CodeGeneratorGo.cpp.template"
                                                               print(size / 3);
-                                                            #line 1110 "CodeGeneratorGo.cpp"
+                                                            #line 1136 "CodeGeneratorGo.cpp"
   append(L" + m] < ");
-                                                            #line 675 "CodeGeneratorGo.cpp.template"
+                                                            #line 693 "CodeGeneratorGo.cpp.template"
                                                               print(input);
-                                                            #line 1114 "CodeGeneratorGo.cpp"
+                                                            #line 1140 "CodeGeneratorGo.cpp"
   append(L") {lo = m + 1;}\n");
   append(L"  else {");
-                                                            #line 677 "CodeGeneratorGo.cpp.template"
+                                                            #line 695 "CodeGeneratorGo.cpp.template"
                                                               print(outputPrefix);
                                                               print(map);
-                                                            #line 1120 "CodeGeneratorGo.cpp"
+                                                            #line 1146 "CodeGeneratorGo.cpp"
   append(L"[");
-                                                            #line 679 "CodeGeneratorGo.cpp.template"
+                                                            #line 697 "CodeGeneratorGo.cpp.template"
                                                               print(size / 3 * 2);
-                                                            #line 1124 "CodeGeneratorGo.cpp"
+                                                            #line 1150 "CodeGeneratorGo.cpp"
   append(L" + m]");
-                                                            #line 680 "CodeGeneratorGo.cpp.template"
+                                                            #line 698 "CodeGeneratorGo.cpp.template"
                                                               print(outputSuffix);
-                                                            #line 1128 "CodeGeneratorGo.cpp"
+                                                            #line 1154 "CodeGeneratorGo.cpp"
   append(L";}\n");
   append(L"  if (lo > hi) {");
-                                                            #line 682 "CodeGeneratorGo.cpp.template"
+                                                            #line 700 "CodeGeneratorGo.cpp.template"
                                                               print(outputPrefix);
-                                                            #line 1133 "CodeGeneratorGo.cpp"
+                                                            #line 1159 "CodeGeneratorGo.cpp"
   append(L"0");
-                                                            #line 683 "CodeGeneratorGo.cpp.template"
+                                                            #line 701 "CodeGeneratorGo.cpp.template"
                                                               print(outputSuffix);
-                                                            #line 1137 "CodeGeneratorGo.cpp"
+                                                            #line 1163 "CodeGeneratorGo.cpp"
   append(L";}\n");
   append(L"}");
-                                                            #line 685 "CodeGeneratorGo.cpp.template"
+                                                            #line 703 "CodeGeneratorGo.cpp.template"
                                                             }
 
 // End

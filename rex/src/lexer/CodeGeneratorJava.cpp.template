@@ -653,6 +653,11 @@ public class ~                                                  print(variable("
   {
     return getTokenSet(- state);
   }
+
+  public int[] getExpectedTokenCodes()
+  {
+    return getTokenSetCodes(- state);
+  }
 ~                                                             }
                                                               if (variable("trace").boolean())
                                                               {
@@ -771,21 +776,22 @@ public class ~                                                  print(variable("
   public static int getTokenSetCount() {return ~                print(variable("entrycount").integer());
                                                ~;}
 
-  public static String[] getTokenSet(int tokenSetId)~         }
+  public static int[] getTokenSetCodes(int tokenSetId)~       }
                                                               else
                                                               {
 ~
-  private static String[] getTokenSet(int tokenSetId)~        }
+  private static int[] getTokenSetCodes(int tokenSetId)~      }
 ~
   {~                                                          if (targetLanguage == JAVA)
                                                               {
 ~
-    java.util.ArrayList<String> expected = new java.util.ArrayList<>();~
-                                                              }
+    int[] expected = new int[~                                  print(variable("t1").size);
+                             ~];
+    int count = 0;~                                           }
                                                               else
                                                               {
 ~
-    List<String> expected = new List<String>();~              }
+    List<int> expected = new List<int>();~                    }
 
                                                               if (! variable("nolexer").boolean())
                                                               {
@@ -809,21 +815,15 @@ public class ~                                                  print(variable("
                           ~;
 ~                                                             const char *varName;
                                                               const char *shift;
-                                                              const char *add;
-                                                              const char *toArray;
                                                               if (targetLanguage == JAVA)
                                                               {
                                                                 varName = "int f = ";
                                                                 shift = ">>>=";
-                                                                add = "add";
-                                                                toArray = "toArray(new String[]{})";
                                                               }
                                                               else
                                                               {
                                                                 varName = "uint f = ";
                                                                 shift = ">>=";
-                                                                add = "Add";
-                                                                toArray = "ToArray()";
                                                               }
                                                               compressedMapAccessor(6, "i", varName, "EXPECTED", &variable("t0bits").integer());
 ~
@@ -832,13 +832,32 @@ public class ~                                                  print(variable("
       {
         if ((f & 1) != 0)
         {
-          expected.~                                          print(add);
-                   ~(TOKEN[j]);
+          ~                                                   if (targetLanguage == JAVA)
+                                                              {
+          ~expected[count++] = j;~                            }
+                                                              else
+                                                              {
+          ~expected.Add(j);~                                  }
+~
         }
       }
     }
-    return expected.~                                         print(toArray);
-                    ~;
+    return ~                                                  print(targetLanguage == JAVA ? "java.util.Arrays.copyOf(expected, count)" : "expected.ToArray()");
+           ~;
+  }
+
+  ~                                                           print(variable("nolexer").boolean() ? "public" : "private");
+  ~ static String[] getTokenSet(int tokenSetId)
+  {
+    int[] codes = getTokenSetCodes(tokenSetId);
+    String[] names = new String[codes.~                       print(targetLanguage == JAVA ? "length" : "Length");
+                                      ~];
+    for (int i = 0; i < codes.~                               print(targetLanguage == JAVA ? "length" : "Length");
+                              ~; ++i)
+    {
+      names[i] = TOKEN[codes[i]];
+    }
+    return names;
   }~                                                          generateData();
                                                               if (! variable("embedded").boolean())
                                                               {

@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 10:05 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 15:33 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: -q exprBNF.ebnf -lalr 1 -haxe -tree -name exprBNF_library
 
 import haxe.io.Bytes;
@@ -55,6 +55,20 @@ class ExprBNF_library
     return NONTERMINAL[id];
   }
 
+  public static function getExpectedTokenCodes(e)
+  {
+    var expected;
+    if (e.getExpected() < 0)
+    {
+      expected = getTokenSetCodes(- e.getState());
+    }
+    else
+    {
+      expected = [e.getExpected()];
+    }
+    return expected;
+  };
+
   public static function getExpectedTokenSet(e)
   {
     var expected;
@@ -73,7 +87,7 @@ class ExprBNF_library
   {
     var message = e.getMessage();
     var found = getOffendingToken(e);
-    var tokenSet = getExpectedTokenSet(e);
+    var tokenSet = getExpectedTokenCodes(e).map(function(code) return TOKEN[code]);
     var size = e.getEnd() - e.getBegin();
     message += (found == null ? "" : ", found " + found)
             + "\nwhile expecting "
@@ -347,7 +361,7 @@ class ExprBNF_library
     return GOTO[(i0 & 3) + GOTO[i0 >> 2]];
   }
 
-  private static function getTokenSet(tokenSetId)
+  private static function getTokenSetCodes(tokenSetId)
   {
     var set = [];
     var s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 7;
@@ -361,7 +375,7 @@ class ExprBNF_library
       {
         if ((f & 1) != 0)
         {
-          set.push(TOKEN[j]);
+          set.push(j);
         }
         f >>>= 1;
         ++j;
@@ -369,6 +383,11 @@ class ExprBNF_library
       i += 32;
     }
     return set;
+  }
+
+  private static function getTokenSet(tokenSetId)
+  {
+    return getTokenSetCodes(tokenSetId).map(function(code) return TOKEN[code]);
   }
 
   private static var MAP0 =

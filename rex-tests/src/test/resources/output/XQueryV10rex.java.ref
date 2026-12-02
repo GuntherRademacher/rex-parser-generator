@@ -1,4 +1,4 @@
-// This file was generated on Fri Oct 30, 2026 11:37 (UTC+01) by REx v6.3-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 15:33 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: XQueryV10rex.rex
 
 public class XQueryV10rex
@@ -118,9 +118,15 @@ public class XQueryV10rex
     return getTokenSet(- state);
   }
 
-  private static String[] getTokenSet(int tokenSetId)
+  public int[] getExpectedTokenCodes()
   {
-    java.util.ArrayList<String> expected = new java.util.ArrayList<>();
+    return getTokenSetCodes(- state);
+  }
+
+  private static int[] getTokenSetCodes(int tokenSetId)
+  {
+    int[] expected = new int[167];
+    int count = 0;
     int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 2047;
     for (int i = 0; i < 167; i += 32)
     {
@@ -133,11 +139,22 @@ public class XQueryV10rex
       {
         if ((f & 1) != 0)
         {
-          expected.add(TOKEN[j]);
+          expected[count++] = j;
         }
       }
     }
-    return expected.toArray(new String[]{});
+    return java.util.Arrays.copyOf(expected, count);
+  }
+
+  private static String[] getTokenSet(int tokenSetId)
+  {
+    int[] codes = getTokenSetCodes(tokenSetId);
+    String[] names = new String[codes.length];
+    for (int i = 0; i < codes.length; ++i)
+    {
+      names[i] = TOKEN[codes[i]];
+    }
+    return names;
   }
 
   private static void decode(String[] chunks, int[] target)

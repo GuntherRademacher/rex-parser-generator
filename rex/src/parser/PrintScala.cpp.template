@@ -1067,6 +1067,15 @@ public interface ~                                            print(className.c_
                                                                 decreaseIndent();
                                                               }
 ~
+  def getExpectedTokenCodes(e: ParseException) = {
+    if (e.expected < 0) {
+      getTokenSetCodes(- e.state)
+    }
+    else {
+      Array(e.expected)
+    }
+  }
+
   def getExpectedTokenSet(e: ParseException) = {
     if (e.expected < 0) {
       getTokenSet(- e.state)

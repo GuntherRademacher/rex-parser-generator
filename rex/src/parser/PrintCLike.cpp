@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: PrintCLike.cpp.template
                                                             #line 1 "PrintCLike.cpp.template"
                                                             /*
@@ -2918,206 +2918,258 @@
                                                               }
                                                               else
                                                               {
-                                                                openMethod(stringType(), L"static ", L"getOffendingToken", L"ParseException e");
-                                                                print(leftBrace());
+                                                                if (isJava() && useGlr)
+                                                                {
                                                             #line 2924 "PrintCLike.cpp"
   append(L"\n");
-  append(L"  return e.getOffending() < 0 ? ");
-                                                            #line 2013 "PrintCLike.cpp.template"
-                                                                print(nullPtr());
-                                                            #line 2929 "PrintCLike.cpp"
-  append(L" : TOKEN[e.getOffending()];");
-                                                            #line 2014 "PrintCLike.cpp.template"
-                                                                print(rightBrace());
-                                                            #line 2933 "PrintCLike.cpp"
+  append(L"public void reset(int l, int b, int e)\n");
+  append(L"{\n");
+  append(L"  thread.reset(l, b, e);\n");
+  append(L"}\n");
+                                                            #line 2017 "PrintCLike.cpp.template"
+                                                                }
+                                                                openMethod(stringType(), L"static ", L"getOffendingToken", L"ParseException e");
+                                                                print(leftBrace());
+                                                            #line 2934 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2016 "PrintCLike.cpp.template"
+  append(L"  return e.getOffending() < 0 ? ");
+                                                            #line 2021 "PrintCLike.cpp.template"
+                                                                print(nullPtr());
+                                                            #line 2939 "PrintCLike.cpp"
+  append(L" : TOKEN[e.getOffending()];");
+                                                            #line 2022 "PrintCLike.cpp.template"
+                                                                print(rightBrace());
+                                                            #line 2943 "PrintCLike.cpp"
+  append(L"\n");
+                                                            #line 2024 "PrintCLike.cpp.template"
                                                                 if (tree)
                                                                 {
                                                                   bool sharedNames = isJava() && ! interfaceName.empty();
                                                                   if (sharedNames && ! (grammar->basex && ! hasProlog))
                                                                   {
-                                                            #line 2941 "PrintCLike.cpp"
+                                                            #line 2951 "PrintCLike.cpp"
   append(L"\n");
   append(L"private ");
-                                                            #line 2022 "PrintCLike.cpp.template"
+                                                            #line 2030 "PrintCLike.cpp.template"
                                                                     print(className.c_str());
-                                                            #line 2946 "PrintCLike.cpp"
+                                                            #line 2956 "PrintCLike.cpp"
   append(L"()\n");
   append(L"{\n");
   append(L"  // used for obtaining the names, when the parser is not instantiated yet\n");
   append(L"}\n");
-                                                            #line 2027 "PrintCLike.cpp.template"
+                                                            #line 2035 "PrintCLike.cpp.template"
                                                                   }
                                                                   openMethod(stringType(), sharedNames ? L"" : L"static ", L"getTerminalName", L"int id");
                                                                   print(leftBrace());
-                                                            #line 2955 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  return TOKEN[id];");
-                                                            #line 2031 "PrintCLike.cpp.template"
-                                                                  print(rightBrace());
-                                                            #line 2960 "PrintCLike.cpp"
-  append(L"\n");
-                                                            #line 2033 "PrintCLike.cpp.template"
-                                                                  openMethod(stringType(), sharedNames ? L"" : L"static ", L"getNonterminalName", L"int id");
-                                                                  print(leftBrace());
                                                             #line 2965 "PrintCLike.cpp"
   append(L"\n");
-  append(L"  return ");
-                                                            #line 2036 "PrintCLike.cpp.template"
-                                                                  printSyntheticNamePrefix();
-                                                            #line 2970 "PrintCLike.cpp"
-  append(L"NONTERMINAL[id]");
-                                                            #line 2037 "PrintCLike.cpp.template"
-                                                                  printSyntheticNameSuffix();
-                                                            #line 2974 "PrintCLike.cpp"
-  append(L";");
-                                                            #line 2038 "PrintCLike.cpp.template"
+  append(L"  return TOKEN[id];");
+                                                            #line 2039 "PrintCLike.cpp.template"
                                                                   print(rightBrace());
-                                                            #line 2978 "PrintCLike.cpp"
+                                                            #line 2970 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2040 "PrintCLike.cpp.template"
+                                                            #line 2041 "PrintCLike.cpp.template"
+                                                                  openMethod(stringType(), sharedNames ? L"" : L"static ", L"getNonterminalName", L"int id");
+                                                                  print(leftBrace());
+                                                            #line 2975 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  return ");
+                                                            #line 2044 "PrintCLike.cpp.template"
+                                                                  printSyntheticNamePrefix();
+                                                            #line 2980 "PrintCLike.cpp"
+  append(L"NONTERMINAL[id]");
+                                                            #line 2045 "PrintCLike.cpp.template"
+                                                                  printSyntheticNameSuffix();
+                                                            #line 2984 "PrintCLike.cpp"
+  append(L";");
+                                                            #line 2046 "PrintCLike.cpp.template"
+                                                                  print(rightBrace());
+                                                            #line 2988 "PrintCLike.cpp"
+  append(L"\n");
+                                                            #line 2048 "PrintCLike.cpp.template"
                                                                 }
                                                               }
 
                                                               if (isJavascript() || isTypescript() || isHaxe())
                                                               {
-                                                                openMethod(L"", L"static ", L"getExpectedTokenSet", L"ParseException e");
+                                                                openMethod(L"", L"static ", L"getExpectedTokenCodes", L"ParseException e");
                                                                 print(leftBrace());
-                                                            #line 2988 "PrintCLike.cpp"
+                                                            #line 2998 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var expected");
-                                                            #line 2048 "PrintCLike.cpp.template"
+                                                            #line 2056 "PrintCLike.cpp.template"
                                                                 if (isTypescript())
                                                                 {
-                                                            #line 2994 "PrintCLike.cpp"
-  append(L": string[]");
-                                                            #line 2050 "PrintCLike.cpp.template"
+                                                            #line 3004 "PrintCLike.cpp"
+  append(L": number[]");
+                                                            #line 2058 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 2998 "PrintCLike.cpp"
+                                                            #line 3008 "PrintCLike.cpp"
   append(L";\n");
   append(L"  if (e.getExpected() < 0)\n");
   append(L"  {\n");
   append(L"    expected = ");
-                                                            #line 2054 "PrintCLike.cpp.template"
+                                                            #line 2062 "PrintCLike.cpp.template"
                                                                 print(staticPrefix());
-                                                            #line 3005 "PrintCLike.cpp"
+                                                            #line 3015 "PrintCLike.cpp"
+  append(L"getTokenSetCodes(- e.getState());\n");
+  append(L"  }\n");
+  append(L"  else\n");
+  append(L"  {\n");
+  append(L"    expected = [e.getExpected()];\n");
+  append(L"  }\n");
+  append(L"  return expected;\n");
+  append(L"}");
+                                                            #line 2070 "PrintCLike.cpp.template"
+                                                                if (! isTypescript())
+                                                                {
+                                                            #line 3027 "PrintCLike.cpp"
+  append(L";");
+                                                            #line 2072 "PrintCLike.cpp.template"
+                                                                }
+                                                            #line 3031 "PrintCLike.cpp"
+  append(L"\n");
+                                                            #line 2074 "PrintCLike.cpp.template"
+                                                                openMethod(L"", L"static ", L"getExpectedTokenSet", L"ParseException e");
+                                                                print(leftBrace());
+                                                            #line 3036 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  var expected");
+                                                            #line 2077 "PrintCLike.cpp.template"
+                                                                if (isTypescript())
+                                                                {
+                                                            #line 3042 "PrintCLike.cpp"
+  append(L": string[]");
+                                                            #line 2079 "PrintCLike.cpp.template"
+                                                                }
+                                                            #line 3046 "PrintCLike.cpp"
+  append(L";\n");
+  append(L"  if (e.getExpected() < 0)\n");
+  append(L"  {\n");
+  append(L"    expected = ");
+                                                            #line 2083 "PrintCLike.cpp.template"
+                                                                print(staticPrefix());
+                                                            #line 3053 "PrintCLike.cpp"
   append(L"getTokenSet(- e.getState());\n");
   append(L"  }\n");
   append(L"  else\n");
   append(L"  {\n");
   append(L"    expected = [");
-                                                            #line 2059 "PrintCLike.cpp.template"
+                                                            #line 2088 "PrintCLike.cpp.template"
                                                                 print(staticPrefix());
                                                                 print(tokenTableName());
-                                                            #line 3014 "PrintCLike.cpp"
+                                                            #line 3062 "PrintCLike.cpp"
   append(L"[e.getExpected()]];\n");
   append(L"  }\n");
   append(L"  return expected;\n");
   append(L"}");
-                                                            #line 2064 "PrintCLike.cpp.template"
+                                                            #line 2093 "PrintCLike.cpp.template"
                                                                 if (! isTypescript())
                                                                 {
-                                                            #line 3022 "PrintCLike.cpp"
+                                                            #line 3070 "PrintCLike.cpp"
   append(L";");
-                                                            #line 2066 "PrintCLike.cpp.template"
+                                                            #line 2095 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3026 "PrintCLike.cpp"
+                                                            #line 3074 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2068 "PrintCLike.cpp.template"
+                                                            #line 2097 "PrintCLike.cpp.template"
                                                                 if (isHaxe())
                                                                 {
-                                                            #line 3031 "PrintCLike.cpp"
+                                                            #line 3079 "PrintCLike.cpp"
   append(L"\n");
   append(L"public function getErrorMessage(e: ParseException): String");
-                                                            #line 2071 "PrintCLike.cpp.template"
+                                                            #line 2100 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
                                                                   openMethod(stringType(), L"static ", L"getErrorMessage", L"ParseException e");
                                                                 }
                                                                 print(leftBrace());
-                                                            #line 3041 "PrintCLike.cpp"
+                                                            #line 3089 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var message = e.getMessage();");
-                                                            #line 2078 "PrintCLike.cpp.template"
+                                                            #line 2107 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   increaseIndent();
-                                                            #line 3048 "PrintCLike.cpp"
+                                                            #line 3096 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 2082 "PrintCLike.cpp.template"
+                                                            #line 2111 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 3053 "PrintCLike.cpp"
+                                                            #line 3101 "PrintCLike.cpp"
   append(L"e.isAmbiguousInput()");
-                                                            #line 2083 "PrintCLike.cpp.template"
+                                                            #line 2112 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   print(leftBrace());
-                                                            #line 3058 "PrintCLike.cpp"
+                                                            #line 3106 "PrintCLike.cpp"
   append(L"\n");
   append(L"  message += \"\\n\"");
-                                                            #line 2086 "PrintCLike.cpp.template"
+                                                            #line 2115 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 3063 "PrintCLike.cpp"
+                                                            #line 3111 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2088 "PrintCLike.cpp.template"
+                                                            #line 2117 "PrintCLike.cpp.template"
                                                                   print(elseWithBraces());
                                                                 }
-                                                            #line 3068 "PrintCLike.cpp"
+                                                            #line 3116 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var found = ");
-                                                            #line 2091 "PrintCLike.cpp.template"
+                                                            #line 2120 "PrintCLike.cpp.template"
                                                                 if (! isHaxe())
                                                                 {
                                                                   print(L"this.");
                                                                 }
-                                                            #line 3076 "PrintCLike.cpp"
+                                                            #line 3124 "PrintCLike.cpp"
   append(L"getOffendingToken(e);\n");
   append(L"  var tokenSet = ");
-                                                            #line 2096 "PrintCLike.cpp.template"
-                                                                if (! isHaxe())
+                                                            #line 2125 "PrintCLike.cpp.template"
+                                                                if (isHaxe())
                                                                 {
-                                                                  print(L"this.");
+                                                                  print(L"getExpectedTokenCodes(e).map(function(code) return TOKEN[code]);");
                                                                 }
-                                                            #line 3084 "PrintCLike.cpp"
-  append(L"getExpectedTokenSet(e);\n");
+                                                                else
+                                                                {
+                                                                  print(L"this.getExpectedTokenSet(e);");
+                                                                }
+                                                            #line 3136 "PrintCLike.cpp"
+  append(L"\n");
   append(L"  var size = e.getEnd() - e.getBegin();\n");
   append(L"  message += (found == null ? \"\" : \", found \" + found)\n");
   append(L"          + \"\\nwhile expecting \"\n");
   append(L"          + (tokenSet.length == 1 ? tokenSet[0] : (\"[\" + tokenSet.join(\", \") + \"]\"))\n");
   append(L"          + \"\\n\"\n");
   append(L"          + (size == 0 || found != null ? \"\" : \"after successfully scanning \" + size + \" characters beginning \");");
-                                                            #line 2107 "PrintCLike.cpp.template"
+                                                            #line 2140 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   decreaseIndent();
-                                                            #line 3096 "PrintCLike.cpp"
+                                                            #line 3148 "PrintCLike.cpp"
   append(L"\n");
   append(L"  }");
-                                                            #line 2111 "PrintCLike.cpp.template"
+                                                            #line 2144 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3101 "PrintCLike.cpp"
+                                                            #line 3153 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var prefix = ");
-                                                            #line 2113 "PrintCLike.cpp.template"
+                                                            #line 2146 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 3106 "PrintCLike.cpp"
+                                                            #line 3158 "PrintCLike.cpp"
   append(L"input.");
-                                                            #line 2114 "PrintCLike.cpp.template"
+                                                            #line 2147 "PrintCLike.cpp.template"
                                                                 if (isHaxe())
                                                                 {
-                                                            #line 3111 "PrintCLike.cpp"
+                                                            #line 3163 "PrintCLike.cpp"
   append(L"getS");
-                                                            #line 2116 "PrintCLike.cpp.template"
+                                                            #line 2149 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 3117 "PrintCLike.cpp"
+                                                            #line 3169 "PrintCLike.cpp"
   append(L"subs");
-                                                            #line 2119 "PrintCLike.cpp.template"
+                                                            #line 2152 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3121 "PrintCLike.cpp"
+                                                            #line 3173 "PrintCLike.cpp"
   append(L"tring(0, e.getBegin());\n");
   append(L"  var lines = prefix.split(\"\\n\");\n");
   append(L"  var line = lines.length;\n");
@@ -3125,68 +3177,102 @@
   append(L"  return message\n");
   append(L"       + \"at line \" + line + \", column \" + column + \":\\n...\"\n");
   append(L"       + ");
-                                                            #line 2126 "PrintCLike.cpp.template"
+                                                            #line 2159 "PrintCLike.cpp.template"
                                                                 print(thiz());
                                                                 if (isHaxe())
                                                                 {
-                                                            #line 3133 "PrintCLike.cpp"
+                                                            #line 3185 "PrintCLike.cpp"
   append(L"input.getString(e.getBegin(), input.length < e.getBegin() + 64 ? input.length - e.getBegin() : 64");
-                                                            #line 2130 "PrintCLike.cpp.template"
+                                                            #line 2163 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 3139 "PrintCLike.cpp"
+                                                            #line 3191 "PrintCLike.cpp"
   append(L"input.substring(e.getBegin(), Math.min(");
-                                                            #line 2133 "PrintCLike.cpp.template"
+                                                            #line 2166 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 3143 "PrintCLike.cpp"
+                                                            #line 3195 "PrintCLike.cpp"
   append(L"input.length, e.getBegin() + 64)");
-                                                            #line 2135 "PrintCLike.cpp.template"
+                                                            #line 2168 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3147 "PrintCLike.cpp"
+                                                            #line 3199 "PrintCLike.cpp"
   append(L")\n");
   append(L"       + \"...\";\n");
   append(L"}");
-                                                            #line 2138 "PrintCLike.cpp.template"
+                                                            #line 2171 "PrintCLike.cpp.template"
                                                                 if (! isTypescript())
                                                                 {
-                                                            #line 3154 "PrintCLike.cpp"
+                                                            #line 3206 "PrintCLike.cpp"
   append(L";");
-                                                            #line 2140 "PrintCLike.cpp.template"
+                                                            #line 2173 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3158 "PrintCLike.cpp"
+                                                            #line 3210 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2142 "PrintCLike.cpp.template"
+                                                            #line 2175 "PrintCLike.cpp.template"
                                                               }
                                                               else if (isJava())
                                                               {
-                                                                openMethod(L"String[] ", L"static ", L"getExpectedTokenSet", L"ParseException e");
+                                                                openMethod(L"int[] ", L"static ", L"getExpectedTokenCodes", L"ParseException e");
                                                                 print(leftBrace());
-                                                            #line 3166 "PrintCLike.cpp"
+                                                            #line 3218 "PrintCLike.cpp"
   append(L"\n");
-  append(L"  String[] expected");
-                                                            #line 2148 "PrintCLike.cpp.template"
+  append(L"  int[] expected");
+                                                            #line 2181 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3172 "PrintCLike.cpp"
+                                                            #line 3224 "PrintCLike.cpp"
   append(L" = {}");
-                                                            #line 2150 "PrintCLike.cpp.template"
+                                                            #line 2183 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3176 "PrintCLike.cpp"
+                                                            #line 3228 "PrintCLike.cpp"
+  append(L";\n");
+  append(L"  if (e.getExpected() >= 0)\n");
+  append(L"  {\n");
+  append(L"    expected = new int[]{e.getExpected()};\n");
+  append(L"  }\n");
+  append(L"  else");
+                                                            #line 2189 "PrintCLike.cpp.template"
+                                                                if (rejectsAmbiguity())
+                                                                {
+                                                            #line 3238 "PrintCLike.cpp"
+  append(L" if (! e.isAmbiguousInput())");
+                                                            #line 2191 "PrintCLike.cpp.template"
+                                                                }
+                                                            #line 3242 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  {\n");
+  append(L"    expected = getTokenSetCodes(- e.getState());\n");
+  append(L"  }\n");
+  append(L"  return expected;\n");
+  append(L"}\n");
+                                                            #line 2198 "PrintCLike.cpp.template"
+                                                                openMethod(L"String[] ", L"static ", L"getExpectedTokenSet", L"ParseException e");
+                                                                print(leftBrace());
+                                                            #line 3252 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  String[] expected");
+                                                            #line 2201 "PrintCLike.cpp.template"
+                                                                if (rejectsAmbiguity())
+                                                                {
+                                                            #line 3258 "PrintCLike.cpp"
+  append(L" = {}");
+                                                            #line 2203 "PrintCLike.cpp.template"
+                                                                }
+                                                            #line 3262 "PrintCLike.cpp"
   append(L";\n");
   append(L"  if (e.getExpected() >= 0)\n");
   append(L"  {\n");
   append(L"    expected = new String[]{TOKEN[e.getExpected()]};\n");
   append(L"  }\n");
   append(L"  else");
-                                                            #line 2156 "PrintCLike.cpp.template"
+                                                            #line 2209 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3186 "PrintCLike.cpp"
+                                                            #line 3272 "PrintCLike.cpp"
   append(L" if (! e.isAmbiguousInput())");
-                                                            #line 2158 "PrintCLike.cpp.template"
+                                                            #line 2211 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3190 "PrintCLike.cpp"
+                                                            #line 3276 "PrintCLike.cpp"
   append(L"\n");
   append(L"  {\n");
   append(L"    expected = getTokenSet(- e.getState());\n");
@@ -3197,32 +3283,32 @@
   append(L"public String getErrorMessage(ParseException e)\n");
   append(L"{\n");
   append(L"  String message = e.getMessage();");
-                                                            #line 2168 "PrintCLike.cpp.template"
+                                                            #line 2221 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3204 "PrintCLike.cpp"
+                                                            #line 3290 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 2171 "PrintCLike.cpp.template"
+                                                            #line 2224 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 3209 "PrintCLike.cpp"
+                                                            #line 3295 "PrintCLike.cpp"
   append(L"e.isAmbiguousInput()");
-                                                            #line 2172 "PrintCLike.cpp.template"
+                                                            #line 2225 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   printIndented(1, leftBrace());
-                                                            #line 3214 "PrintCLike.cpp"
+                                                            #line 3300 "PrintCLike.cpp"
   append(L"\n");
   append(L"    message += \"\\n\"");
-                                                            #line 2175 "PrintCLike.cpp.template"
+                                                            #line 2228 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 3219 "PrintCLike.cpp"
+                                                            #line 3305 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2177 "PrintCLike.cpp.template"
+                                                            #line 2230 "PrintCLike.cpp.template"
                                                                   printIndented(1, elseWithBraces());
                                                                   increaseIndent();
                                                                 }
-                                                            #line 3226 "PrintCLike.cpp"
+                                                            #line 3312 "PrintCLike.cpp"
   append(L"\n");
   append(L"  String[] tokenSet = getExpectedTokenSet(e);\n");
   append(L"  String found = getOffendingToken(e);\n");
@@ -3232,18 +3318,18 @@
   append(L"          + (tokenSet.length == 1 ? tokenSet[0] : java.util.Arrays.toString(tokenSet))\n");
   append(L"          + \"\\n\"\n");
   append(L"          + (size == 0 || found != null ? \"\" : \"after successfully scanning \" + size + \" characters beginning \");");
-                                                            #line 2189 "PrintCLike.cpp.template"
+                                                            #line 2242 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   decreaseIndent();
-                                                            #line 3240 "PrintCLike.cpp"
+                                                            #line 3326 "PrintCLike.cpp"
   append(L"\n");
   append(L"  }");
-                                                            #line 2193 "PrintCLike.cpp.template"
+                                                            #line 2246 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (codepoints)
                                                                 {
-                                                            #line 3247 "PrintCLike.cpp"
+                                                            #line 3333 "PrintCLike.cpp"
   append(L"\n");
   append(L"  String prefix = new String(input, 0, e.getBegin());\n");
   append(L"  int line = prefix.replaceAll(\"[");
@@ -3255,11 +3341,11 @@
   append(L"       + new String(input, e.getBegin(), Math.min(input.length, e.getBegin() + 64) - e.getBegin())\n");
   append(L"       + \"...\";\n");
   append(L"}\n");
-                                                            #line 2205 "PrintCLike.cpp.template"
+                                                            #line 2258 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 3263 "PrintCLike.cpp"
+                                                            #line 3349 "PrintCLike.cpp"
   append(L"\n");
   append(L"  String prefix = input.subSequence(0, e.getBegin()).toString();\n");
   append(L"  int line = prefix.replaceAll(\"[");
@@ -3271,28 +3357,44 @@
   append(L"       + input.subSequence(e.getBegin(), Math.min(input.length(), e.getBegin() + 64))\n");
   append(L"       + \"...\";\n");
   append(L"}\n");
-                                                            #line 2217 "PrintCLike.cpp.template"
+                                                            #line 2270 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (! interfaceName.empty())
                                                                 {
-                                                            #line 3279 "PrintCLike.cpp"
+                                                            #line 3365 "PrintCLike.cpp"
   append(L"\n");
   append(L"public void parse()\n");
   append(L"{\n");
   append(L"  parse_");
-                                                            #line 2223 "PrintCLike.cpp.template"
+                                                            #line 2276 "PrintCLike.cpp.template"
                                                                   print(Format::acceptableName<WString>(grammar->startSymbol()->name).c_str());
-                                                            #line 3286 "PrintCLike.cpp"
+                                                            #line 3372 "PrintCLike.cpp"
   append(L"();\n");
   append(L"}\n");
-                                                            #line 2226 "PrintCLike.cpp.template"
+                                                            #line 2279 "PrintCLike.cpp.template"
                                                                 }
                                                               }
                                                               else if (isCSharp())
                                                               {
+                                                                openMethod(L"static int[] ", L"", L"getExpectedTokenCodes", L"ParseException e");
+                                                                print(leftBrace());
+                                                            #line 3382 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  int[] expected;\n");
+  append(L"  if (e.getExpected() < 0)\n");
+  append(L"  {\n");
+  append(L"    expected = getTokenSetCodes(- e.getState());\n");
+  append(L"  }\n");
+  append(L"  else\n");
+  append(L"  {\n");
+  append(L"    expected = new int[]{e.getExpected()};\n");
+  append(L"  }\n");
+  append(L"  return expected;\n");
+  append(L"}\n");
+                                                            #line 2297 "PrintCLike.cpp.template"
                                                                 openMethod(L"static String[] ", L"", L"getExpectedTokenSet", L"ParseException e");
                                                                 print(leftBrace());
-                                                            #line 3296 "PrintCLike.cpp"
+                                                            #line 3398 "PrintCLike.cpp"
   append(L"\n");
   append(L"  String[] expected;\n");
   append(L"  if (e.getExpected() < 0)\n");
@@ -3309,10 +3411,10 @@
   append(L"public String getErrorMessage(ParseException e)\n");
   append(L"{\n");
   append(L"  String message = e.getMessage();");
-                                                            #line 2247 "PrintCLike.cpp.template"
+                                                            #line 2314 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3316 "PrintCLike.cpp"
+                                                            #line 3418 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (e.isAmbiguousInput())\n");
   append(L"  {\n");
@@ -3320,12 +3422,12 @@
   append(L"  }\n");
   append(L"  else\n");
   append(L"  {");
-                                                            #line 2255 "PrintCLike.cpp.template"
+                                                            #line 2322 "PrintCLike.cpp.template"
                                                                   increaseIndent();
                                                                 }
-                                                            #line 3327 "PrintCLike.cpp"
+                                                            #line 3429 "PrintCLike.cpp"
   append(L"\n");
-  append(L"  String[] tokenSet = getExpectedTokenSet(e);\n");
+  append(L"  String[] tokenSet = System.Array.ConvertAll(getExpectedTokenCodes(e), code => TOKEN[code]);\n");
   append(L"  String found = getOffendingToken(e);\n");
   append(L"  int size = e.getEnd() - e.getBegin();\n");
   append(L"  message += (found == null ? \"\" : \", found \" + found)\n");
@@ -3333,16 +3435,16 @@
   append(L"          + (tokenSet.Length == 1 ? tokenSet[0] : (\"[\" + String.Join(\", \", tokenSet) + \"]\"))\n");
   append(L"          + \"\\n\"\n");
   append(L"          + (size == 0 || found != null ? \"\" : \"after successfully scanning \" + size + \" characters beginning \");");
-                                                            #line 2266 "PrintCLike.cpp.template"
+                                                            #line 2333 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   decreaseIndent();
-                                                            #line 3341 "PrintCLike.cpp"
+                                                            #line 3443 "PrintCLike.cpp"
   append(L"\n");
   append(L"  }");
-                                                            #line 2270 "PrintCLike.cpp.template"
+                                                            #line 2337 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3346 "PrintCLike.cpp"
+                                                            #line 3448 "PrintCLike.cpp"
   append(L"\n");
   append(L"  String prefix = input.Substring(0, e.getBegin());\n");
   append(L"  int line = prefix.Length - prefix.Replace(\"\\n\", \"\").Length + 1;\n");
@@ -3352,57 +3454,73 @@
   append(L"       + input.Substring(e.getBegin(), Math.Min(input.Length, e.getBegin() + 64) - e.getBegin())\n");
   append(L"       + \"...\";\n");
   append(L"}\n");
-                                                            #line 2280 "PrintCLike.cpp.template"
+                                                            #line 2347 "PrintCLike.cpp.template"
                                                                 if (! interfaceName.empty())
                                                                 {
-                                                            #line 3359 "PrintCLike.cpp"
+                                                            #line 3461 "PrintCLike.cpp"
   append(L"\n");
   append(L"public void parse()\n");
   append(L"{\n");
   append(L"  parse_");
-                                                            #line 2285 "PrintCLike.cpp.template"
+                                                            #line 2352 "PrintCLike.cpp.template"
                                                                   print(Format::acceptableName<WString>(grammar->startSymbol()->name).c_str());
-                                                            #line 3366 "PrintCLike.cpp"
+                                                            #line 3468 "PrintCLike.cpp"
   append(L"();\n");
   append(L"}\n");
-                                                            #line 2288 "PrintCLike.cpp.template"
+                                                            #line 2355 "PrintCLike.cpp.template"
                                                                 }
                                                               }
                                                               else if (isGo())
                                                               {
-                                                            #line 3374 "PrintCLike.cpp"
+                                                            #line 3476 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"func GetExpectedTokenCodes(e ParseError) []int {\n");
+  append(L"  if e.expected < 0 {\n");
+  append(L"    return ");
+                                                            #line 2362 "PrintCLike.cpp.template"
+                                                                print(noLexer ? L"GetTokenSetCodes" : L"getTokenSetCodes");
+                                                            #line 3483 "PrintCLike.cpp"
+  append(L"(- e.state)\n");
+  append(L"  } else {\n");
+  append(L"    return []int {e.expected}\n");
+  append(L"  }\n");
+  append(L"}\n");
   append(L"\n");
   append(L"func GetExpectedTokenSet(e ParseError) []string {\n");
   append(L"  if e.expected < 0 {\n");
-  append(L"    return getTokenSet(- e.state)\n");
+  append(L"    return ");
+                                                            #line 2371 "PrintCLike.cpp.template"
+                                                                print(noLexer ? L"GetTokenSet" : L"getTokenSet");
+                                                            #line 3495 "PrintCLike.cpp"
+  append(L"(- e.state)\n");
   append(L"  } else {\n");
   append(L"    singleton := [...]string {");
-                                                            #line 2297 "PrintCLike.cpp.template"
+                                                            #line 2374 "PrintCLike.cpp.template"
                                                                 print(tokenTableName());
-                                                            #line 3383 "PrintCLike.cpp"
+                                                            #line 3501 "PrintCLike.cpp"
   append(L"[e.expected]}\n");
   append(L"    return singleton[:]\n");
   append(L"  }\n");
   append(L"}\n");
   append(L"\n");
   append(L"func (this *");
-                                                            #line 2303 "PrintCLike.cpp.template"
+                                                            #line 2380 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 3392 "PrintCLike.cpp"
+                                                            #line 3510 "PrintCLike.cpp"
   append(L") GetErrorMessage(e ParseError) string {\n");
   append(L"  message := e.Error()");
-                                                            #line 2305 "PrintCLike.cpp.template"
+                                                            #line 2382 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3398 "PrintCLike.cpp"
+                                                            #line 3516 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if e.IsAmbiguousInput() {\n");
   append(L"    message += \"\\n\"\n");
   append(L"  } else {");
-                                                            #line 2310 "PrintCLike.cpp.template"
+                                                            #line 2387 "PrintCLike.cpp.template"
                                                                   increaseIndent();
                                                                 }
-                                                            #line 3406 "PrintCLike.cpp"
+                                                            #line 3524 "PrintCLike.cpp"
   append(L"\n");
   append(L"  found := GetOffendingToken(e)\n");
   append(L"  if found != \"\" {\n");
@@ -3430,16 +3548,16 @@
   append(L"    message += strconv.Itoa(size)\n");
   append(L"    message += \" characters beginning \"\n");
   append(L"  }");
-                                                            #line 2338 "PrintCLike.cpp.template"
+                                                            #line 2415 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   decreaseIndent();
-                                                            #line 3438 "PrintCLike.cpp"
+                                                            #line 3556 "PrintCLike.cpp"
   append(L"\n");
   append(L"  }");
-                                                            #line 2342 "PrintCLike.cpp.template"
+                                                            #line 2419 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3443 "PrintCLike.cpp"
+                                                            #line 3561 "PrintCLike.cpp"
   append(L"\n");
   append(L"  line := 1\n");
   append(L"  column := 1\n");
@@ -3464,68 +3582,79 @@
   append(L"  message += \"...\"\n");
   append(L"  return message\n");
   append(L"}\n");
-                                                            #line 2367 "PrintCLike.cpp.template"
+                                                            #line 2444 "PrintCLike.cpp.template"
                                                                 if (! interfaceName.empty())
                                                                 {
-                                                            #line 3471 "PrintCLike.cpp"
+                                                            #line 3589 "PrintCLike.cpp"
   append(L"\n");
   append(L"public void parse()\n");
   append(L"{\n");
   append(L"  parse_");
-                                                            #line 2372 "PrintCLike.cpp.template"
+                                                            #line 2449 "PrintCLike.cpp.template"
                                                                   print(Format::acceptableName<WString>(grammar->startSymbol()->name).c_str());
-                                                            #line 3478 "PrintCLike.cpp"
+                                                            #line 3596 "PrintCLike.cpp"
   append(L"();\n");
   append(L"}\n");
-                                                            #line 2375 "PrintCLike.cpp.template"
+                                                            #line 2452 "PrintCLike.cpp.template"
                                                                 }
                                                               }
                                                               else if (isPython())
                                                               {
-                                                            #line 3486 "PrintCLike.cpp"
+                                                            #line 3604 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"@staticmethod\n");
+  append(L"def getExpectedTokenCodes(e):\n");
+  append(L"  if e.expected < 0:\n");
+  append(L"    return ");
+                                                            #line 2460 "PrintCLike.cpp.template"
+                                                                print(className.c_str());
+                                                            #line 3612 "PrintCLike.cpp"
+  append(L".getTokenSetCodes(- e.state)\n");
+  append(L"  else:\n");
+  append(L"    return [e.expected]\n");
   append(L"\n");
   append(L"@staticmethod\n");
   append(L"def getExpectedTokenSet(e):\n");
   append(L"  if e.expected < 0:\n");
   append(L"    return ");
-                                                            #line 2383 "PrintCLike.cpp.template"
+                                                            #line 2468 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 3494 "PrintCLike.cpp"
+                                                            #line 3623 "PrintCLike.cpp"
   append(L".getTokenSet(- e.state)\n");
   append(L"  else:\n");
   append(L"    return [");
-                                                            #line 2386 "PrintCLike.cpp.template"
+                                                            #line 2471 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 3500 "PrintCLike.cpp"
+                                                            #line 3629 "PrintCLike.cpp"
   append(L".TOKEN[e.expected]]\n");
   append(L"\n");
   append(L"def getErrorMessage(self, e):\n");
   append(L"  message = e.error()");
-                                                            #line 2390 "PrintCLike.cpp.template"
+                                                            #line 2475 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3508 "PrintCLike.cpp"
+                                                            #line 3637 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if e.isAmbiguousInput():\n");
   append(L"    message += \"\\n\"\n");
   append(L"  else:");
-                                                            #line 2395 "PrintCLike.cpp.template"
+                                                            #line 2480 "PrintCLike.cpp.template"
                                                                   increaseIndent();
                                                                 }
-                                                            #line 3516 "PrintCLike.cpp"
+                                                            #line 3645 "PrintCLike.cpp"
   append(L"\n");
   append(L"  found = ");
-                                                            #line 2398 "PrintCLike.cpp.template"
+                                                            #line 2483 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 3521 "PrintCLike.cpp"
+                                                            #line 3650 "PrintCLike.cpp"
   append(L".getOffendingToken(e)\n");
   append(L"  if found != \"\":\n");
   append(L"    message += \", found \"\n");
   append(L"    message += found\n");
   append(L"  expected = ");
-                                                            #line 2403 "PrintCLike.cpp.template"
+                                                            #line 2488 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 3529 "PrintCLike.cpp"
+                                                            #line 3658 "PrintCLike.cpp"
   append(L".getExpectedTokenSet(e)\n");
   append(L"  message += \"\\nwhile expecting \"\n");
   append(L"  delimiter = \"\"\n");
@@ -3543,12 +3672,12 @@
   append(L"    message += \"after successfully scanning \"\n");
   append(L"    message += str(size)\n");
   append(L"    message += \" characters beginning \" ");
-                                                            #line 2420 "PrintCLike.cpp.template"
+                                                            #line 2505 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   decreaseIndent();
                                                                 }
-                                                            #line 3552 "PrintCLike.cpp"
+                                                            #line 3681 "PrintCLike.cpp"
   append(L"\n");
   append(L"  line = 1\n");
   append(L"  column = 1\n");
@@ -3569,20 +3698,20 @@
   append(L"  message += self.input[e.getBegin() : end]\n");
   append(L"  message += \"...\"\n");
   append(L"  return message\n");
-                                                            #line 2444 "PrintCLike.cpp.template"
+                                                            #line 2529 "PrintCLike.cpp.template"
                                                                 if (! interfaceName.empty())
                                                                 {
-                                                            #line 3576 "PrintCLike.cpp"
+                                                            #line 3705 "PrintCLike.cpp"
   append(L"\n");
   append(L"public void parse()\n");
   append(L"{\n");
   append(L"  parse_");
-                                                            #line 2449 "PrintCLike.cpp.template"
+                                                            #line 2534 "PrintCLike.cpp.template"
                                                                   print(Format::acceptableName<WString>(grammar->startSymbol()->name).c_str());
-                                                            #line 3583 "PrintCLike.cpp"
+                                                            #line 3712 "PrintCLike.cpp"
   append(L"();\n");
   append(L"}\n");
-                                                            #line 2452 "PrintCLike.cpp.template"
+                                                            #line 2537 "PrintCLike.cpp.template"
                                                                 }
                                                               }
                                                               else if (isScala())
@@ -3590,12 +3719,31 @@
                                                               }
                                                               else
                                                               {
-                                                                WString args(L"const ParseException &e, ");
-                                                                args += stringType();
-                                                                args += L"*set, int size";
-                                                                openMethod(L"static void ", L"", L"getExpectedTokenSet", args.c_str());
+                                                                openMethod(L"static void ", L"", L"getExpectedTokenCodes", L"const ParseException &e, int *set, int size");
                                                                 print(leftBrace());
-                                                            #line 3599 "PrintCLike.cpp"
+                                                            #line 3725 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  if (e.expected < 0)\n");
+  append(L"  {\n");
+  append(L"    getTokenSetCodes(- e.state, set, size);\n");
+  append(L"  }\n");
+  append(L"  else if (size == 1)\n");
+  append(L"  {\n");
+  append(L"    set[0] = -1;\n");
+  append(L"  }\n");
+  append(L"  else if (size > 1)\n");
+  append(L"  {\n");
+  append(L"    set[0] = e.expected;\n");
+  append(L"    set[1] = -1;\n");
+  append(L"  }\n");
+  append(L"}\n");
+                                                            #line 2561 "PrintCLike.cpp.template"
+                                                                WString args(L"const ParseException &e, ");
+                                                                                                                 args += stringType();
+                                                                                                                 args += L"*set, int size";
+                                                                                                                 openMethod(L"static void ", L"", L"getExpectedTokenSet", args.c_str());
+                                                                                                                 print(leftBrace());
+                                                            #line 3747 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (e.expected < 0)\n");
   append(L"  {\n");
@@ -3608,52 +3756,52 @@
   append(L"  else if (size > 1)\n");
   append(L"  {\n");
   append(L"    set[0] = ");
-                                                            #line 2475 "PrintCLike.cpp.template"
+                                                            #line 2577 "PrintCLike.cpp.template"
                                                                 print(tokenTableName());
-                                                            #line 3614 "PrintCLike.cpp"
+                                                            #line 3762 "PrintCLike.cpp"
   append(L"[e.expected];\n");
   append(L"    set[1] = 0;\n");
   append(L"  }\n");
   append(L"}\n");
   append(L"\n");
   append(L"static std::");
-                                                            #line 2481 "PrintCLike.cpp.template"
+                                                            #line 2583 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3623 "PrintCLike.cpp"
+                                                            #line 3771 "PrintCLike.cpp"
   append(L"string to_");
-                                                            #line 2482 "PrintCLike.cpp.template"
+                                                            #line 2584 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3627 "PrintCLike.cpp"
+                                                            #line 3775 "PrintCLike.cpp"
   append(L"string(int i)\n");
   append(L"{\n");
   append(L"  const ");
-                                                            #line 2485 "PrintCLike.cpp.template"
+                                                            #line 2587 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3633 "PrintCLike.cpp"
+                                                            #line 3781 "PrintCLike.cpp"
   append(L"char");
-                                                            #line 2486 "PrintCLike.cpp.template"
+                                                            #line 2588 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"_t");
-                                                            #line 3637 "PrintCLike.cpp"
+                                                            #line 3785 "PrintCLike.cpp"
   append(L" *sign = i < 0 ? ");
-                                                            #line 2487 "PrintCLike.cpp.template"
+                                                            #line 2589 "PrintCLike.cpp.template"
                                                                 append(stringIntroducer());
-                                                            #line 3641 "PrintCLike.cpp"
+                                                            #line 3789 "PrintCLike.cpp"
   append(L"\"-\" : ");
-                                                            #line 2488 "PrintCLike.cpp.template"
+                                                            #line 2590 "PrintCLike.cpp.template"
                                                                 append(stringIntroducer());
-                                                            #line 3645 "PrintCLike.cpp"
+                                                            #line 3793 "PrintCLike.cpp"
   append(L"\"\";\n");
   append(L"  std::");
-                                                            #line 2490 "PrintCLike.cpp.template"
+                                                            #line 2592 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3650 "PrintCLike.cpp"
+                                                            #line 3798 "PrintCLike.cpp"
   append(L"string a;\n");
   append(L"  do\n");
   append(L"  {\n");
   append(L"    a += ");
-                                                            #line 2494 "PrintCLike.cpp.template"
+                                                            #line 2596 "PrintCLike.cpp.template"
                                                                 append(stringIntroducer());
-                                                            #line 3657 "PrintCLike.cpp"
+                                                            #line 3805 "PrintCLike.cpp"
   append(L"'0' + abs(i % 10);\n");
   append(L"    i /= 10;\n");
   append(L"  }\n");
@@ -3664,126 +3812,126 @@
   append(L"}\n");
   append(L"\n");
   append(L"std::");
-                                                            #line 2504 "PrintCLike.cpp.template"
+                                                            #line 2606 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3670 "PrintCLike.cpp"
+                                                            #line 3818 "PrintCLike.cpp"
   append(L"string getErrorMessage(const ParseException &e)\n");
   append(L"{\n");
   append(L"  std::");
-                                                            #line 2507 "PrintCLike.cpp.template"
+                                                            #line 2609 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3676 "PrintCLike.cpp"
+                                                            #line 3824 "PrintCLike.cpp"
   append(L"string message(e.getMessage());");
-                                                            #line 2508 "PrintCLike.cpp.template"
+                                                            #line 2610 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 3681 "PrintCLike.cpp"
+                                                            #line 3829 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (e.isAmbiguousInput())\n");
   append(L"  {\n");
   append(L"    message += ");
-                                                            #line 2513 "PrintCLike.cpp.template"
+                                                            #line 2615 "PrintCLike.cpp.template"
                                                                   print(stringIntroducer());
-                                                            #line 3688 "PrintCLike.cpp"
+                                                            #line 3836 "PrintCLike.cpp"
   append(L"\"\\n\";\n");
   append(L"  }\n");
   append(L"  else\n");
   append(L"  {");
-                                                            #line 2517 "PrintCLike.cpp.template"
+                                                            #line 2619 "PrintCLike.cpp.template"
                                                                   increaseIndent();
                                                                 }
-                                                            #line 3696 "PrintCLike.cpp"
+                                                            #line 3844 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2520 "PrintCLike.cpp.template"
+                                                            #line 2622 "PrintCLike.cpp.template"
                                                                 print(stringType());
-                                                            #line 3701 "PrintCLike.cpp"
+                                                            #line 3849 "PrintCLike.cpp"
   append(L"found = getOffendingToken(e);\n");
   append(L"  if (found != 0)\n");
   append(L"  {\n");
   append(L"    message += ");
-                                                            #line 2524 "PrintCLike.cpp.template"
+                                                            #line 2626 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3708 "PrintCLike.cpp"
+                                                            #line 3856 "PrintCLike.cpp"
   append(L"\", found \";\n");
   append(L"    message += found;\n");
   append(L"  }\n");
   append(L"  ");
-                                                            #line 2528 "PrintCLike.cpp.template"
+                                                            #line 2630 "PrintCLike.cpp.template"
                                                                 print(stringType());
-                                                            #line 3715 "PrintCLike.cpp"
+                                                            #line 3863 "PrintCLike.cpp"
   append(L"expected[64];\n");
   append(L"  getExpectedTokenSet(e, expected, sizeof expected / sizeof *expected);\n");
   append(L"  message += ");
-                                                            #line 2531 "PrintCLike.cpp.template"
+                                                            #line 2633 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3721 "PrintCLike.cpp"
+                                                            #line 3869 "PrintCLike.cpp"
   append(L"\"\\nwhile expecting \";\n");
   append(L"  ");
-                                                            #line 2533 "PrintCLike.cpp.template"
+                                                            #line 2635 "PrintCLike.cpp.template"
                                                                 print(stringType());
-                                                            #line 3726 "PrintCLike.cpp"
+                                                            #line 3874 "PrintCLike.cpp"
   append(L"delimiter(expected[1] ? ");
-                                                            #line 2534 "PrintCLike.cpp.template"
+                                                            #line 2636 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3730 "PrintCLike.cpp"
+                                                            #line 3878 "PrintCLike.cpp"
   append(L"\"[\" : ");
-                                                            #line 2535 "PrintCLike.cpp.template"
+                                                            #line 2637 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3734 "PrintCLike.cpp"
+                                                            #line 3882 "PrintCLike.cpp"
   append(L"\"\");\n");
   append(L"  for (");
-                                                            #line 2537 "PrintCLike.cpp.template"
+                                                            #line 2639 "PrintCLike.cpp.template"
                                                                 print(stringType());
-                                                            #line 3739 "PrintCLike.cpp"
+                                                            #line 3887 "PrintCLike.cpp"
   append(L"*x = expected; *x; ++x)\n");
   append(L"  {\n");
   append(L"    message += delimiter;\n");
   append(L"    message += *x;\n");
   append(L"    delimiter = ");
-                                                            #line 2542 "PrintCLike.cpp.template"
+                                                            #line 2644 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3747 "PrintCLike.cpp"
+                                                            #line 3895 "PrintCLike.cpp"
   append(L"\", \";\n");
   append(L"  }\n");
   append(L"  message += expected[1] ? ");
-                                                            #line 2545 "PrintCLike.cpp.template"
+                                                            #line 2647 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3753 "PrintCLike.cpp"
+                                                            #line 3901 "PrintCLike.cpp"
   append(L"\"]\\n\" : ");
-                                                            #line 2546 "PrintCLike.cpp.template"
+                                                            #line 2648 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3757 "PrintCLike.cpp"
+                                                            #line 3905 "PrintCLike.cpp"
   append(L"\"\\n\";\n");
   append(L"  int size = e.getEnd() - e.getBegin();\n");
   append(L"  if (size != 0 && found == 0)\n");
   append(L"  {\n");
   append(L"    message += ");
-                                                            #line 2551 "PrintCLike.cpp.template"
+                                                            #line 2653 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3765 "PrintCLike.cpp"
+                                                            #line 3913 "PrintCLike.cpp"
   append(L"\"after successfully scanning \";\n");
   append(L"    message += to_");
-                                                            #line 2553 "PrintCLike.cpp.template"
+                                                            #line 2655 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3770 "PrintCLike.cpp"
+                                                            #line 3918 "PrintCLike.cpp"
   append(L"string(size);\n");
   append(L"    message += ");
-                                                            #line 2555 "PrintCLike.cpp.template"
+                                                            #line 2657 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3775 "PrintCLike.cpp"
+                                                            #line 3923 "PrintCLike.cpp"
   append(L"\" characters beginning \";\n");
   append(L"  }");
-                                                            #line 2557 "PrintCLike.cpp.template"
+                                                            #line 2659 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
                                                                   decreaseIndent();
-                                                            #line 3782 "PrintCLike.cpp"
+                                                            #line 3930 "PrintCLike.cpp"
   append(L"\n");
   append(L"  }");
-                                                            #line 2561 "PrintCLike.cpp.template"
+                                                            #line 2663 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 3787 "PrintCLike.cpp"
+                                                            #line 3935 "PrintCLike.cpp"
   append(L"\n");
   append(L"  int line = 1;\n");
   append(L"  int column = 1;\n");
@@ -3800,47 +3948,47 @@
   append(L"    }\n");
   append(L"  }\n");
   append(L"  message += ");
-                                                            #line 2577 "PrintCLike.cpp.template"
+                                                            #line 2679 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3806 "PrintCLike.cpp"
+                                                            #line 3954 "PrintCLike.cpp"
   append(L"\"at line \";\n");
   append(L"  message += to_");
-                                                            #line 2579 "PrintCLike.cpp.template"
+                                                            #line 2681 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3811 "PrintCLike.cpp"
+                                                            #line 3959 "PrintCLike.cpp"
   append(L"string(line);\n");
   append(L"  message += ");
-                                                            #line 2581 "PrintCLike.cpp.template"
+                                                            #line 2683 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3816 "PrintCLike.cpp"
+                                                            #line 3964 "PrintCLike.cpp"
   append(L"\", column \";\n");
   append(L"  message += to_");
-                                                            #line 2583 "PrintCLike.cpp.template"
+                                                            #line 2685 "PrintCLike.cpp.template"
                                                                 if (stringIntroducer()[0]) append(L"w");
-                                                            #line 3821 "PrintCLike.cpp"
+                                                            #line 3969 "PrintCLike.cpp"
   append(L"string(column);\n");
   append(L"  message += ");
-                                                            #line 2585 "PrintCLike.cpp.template"
+                                                            #line 2687 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3826 "PrintCLike.cpp"
+                                                            #line 3974 "PrintCLike.cpp"
   append(L"\":\\n...\";\n");
   append(L"  ");
-                                                            #line 2587 "PrintCLike.cpp.template"
+                                                            #line 2689 "PrintCLike.cpp.template"
                                                                 print(stringType());
-                                                            #line 3831 "PrintCLike.cpp"
+                                                            #line 3979 "PrintCLike.cpp"
   append(L"w = input + e.getBegin();\n");
   append(L"  for (int i = 0; i < 64 && *w; ++i)\n");
   append(L"  {\n");
   append(L"    message += *w++;\n");
   append(L"  }\n");
   append(L"  message += ");
-                                                            #line 2593 "PrintCLike.cpp.template"
+                                                            #line 2695 "PrintCLike.cpp.template"
                                                                 print(stringIntroducer());
-                                                            #line 3840 "PrintCLike.cpp"
+                                                            #line 3988 "PrintCLike.cpp"
   append(L"\"...\";\n");
   append(L"  return message;\n");
   append(L"}\n");
-                                                            #line 2597 "PrintCLike.cpp.template"
+                                                            #line 2699 "PrintCLike.cpp.template"
                                                               }
                                                               if (! isGo())
                                                                 decreaseIndent();
@@ -3865,100 +4013,100 @@
                                                                 print(leftBrace());
                                                                 if (isCpp())
                                                                 {
-                                                            #line 3869 "PrintCLike.cpp"
+                                                            #line 4017 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, \"  <%s %snonterminal=\\\"%s\\\"\", ");
-                                                            #line 2622 "PrintCLike.cpp.template"
+                                                            #line 2724 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3875 "PrintCLike.cpp"
+                                                            #line 4023 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 2624 "PrintCLike.cpp.template"
+                                                            #line 2726 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3879 "PrintCLike.cpp"
+                                                            #line 4027 "PrintCLike.cpp"
   append(L"method");
-                                                            #line 2625 "PrintCLike.cpp.template"
+                                                            #line 2727 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3884 "PrintCLike.cpp"
+                                                            #line 4032 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 2627 "PrintCLike.cpp.template"
+                                                            #line 2729 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3888 "PrintCLike.cpp"
+                                                            #line 4036 "PrintCLike.cpp"
   append(L", ");
-                                                            #line 2628 "PrintCLike.cpp.template"
+                                                            #line 2730 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3893 "PrintCLike.cpp"
+                                                            #line 4041 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 2630 "PrintCLike.cpp.template"
+                                                            #line 2732 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3897 "PrintCLike.cpp"
+                                                            #line 4045 "PrintCLike.cpp"
   append(L"occasion");
-                                                            #line 2631 "PrintCLike.cpp.template"
+                                                            #line 2733 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3902 "PrintCLike.cpp"
+                                                            #line 4050 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 2633 "PrintCLike.cpp.template"
+                                                            #line 2735 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3906 "PrintCLike.cpp"
+                                                            #line 4054 "PrintCLike.cpp"
   append(L", ");
-                                                            #line 2634 "PrintCLike.cpp.template"
+                                                            #line 2736 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3911 "PrintCLike.cpp"
+                                                            #line 4059 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 2636 "PrintCLike.cpp.template"
+                                                            #line 2738 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3915 "PrintCLike.cpp"
+                                                            #line 4063 "PrintCLike.cpp"
   append(L"name");
-                                                            #line 2637 "PrintCLike.cpp.template"
+                                                            #line 2739 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3920 "PrintCLike.cpp"
+                                                            #line 4068 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 2639 "PrintCLike.cpp.template"
+                                                            #line 2741 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3924 "PrintCLike.cpp"
+                                                            #line 4072 "PrintCLike.cpp"
   append(L");\n");
   append(L"  if (l1 != 0)\n");
   append(L"    fprintf(stderr, \" input=\\\"%s\\\"\", ");
-                                                            #line 2642 "PrintCLike.cpp.template"
+                                                            #line 2744 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3931 "PrintCLike.cpp"
+                                                            #line 4079 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 2644 "PrintCLike.cpp.template"
+                                                            #line 2746 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3935 "PrintCLike.cpp"
+                                                            #line 4083 "PrintCLike.cpp"
   append(L"xmlEscape(lookaheadString().c_str(), 0).c_str()");
-                                                            #line 2646 "PrintCLike.cpp.template"
+                                                            #line 2748 "PrintCLike.cpp.template"
                                                                   if (stringIntroducer()[0])
                                                                   {
-                                                            #line 3940 "PrintCLike.cpp"
+                                                            #line 4088 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 2648 "PrintCLike.cpp.template"
+                                                            #line 2750 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 3944 "PrintCLike.cpp"
+                                                            #line 4092 "PrintCLike.cpp"
   append(L");\n");
   append(L"  fprintf(stderr, \"/>\\n\");");
-                                                            #line 2650 "PrintCLike.cpp.template"
+                                                            #line 2752 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
                                                                   if (isHaxe())
                                                                   {
-                                                            #line 3953 "PrintCLike.cpp"
+                                                            #line 4101 "PrintCLike.cpp"
   append(L"\n");
   append(L"  trace(");
-                                                            #line 2656 "PrintCLike.cpp.template"
+                                                            #line 2758 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
                                                                     if (isGo())
                                                                     {
-                                                            #line 3962 "PrintCLike.cpp"
+                                                            #line 4110 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var inputAttr string\n");
   append(L"  if (this.l1 == 0) {\n");
@@ -3966,74 +4114,74 @@
   append(L"  } else {\n");
   append(L"    inputAttr = \" input=\\\"\" + xmlEscape(this.lookaheadString()) + \"\\\"\"\n");
   append(L"  }");
-                                                            #line 2667 "PrintCLike.cpp.template"
+                                                            #line 2769 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 3972 "PrintCLike.cpp"
+                                                            #line 4120 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2669 "PrintCLike.cpp.template"
+                                                            #line 2771 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                   }
-                                                            #line 3978 "PrintCLike.cpp"
+                                                            #line 4126 "PrintCLike.cpp"
   append(L"\"  <\" + method + \" \" + occasion + \"nonterminal=\\\"\" + name + \"\\\"\" + ");
-                                                            #line 2672 "PrintCLike.cpp.template"
+                                                            #line 2774 "PrintCLike.cpp.template"
                                                                   if (isGo())
                                                                   {
-                                                            #line 3983 "PrintCLike.cpp"
+                                                            #line 4131 "PrintCLike.cpp"
   append(L"inputAttr");
-                                                            #line 2674 "PrintCLike.cpp.template"
+                                                            #line 2776 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 3989 "PrintCLike.cpp"
+                                                            #line 4137 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 2677 "PrintCLike.cpp.template"
+                                                            #line 2779 "PrintCLike.cpp.template"
                                                                     if (isScala())
                                                                     {
-                                                            #line 3994 "PrintCLike.cpp"
+                                                            #line 4142 "PrintCLike.cpp"
   append(L"if (l1 == 0) \"\" else");
-                                                            #line 2679 "PrintCLike.cpp.template"
+                                                            #line 2781 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isPython())
                                                                     {
-                                                            #line 4000 "PrintCLike.cpp"
+                                                            #line 4148 "PrintCLike.cpp"
   append(L"\"\" if self.l1 == 0 else");
-                                                            #line 2682 "PrintCLike.cpp.template"
+                                                            #line 2784 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
                                                                       print(thiz());
-                                                            #line 4007 "PrintCLike.cpp"
+                                                            #line 4155 "PrintCLike.cpp"
   append(L"l1 == 0 ? \"\" :");
-                                                            #line 2686 "PrintCLike.cpp.template"
+                                                            #line 2788 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4011 "PrintCLike.cpp"
+                                                            #line 4159 "PrintCLike.cpp"
   append(L" \" input=\\\"\" + ");
-                                                            #line 2687 "PrintCLike.cpp.template"
+                                                            #line 2789 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
-                                                            #line 4015 "PrintCLike.cpp"
+                                                            #line 4163 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 2688 "PrintCLike.cpp.template"
+                                                            #line 2790 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 4019 "PrintCLike.cpp"
+                                                            #line 4167 "PrintCLike.cpp"
   append(L"lookaheadString");
-                                                            #line 2689 "PrintCLike.cpp.template"
+                                                            #line 2791 "PrintCLike.cpp.template"
                                                                     if (! isScala()) print(L"()");
-                                                            #line 4023 "PrintCLike.cpp"
+                                                            #line 4171 "PrintCLike.cpp"
   append(L") + \"\\\"\")");
-                                                            #line 2690 "PrintCLike.cpp.template"
+                                                            #line 2792 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 4027 "PrintCLike.cpp"
+                                                            #line 4175 "PrintCLike.cpp"
   append(L" + \"/>");
-                                                            #line 2691 "PrintCLike.cpp.template"
+                                                            #line 2793 "PrintCLike.cpp.template"
                                                                   if (isHaxe()) print(L"\")"); else print(L"\\n\"");
                                                                   print(endWriteTrace());
                                                                   print(semicolon());
                                                                 }
                                                                 print(rightBrace());
-                                                            #line 4035 "PrintCLike.cpp"
+                                                            #line 4183 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2697 "PrintCLike.cpp.template"
+                                                            #line 2799 "PrintCLike.cpp.template"
                                                                 decreaseIndent();
                                                               }
 
@@ -4044,310 +4192,314 @@
                                                                 openMethod(boolType(), L"", L"followsLineTerminator", L"");
                                                                 print(leftBrace());
                                                                 increaseIndent();
-                                                            #line 4048 "PrintCLike.cpp"
+                                                            #line 4196 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2708 "PrintCLike.cpp.template"
+                                                            #line 2810 "PrintCLike.cpp.template"
                                                                 print(intVar());
-                                                            #line 4052 "PrintCLike.cpp"
+                                                            #line 4200 "PrintCLike.cpp"
   append(L"i");
-                                                            #line 2709 "PrintCLike.cpp.template"
+                                                            #line 2811 "PrintCLike.cpp.template"
                                                                 print(assign());
                                                                 print(thiz());
-                                                            #line 4057 "PrintCLike.cpp"
+                                                            #line 4205 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 2711 "PrintCLike.cpp.template"
+                                                            #line 2813 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 4061 "PrintCLike.cpp"
+                                                            #line 4209 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 2713 "PrintCLike.cpp.template"
+                                                            #line 2815 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
                                                                 print(thiz());
-                                                            #line 4067 "PrintCLike.cpp"
+                                                            #line 4215 "PrintCLike.cpp"
   append(L"e0 == ");
-                                                            #line 2715 "PrintCLike.cpp.template"
+                                                            #line 2817 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 4071 "PrintCLike.cpp"
+                                                            #line 4219 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 2716 "PrintCLike.cpp.template"
+                                                            #line 2818 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
-                                                            #line 4076 "PrintCLike.cpp"
+                                                            #line 4224 "PrintCLike.cpp"
   append(L"\n");
   append(L"  i = ");
-                                                            #line 2719 "PrintCLike.cpp.template"
+                                                            #line 2821 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 4081 "PrintCLike.cpp"
+                                                            #line 4229 "PrintCLike.cpp"
   append(L"b0");
-                                                            #line 2720 "PrintCLike.cpp.template"
+                                                            #line 2822 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 if (isScala() || isHaxe() || isPython())
                                                                 {
-                                                            #line 4088 "PrintCLike.cpp"
+                                                            #line 4236 "PrintCLike.cpp"
   append(L"\n");
   append(L"while ");
-                                                            #line 2725 "PrintCLike.cpp.template"
+                                                            #line 2827 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4095 "PrintCLike.cpp"
+                                                            #line 4243 "PrintCLike.cpp"
   append(L"\n");
   append(L"for ");
-                                                            #line 2729 "PrintCLike.cpp.template"
+                                                            #line 2831 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(ifLeftParen());
                                                                 if (! (isScala() || isHaxe() || isPython()))
                                                                 {
-                                                            #line 4103 "PrintCLike.cpp"
+                                                            #line 4251 "PrintCLike.cpp"
   append(L"; ");
-                                                            #line 2733 "PrintCLike.cpp.template"
+                                                            #line 2835 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4107 "PrintCLike.cpp"
+                                                            #line 4255 "PrintCLike.cpp"
   append(L"i < ");
-                                                            #line 2734 "PrintCLike.cpp.template"
+                                                            #line 2836 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 4111 "PrintCLike.cpp"
+                                                            #line 4259 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 2735 "PrintCLike.cpp.template"
+                                                            #line 2837 "PrintCLike.cpp.template"
                                                                 if (! (isScala() || isHaxe() || isPython()))
                                                                 {
-                                                            #line 4116 "PrintCLike.cpp"
+                                                            #line 4264 "PrintCLike.cpp"
   append(L"; i++");
-                                                            #line 2737 "PrintCLike.cpp.template"
+                                                            #line 2839 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
                                                                 increaseIndent();
                                                                 if (isGo())
                                                                 {
-                                                            #line 4125 "PrintCLike.cpp"
+                                                            #line 4273 "PrintCLike.cpp"
   append(L"\n");
   append(L"c, _ := utf8.DecodeRuneInString(this.input[i:])");
-                                                            #line 2744 "PrintCLike.cpp.template"
+                                                            #line 2846 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4132 "PrintCLike.cpp"
+                                                            #line 4280 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2748 "PrintCLike.cpp.template"
+                                                            #line 2850 "PrintCLike.cpp.template"
                                                                   print(intVar());
-                                                            #line 4136 "PrintCLike.cpp"
+                                                            #line 4284 "PrintCLike.cpp"
   append(L"c");
-                                                            #line 2749 "PrintCLike.cpp.template"
+                                                            #line 2851 "PrintCLike.cpp.template"
                                                                   print(assign());
                                                                   if (isCpp() || isCSharp() || isPython() || (isJava() && codepoints))
                                                                   {
                                                                     if (isPython())
                                                                     {
-                                                            #line 4144 "PrintCLike.cpp"
+                                                            #line 4292 "PrintCLike.cpp"
   append(L"ord(");
-                                                            #line 2754 "PrintCLike.cpp.template"
+                                                            #line 2856 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
-                                                            #line 4149 "PrintCLike.cpp"
+                                                            #line 4297 "PrintCLike.cpp"
   append(L"input[i]");
-                                                            #line 2756 "PrintCLike.cpp.template"
+                                                            #line 2858 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 4154 "PrintCLike.cpp"
+                                                            #line 4302 "PrintCLike.cpp"
   append(L")");
-                                                            #line 2758 "PrintCLike.cpp.template"
+                                                            #line 2860 "PrintCLike.cpp.template"
                                                                     }
                                                                   }
                                                                   else if (isHaxe())
                                                                   {
-                                                            #line 4161 "PrintCLike.cpp"
+                                                            #line 4309 "PrintCLike.cpp"
   append(L"input.get(i)");
-                                                            #line 2762 "PrintCLike.cpp.template"
+                                                            #line 2864 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
                                                                     print(thiz());
-                                                            #line 4168 "PrintCLike.cpp"
+                                                            #line 4316 "PrintCLike.cpp"
   append(L"input.char");
-                                                            #line 2766 "PrintCLike.cpp.template"
+                                                            #line 2868 "PrintCLike.cpp.template"
                                                                     if (isTypescript() || isJavascript())
                                                                     {
-                                                            #line 4173 "PrintCLike.cpp"
+                                                            #line 4321 "PrintCLike.cpp"
   append(L"Code");
-                                                            #line 2768 "PrintCLike.cpp.template"
+                                                            #line 2870 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4177 "PrintCLike.cpp"
+                                                            #line 4325 "PrintCLike.cpp"
   append(L"At(i)");
-                                                            #line 2769 "PrintCLike.cpp.template"
+                                                            #line 2871 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(semicolon());
                                                                 }
-                                                            #line 4183 "PrintCLike.cpp"
+                                                            #line 4331 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 2773 "PrintCLike.cpp.template"
+                                                            #line 2875 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
-                                                            #line 4188 "PrintCLike.cpp"
+                                                            #line 4336 "PrintCLike.cpp"
   append(L"c == 0xA ");
-                                                            #line 2774 "PrintCLike.cpp.template"
+                                                            #line 2876 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 4193 "PrintCLike.cpp"
+                                                            #line 4341 "PrintCLike.cpp"
   append(L"or");
-                                                            #line 2776 "PrintCLike.cpp.template"
+                                                            #line 2878 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4199 "PrintCLike.cpp"
+                                                            #line 4347 "PrintCLike.cpp"
   append(L"||");
-                                                            #line 2779 "PrintCLike.cpp.template"
+                                                            #line 2881 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4203 "PrintCLike.cpp"
+                                                            #line 4351 "PrintCLike.cpp"
   append(L" c == 0xD ");
-                                                            #line 2780 "PrintCLike.cpp.template"
+                                                            #line 2882 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 4208 "PrintCLike.cpp"
+                                                            #line 4356 "PrintCLike.cpp"
   append(L"or");
-                                                            #line 2782 "PrintCLike.cpp.template"
+                                                            #line 2884 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4214 "PrintCLike.cpp"
+                                                            #line 4362 "PrintCLike.cpp"
   append(L"||");
-                                                            #line 2785 "PrintCLike.cpp.template"
+                                                            #line 2887 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4218 "PrintCLike.cpp"
+                                                            #line 4366 "PrintCLike.cpp"
   append(L" c == 0x2028 ");
-                                                            #line 2786 "PrintCLike.cpp.template"
+                                                            #line 2888 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 4223 "PrintCLike.cpp"
+                                                            #line 4371 "PrintCLike.cpp"
   append(L"or");
-                                                            #line 2788 "PrintCLike.cpp.template"
+                                                            #line 2890 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4229 "PrintCLike.cpp"
+                                                            #line 4377 "PrintCLike.cpp"
   append(L"||");
-                                                            #line 2791 "PrintCLike.cpp.template"
+                                                            #line 2893 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4233 "PrintCLike.cpp"
+                                                            #line 4381 "PrintCLike.cpp"
   append(L" c == 0x2029");
-                                                            #line 2792 "PrintCLike.cpp.template"
+                                                            #line 2894 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
-                                                            #line 4238 "PrintCLike.cpp"
+                                                            #line 4386 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 2795 "PrintCLike.cpp.template"
+                                                            #line 2897 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 4244 "PrintCLike.cpp"
+                                                            #line 4392 "PrintCLike.cpp"
   append(L"T");
-                                                            #line 2797 "PrintCLike.cpp.template"
+                                                            #line 2899 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4250 "PrintCLike.cpp"
+                                                            #line 4398 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 2800 "PrintCLike.cpp.template"
+                                                            #line 2902 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4254 "PrintCLike.cpp"
+                                                            #line 4402 "PrintCLike.cpp"
   append(L"rue");
-                                                            #line 2801 "PrintCLike.cpp.template"
+                                                            #line 2903 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 if (isScala() || isPython())
                                                                 {
-                                                            #line 4261 "PrintCLike.cpp"
+                                                            #line 4409 "PrintCLike.cpp"
   append(L"\n");
   append(L"i += 1");
-                                                            #line 2806 "PrintCLike.cpp.template"
+                                                            #line 2908 "PrintCLike.cpp.template"
                                                                 }
                                                                 else if (isHaxe())
                                                                 {
-                                                            #line 4268 "PrintCLike.cpp"
+                                                            #line 4416 "PrintCLike.cpp"
   append(L"\n");
   append(L"++i;");
-                                                            #line 2810 "PrintCLike.cpp.template"
+                                                            #line 2912 "PrintCLike.cpp.template"
                                                                 }
 
                                                                 decreaseIndent();
                                                                 print(rightBrace());
-                                                            #line 4276 "PrintCLike.cpp"
+                                                            #line 4424 "PrintCLike.cpp"
   append(L"\n");
   append(L"return ");
-                                                            #line 2815 "PrintCLike.cpp.template"
+                                                            #line 2917 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 4282 "PrintCLike.cpp"
+                                                            #line 4430 "PrintCLike.cpp"
   append(L"F");
-                                                            #line 2817 "PrintCLike.cpp.template"
+                                                            #line 2919 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4288 "PrintCLike.cpp"
+                                                            #line 4436 "PrintCLike.cpp"
   append(L"f");
-                                                            #line 2820 "PrintCLike.cpp.template"
+                                                            #line 2922 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4292 "PrintCLike.cpp"
+                                                            #line 4440 "PrintCLike.cpp"
   append(L"alse");
-                                                            #line 2821 "PrintCLike.cpp.template"
+                                                            #line 2923 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 decreaseIndent();
                                                                 print(rightBrace());
-                                                            #line 4298 "PrintCLike.cpp"
+                                                            #line 4446 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2825 "PrintCLike.cpp.template"
+                                                            #line 2927 "PrintCLike.cpp.template"
                                                                 if (! isGo())
                                                                   decreaseIndent();
                                                               }
 
                                                               if (isScala())
                                                               {
-                                                            #line 4307 "PrintCLike.cpp"
+                                                            #line 4455 "PrintCLike.cpp"
   append(L"\n");
   append(L"  def getErrorMessage(e: ");
-                                                            #line 2832 "PrintCLike.cpp.template"
+                                                            #line 2934 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 4312 "PrintCLike.cpp"
+                                                            #line 4460 "PrintCLike.cpp"
   append(L".ParseException) = {\n");
   append(L"    var message = e.getMessage");
-                                                            #line 2834 "PrintCLike.cpp.template"
+                                                            #line 2936 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 4318 "PrintCLike.cpp"
+                                                            #line 4466 "PrintCLike.cpp"
   append(L"\n");
   append(L"    if (e.isAmbiguousInput)\n");
   append(L"      message += \"\\n\"\n");
   append(L"    else {");
-                                                            #line 2839 "PrintCLike.cpp.template"
+                                                            #line 2941 "PrintCLike.cpp.template"
                                                                   increaseIndent();
                                                                 }
-                                                            #line 4326 "PrintCLike.cpp"
+                                                            #line 4474 "PrintCLike.cpp"
   append(L"\n");
   append(L"    val tokenSet = ");
-                                                            #line 2842 "PrintCLike.cpp.template"
+                                                            #line 2944 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 4331 "PrintCLike.cpp"
-  append(L".getExpectedTokenSet(e)\n");
+                                                            #line 4479 "PrintCLike.cpp"
+  append(L".getExpectedTokenCodes(e).map(code => ");
+                                                            #line 2945 "PrintCLike.cpp.template"
+                                                                print(className.c_str());
+                                                            #line 4483 "PrintCLike.cpp"
+  append(L".TOKEN(code))\n");
   append(L"    val found = ");
-                                                            #line 2844 "PrintCLike.cpp.template"
+                                                            #line 2947 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 4336 "PrintCLike.cpp"
+                                                            #line 4488 "PrintCLike.cpp"
   append(L".getOffendingToken(e)\n");
   append(L"    val size = e.end - e.begin\n");
   append(L"    message += (if (found == null) \"\" else \", found \" + found) + \"\\nwhile expecting \" +\n");
   append(L"      (if (tokenSet.length == 1) tokenSet(0) else \"[\" + (tokenSet mkString \", \") + \"]\") + \"\\n\" +\n");
   append(L"      (if (size == 0 || found != null) \"\" else \"after successfully scanning \" + size + \" characters beginning \")");
-                                                            #line 2850 "PrintCLike.cpp.template"
+                                                            #line 2953 "PrintCLike.cpp.template"
                                                                 if (rejectsAmbiguity())
                                                                 {
-                                                            #line 4345 "PrintCLike.cpp"
+                                                            #line 4497 "PrintCLike.cpp"
   append(L"\n");
   append(L"    }");
-                                                            #line 2853 "PrintCLike.cpp.template"
+                                                            #line 2956 "PrintCLike.cpp.template"
                                                                   decreaseIndent();
                                                                 }
-                                                            #line 4351 "PrintCLike.cpp"
+                                                            #line 4503 "PrintCLike.cpp"
   append(L"\n");
   append(L"    val prefix = input.substring(0, e.begin)\n");
   append(L"    val line = prefix.replaceAll(\"[");
@@ -4358,7 +4510,7 @@
   append(L"      \"at line \" + line + \", column \" + column + \":\\n...\" +\n");
   append(L"      input.substring(e.begin, math.min(input.length, e.begin + 64)) + \"...\"\n");
   append(L"  }\n");
-                                                            #line 2863 "PrintCLike.cpp.template"
+                                                            #line 2966 "PrintCLike.cpp.template"
                                                               }
 
                                                               if (isLrParser)
@@ -4395,148 +4547,148 @@
                                                                   pushArgs += tree ? L", int begin" : L"";
                                                                   openMethod(voidType(), L"", L"push", pushArgs.c_str());
                                                                   print(leftBrace());
-                                                            #line 4399 "PrintCLike.cpp"
+                                                            #line 4551 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2900 "PrintCLike.cpp.template"
+                                                            #line 3003 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 4404 "PrintCLike.cpp"
+                                                            #line 4556 "PrintCLike.cpp"
   append(L"top += ");
-                                                            #line 2901 "PrintCLike.cpp.template"
+                                                            #line 3004 "PrintCLike.cpp.template"
                                                                   if (tree)
                                                                   {
-                                                            #line 4409 "PrintCLike.cpp"
+                                                            #line 4561 "PrintCLike.cpp"
   append(L"3");
-                                                            #line 2903 "PrintCLike.cpp.template"
+                                                            #line 3006 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 4415 "PrintCLike.cpp"
+                                                            #line 4567 "PrintCLike.cpp"
   append(L"2");
-                                                            #line 2906 "PrintCLike.cpp.template"
+                                                            #line 3009 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(semicolon());
                                                                   if (isJava())
                                                                   {
-                                                            #line 4422 "PrintCLike.cpp"
+                                                            #line 4574 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (top >= iStack.length)\n");
   append(L"  {\n");
   append(L"    iStack = Arrays.copyOf(iStack, iStack.length << 1);\n");
   append(L"  }");
-                                                            #line 2914 "PrintCLike.cpp.template"
+                                                            #line 3017 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isCSharp())
                                                                   {
-                                                            #line 4432 "PrintCLike.cpp"
+                                                            #line 4584 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (top >= iStack.Length)\n");
   append(L"  {\n");
   append(L"    Array.Resize(ref iStack, iStack.Length << 1);\n");
   append(L"  }");
-                                                            #line 2921 "PrintCLike.cpp.template"
+                                                            #line 3024 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isCpp())
                                                                   {
-                                                            #line 4442 "PrintCLike.cpp"
+                                                            #line 4594 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (top >= (int) iStack.size())\n");
   append(L"    iStack.resize(iStack.size() == 0 ? ");
-                                                            #line 2926 "PrintCLike.cpp.template"
+                                                            #line 3029 "PrintCLike.cpp.template"
                                                                     print(tree ? L"192" : L"128");
-                                                            #line 4448 "PrintCLike.cpp"
+                                                            #line 4600 "PrintCLike.cpp"
   append(L" : iStack.size() << 1);");
-                                                            #line 2927 "PrintCLike.cpp.template"
+                                                            #line 3030 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isScala())
                                                                   {
-                                                            #line 4454 "PrintCLike.cpp"
+                                                            #line 4606 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if (top >= iStack.size) {\n");
   append(L"    val newStack = new Array[Int](iStack.size << 1)\n");
   append(L"    Array.copy(iStack, 0, newStack, 0, iStack.size)\n");
   append(L"    iStack = newStack\n");
   append(L"  }");
-                                                            #line 2935 "PrintCLike.cpp.template"
+                                                            #line 3038 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isGo())
                                                                   {
-                                                            #line 4465 "PrintCLike.cpp"
+                                                            #line 4617 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if this.top >= len(this.iStack) {\n");
   append(L"    this.iStack = append(this.iStack, this.iStack...)\n");
   append(L"  }");
-                                                            #line 2941 "PrintCLike.cpp.template"
+                                                            #line 3044 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isPython())
                                                                   {
-                                                            #line 4474 "PrintCLike.cpp"
+                                                            #line 4626 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if self.top >= len(self.iStack):\n");
   append(L"    self.iStack.extend([0 for _ in range(len(self.iStack))])");
-                                                            #line 2946 "PrintCLike.cpp.template"
+                                                            #line 3049 "PrintCLike.cpp.template"
                                                                   }
                                                                   if (tree)
                                                                   {
-                                                            #line 4482 "PrintCLike.cpp"
+                                                            #line 4634 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2950 "PrintCLike.cpp.template"
+                                                            #line 3053 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 4487 "PrintCLike.cpp"
+                                                            #line 4639 "PrintCLike.cpp"
   append(L"iStack");
-                                                            #line 2951 "PrintCLike.cpp.template"
+                                                            #line 3054 "PrintCLike.cpp.template"
                                                                     print(leftbracket());
                                                                     print(thiz());
-                                                            #line 4492 "PrintCLike.cpp"
+                                                            #line 4644 "PrintCLike.cpp"
   append(L"top - 2");
-                                                            #line 2953 "PrintCLike.cpp.template"
+                                                            #line 3056 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
-                                                            #line 4496 "PrintCLike.cpp"
+                                                            #line 4648 "PrintCLike.cpp"
   append(L" = begin");
-                                                            #line 2954 "PrintCLike.cpp.template"
+                                                            #line 3057 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
-                                                            #line 4501 "PrintCLike.cpp"
+                                                            #line 4653 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2957 "PrintCLike.cpp.template"
+                                                            #line 3060 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 4506 "PrintCLike.cpp"
+                                                            #line 4658 "PrintCLike.cpp"
   append(L"iStack");
-                                                            #line 2958 "PrintCLike.cpp.template"
+                                                            #line 3061 "PrintCLike.cpp.template"
                                                                   print(leftbracket());
                                                                   print(thiz());
-                                                            #line 4511 "PrintCLike.cpp"
+                                                            #line 4663 "PrintCLike.cpp"
   append(L"top - 1");
-                                                            #line 2960 "PrintCLike.cpp.template"
+                                                            #line 3063 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
-                                                            #line 4515 "PrintCLike.cpp"
+                                                            #line 4667 "PrintCLike.cpp"
   append(L" = state");
-                                                            #line 2961 "PrintCLike.cpp.template"
+                                                            #line 3064 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 4519 "PrintCLike.cpp"
+                                                            #line 4671 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 2963 "PrintCLike.cpp.template"
+                                                            #line 3066 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 4524 "PrintCLike.cpp"
+                                                            #line 4676 "PrintCLike.cpp"
   append(L"iStack");
-                                                            #line 2964 "PrintCLike.cpp.template"
+                                                            #line 3067 "PrintCLike.cpp.template"
                                                                   print(leftbracket());
                                                                   print(thiz());
-                                                            #line 4529 "PrintCLike.cpp"
+                                                            #line 4681 "PrintCLike.cpp"
   append(L"top");
-                                                            #line 2966 "PrintCLike.cpp.template"
+                                                            #line 3069 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
-                                                            #line 4533 "PrintCLike.cpp"
+                                                            #line 4685 "PrintCLike.cpp"
   append(L" = lookback");
-                                                            #line 2967 "PrintCLike.cpp.template"
+                                                            #line 3070 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   print(rightBrace());
-                                                            #line 4538 "PrintCLike.cpp"
+                                                            #line 4690 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2970 "PrintCLike.cpp.template"
+                                                            #line 3073 "PrintCLike.cpp.template"
                                                                   printCountMethod();
 
                                                                   WString args(L"int target, int initialState");
@@ -4553,88 +4705,88 @@
                                                                   openMethod(voidType(), L"", L"parse", args.c_str());
                                                                   print(leftBrace());
                                                                   increaseIndent();
-                                                            #line 4557 "PrintCLike.cpp"
+                                                            #line 4709 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2987 "PrintCLike.cpp.template"
+                                                            #line 3090 "PrintCLike.cpp.template"
                                                                   print(intVar());
-                                                            #line 4561 "PrintCLike.cpp"
+                                                            #line 4713 "PrintCLike.cpp"
   append(L"state");
-                                                            #line 2988 "PrintCLike.cpp.template"
+                                                            #line 3091 "PrintCLike.cpp.template"
                                                                   print(assign());
-                                                            #line 4565 "PrintCLike.cpp"
+                                                            #line 4717 "PrintCLike.cpp"
   append(L"initialState");
-                                                            #line 2989 "PrintCLike.cpp.template"
+                                                            #line 3092 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (tree || useGlr)
                                                                   {
-                                                            #line 4571 "PrintCLike.cpp"
+                                                            #line 4723 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2993 "PrintCLike.cpp.template"
+                                                            #line 3096 "PrintCLike.cpp.template"
                                                                     print(intVar());
-                                                            #line 4575 "PrintCLike.cpp"
+                                                            #line 4727 "PrintCLike.cpp"
   append(L"bw");
-                                                            #line 2994 "PrintCLike.cpp.template"
+                                                            #line 3097 "PrintCLike.cpp.template"
                                                                     print(assign());
                                                                     print(thiz());
-                                                            #line 4580 "PrintCLike.cpp"
+                                                            #line 4732 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 2996 "PrintCLike.cpp.template"
+                                                            #line 3099 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 4584 "PrintCLike.cpp"
+                                                            #line 4736 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 2998 "PrintCLike.cpp.template"
+                                                            #line 3101 "PrintCLike.cpp.template"
                                                                     print(intVar());
-                                                            #line 4588 "PrintCLike.cpp"
+                                                            #line 4740 "PrintCLike.cpp"
   append(L"bs");
-                                                            #line 2999 "PrintCLike.cpp.template"
+                                                            #line 3102 "PrintCLike.cpp.template"
                                                                     print(assign());
                                                                     print(thiz());
-                                                            #line 4593 "PrintCLike.cpp"
+                                                            #line 4745 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 3001 "PrintCLike.cpp.template"
+                                                            #line 3104 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   if (tree)
                                                                   {
-                                                            #line 4600 "PrintCLike.cpp"
+                                                            #line 4752 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3006 "PrintCLike.cpp.template"
+                                                            #line 3109 "PrintCLike.cpp.template"
                                                                     print(intVar());
-                                                            #line 4604 "PrintCLike.cpp"
+                                                            #line 4756 "PrintCLike.cpp"
   append(L"es");
-                                                            #line 3007 "PrintCLike.cpp.template"
+                                                            #line 3110 "PrintCLike.cpp.template"
                                                                     print(assign());
                                                                     print(thiz());
-                                                            #line 4609 "PrintCLike.cpp"
+                                                            #line 4761 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 3009 "PrintCLike.cpp.template"
+                                                            #line 3112 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 4613 "PrintCLike.cpp"
+                                                            #line 4765 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3011 "PrintCLike.cpp.template"
+                                                            #line 3114 "PrintCLike.cpp.template"
                                                                     print(intVar());
-                                                            #line 4617 "PrintCLike.cpp"
+                                                            #line 4769 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 3012 "PrintCLike.cpp.template"
+                                                            #line 3115 "PrintCLike.cpp.template"
                                                                     print(assign());
                                                                     print(thiz());
-                                                            #line 4622 "PrintCLike.cpp"
+                                                            #line 4774 "PrintCLike.cpp"
   append(L"top");
-                                                            #line 3014 "PrintCLike.cpp.template"
+                                                            #line 3117 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
-                                                            #line 4627 "PrintCLike.cpp"
+                                                            #line 4779 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3017 "PrintCLike.cpp.template"
+                                                            #line 3120 "PrintCLike.cpp.template"
                                                                   print(intVar());
-                                                            #line 4631 "PrintCLike.cpp"
+                                                            #line 4783 "PrintCLike.cpp"
   append(L"action");
-                                                            #line 3018 "PrintCLike.cpp.template"
+                                                            #line 3121 "PrintCLike.cpp.template"
                                                                   print(assign());
                                                                   print(thiz());
-                                                            #line 4636 "PrintCLike.cpp"
+                                                            #line 4788 "PrintCLike.cpp"
   append(L"predict(state)");
-                                                            #line 3020 "PrintCLike.cpp.template"
+                                                            #line 3123 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                               }
@@ -4646,7 +4798,7 @@
                                                               {
                                                                 if (trace)
                                                                 {
-                                                            #line 4650 "PrintCLike.cpp"
+                                                            #line 4802 "PrintCLike.cpp"
   append(L"\n");
   append(L"  def setTraceWriter(w: Writer): Unit = {\n");
   append(L"    err = w\n");
@@ -4659,80 +4811,80 @@
   append(L"  def flushTrace: Unit = {\n");
   append(L"    err.flush\n");
   append(L"  }\n");
-                                                            #line 3044 "PrintCLike.cpp.template"
+                                                            #line 3147 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (useGlr)
                                                                 {
-                                                            #line 4667 "PrintCLike.cpp"
+                                                            #line 4819 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var thread: ");
-                                                            #line 3048 "PrintCLike.cpp.template"
+                                                            #line 3151 "PrintCLike.cpp.template"
                                                                   print(className.c_str());
-                                                            #line 4672 "PrintCLike.cpp"
+                                                            #line 4824 "PrintCLike.cpp"
   append(L".ParsingThread = null");
-                                                            #line 3049 "PrintCLike.cpp.template"
+                                                            #line 3152 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4676 "PrintCLike.cpp"
+                                                            #line 4828 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var input: String = null");
-                                                            #line 3051 "PrintCLike.cpp.template"
+                                                            #line 3154 "PrintCLike.cpp.template"
                                                                 if (! noLexer)
                                                                 {
-                                                            #line 4682 "PrintCLike.cpp"
+                                                            #line 4834 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var size = 0");
-                                                            #line 3054 "PrintCLike.cpp.template"
+                                                            #line 3157 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (tree && useGlr)
                                                                 {
-                                                            #line 4689 "PrintCLike.cpp"
+                                                            #line 4841 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var eventHandler: ");
-                                                            #line 3058 "PrintCLike.cpp.template"
+                                                            #line 3161 "PrintCLike.cpp.template"
                                                                   print(className.c_str());
-                                                            #line 4694 "PrintCLike.cpp"
+                                                            #line 4846 "PrintCLike.cpp"
   append(L".BottomUpEventHandler = null");
-                                                            #line 3059 "PrintCLike.cpp.template"
+                                                            #line 3162 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (noLexer)
                                                                 {
-                                                            #line 4700 "PrintCLike.cpp"
+                                                            #line 4852 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var lexer: Lexer = null\n");
   append(L"  var token = new Token");
-                                                            #line 3064 "PrintCLike.cpp.template"
+                                                            #line 3167 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (useGlr)
                                                                 {
-                                                            #line 4708 "PrintCLike.cpp"
+                                                            #line 4860 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var maxId = 0");
-                                                            #line 3068 "PrintCLike.cpp.template"
+                                                            #line 3171 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (trace)
                                                                 {
-                                                            #line 4715 "PrintCLike.cpp"
+                                                            #line 4867 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var err: Writer = new OutputStreamWriter(System.err, \"UTF-8\")");
-                                                            #line 3073 "PrintCLike.cpp.template"
+                                                            #line 3176 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 4720 "PrintCLike.cpp"
+                                                            #line 4872 "PrintCLike.cpp"
   append(L"\n");
   append(L"}\n");
   append(L"\n");
   append(L"object ");
-                                                            #line 3077 "PrintCLike.cpp.template"
+                                                            #line 3180 "PrintCLike.cpp.template"
                                                                 print(className.c_str());
-                                                            #line 4727 "PrintCLike.cpp"
+                                                            #line 4879 "PrintCLike.cpp"
   append(L" {\n");
   append(L"\n");
   append(L"  def getOffendingToken(e: ParseException) = {\n");
   append(L"    if (e.offending < 0) null else TOKEN(e.offending)\n");
   append(L"  }\n");
-                                                            #line 3083 "PrintCLike.cpp.template"
+                                                            #line 3186 "PrintCLike.cpp.template"
                                                                 if (tree)
                                                                 {
-                                                            #line 4736 "PrintCLike.cpp"
+                                                            #line 4888 "PrintCLike.cpp"
   append(L"\n");
   append(L"  def getTerminalName(id: Int) = {\n");
   append(L"    TOKEN(id)\n");
@@ -4740,16 +4892,16 @@
   append(L"\n");
   append(L"  def getNonterminalName(id: Int) = {\n");
   append(L"    ");
-                                                            #line 3091 "PrintCLike.cpp.template"
+                                                            #line 3194 "PrintCLike.cpp.template"
                                                                   printSyntheticNamePrefix();
-                                                            #line 4746 "PrintCLike.cpp"
+                                                            #line 4898 "PrintCLike.cpp"
   append(L"NONTERMINAL(id)");
-                                                            #line 3092 "PrintCLike.cpp.template"
+                                                            #line 3195 "PrintCLike.cpp.template"
                                                                   printSyntheticNameSuffix();
-                                                            #line 4750 "PrintCLike.cpp"
+                                                            #line 4902 "PrintCLike.cpp"
   append(L"\n");
   append(L"  }\n");
-                                                            #line 3095 "PrintCLike.cpp.template"
+                                                            #line 3198 "PrintCLike.cpp.template"
                                                                 }
                                                               }
                                                             }
@@ -4760,55 +4912,55 @@
 
                                                               if (isLrParser)
                                                               {
-                                                            #line 4764 "PrintCLike.cpp"
+                                                            #line 4916 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3106 "PrintCLike.cpp.template"
+                                                            #line 3209 "PrintCLike.cpp.template"
                                                                 print(intVar());
-                                                            #line 4768 "PrintCLike.cpp"
+                                                            #line 4920 "PrintCLike.cpp"
   append(L"nonterminalId");
-                                                            #line 3107 "PrintCLike.cpp.template"
+                                                            #line 3210 "PrintCLike.cpp.template"
                                                                 print(assign());
-                                                            #line 4772 "PrintCLike.cpp"
+                                                            #line 4924 "PrintCLike.cpp"
   append(L"-1");
-                                                            #line 3108 "PrintCLike.cpp.template"
+                                                            #line 3211 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (isHaxe() || isScala() || isPython())
                                                                 {
-                                                            #line 4778 "PrintCLike.cpp"
+                                                            #line 4930 "PrintCLike.cpp"
   append(L"\n");
   append(L"while ");
-                                                            #line 3112 "PrintCLike.cpp.template"
+                                                            #line 3215 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   if (isPython())
                                                                   {
-                                                            #line 4785 "PrintCLike.cpp"
+                                                            #line 4937 "PrintCLike.cpp"
   append(L"T");
-                                                            #line 3115 "PrintCLike.cpp.template"
+                                                            #line 3218 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 4791 "PrintCLike.cpp"
+                                                            #line 4943 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 3118 "PrintCLike.cpp.template"
+                                                            #line 3221 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 4795 "PrintCLike.cpp"
+                                                            #line 4947 "PrintCLike.cpp"
   append(L"rue");
-                                                            #line 3119 "PrintCLike.cpp.template"
+                                                            #line 3222 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                 }
                                                                 else if (isGo())
                                                                 {
-                                                            #line 4802 "PrintCLike.cpp"
+                                                            #line 4954 "PrintCLike.cpp"
   append(L"\n");
   append(L"for");
-                                                            #line 3124 "PrintCLike.cpp.template"
+                                                            #line 3227 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 4809 "PrintCLike.cpp"
+                                                            #line 4961 "PrintCLike.cpp"
   append(L"\n");
   append(L"for (;;)");
-                                                            #line 3128 "PrintCLike.cpp.template"
+                                                            #line 3231 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(leftBrace());
                                                                 increaseIndent();
@@ -4816,1173 +4968,1173 @@
                                                                 {
                                                                   if (isCpp())
                                                                   {
-                                                            #line 4820 "PrintCLike.cpp"
+                                                            #line 4972 "PrintCLike.cpp"
   append(L"\n");
   append(L"fprintf(stderr, \"  <parse ");
-                                                            #line 3136 "PrintCLike.cpp.template"
+                                                            #line 3239 "PrintCLike.cpp.template"
                                                                     if (useGlr)
                                                                     {
-                                                            #line 4826 "PrintCLike.cpp"
+                                                            #line 4978 "PrintCLike.cpp"
   append(L"thread=\\\"%d\\\" offset=\\\"%d\\\" ");
-                                                            #line 3138 "PrintCLike.cpp.template"
+                                                            #line 3241 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4830 "PrintCLike.cpp"
+                                                            #line 4982 "PrintCLike.cpp"
   append(L"state=\\\"%d\\\" input=\\\"%s%s%s\\\" action=\\\"\",");
-                                                            #line 3140 "PrintCLike.cpp.template"
+                                                            #line 3243 "PrintCLike.cpp.template"
                                                                     if (useGlr)
                                                                     {
-                                                            #line 4835 "PrintCLike.cpp"
+                                                            #line 4987 "PrintCLike.cpp"
   append(L"\n");
   append(L"  id,\n");
   append(L"  e0,");
-                                                            #line 3144 "PrintCLike.cpp.template"
+                                                            #line 3247 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4841 "PrintCLike.cpp"
+                                                            #line 4993 "PrintCLike.cpp"
   append(L"\n");
   append(L"  state,\n");
   append(L"  nonterminalId < 0 ? \"\" : ");
-                                                            #line 3147 "PrintCLike.cpp.template"
+                                                            #line 3250 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 4848 "PrintCLike.cpp"
+                                                            #line 5000 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 3149 "PrintCLike.cpp.template"
+                                                            #line 3252 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4852 "PrintCLike.cpp"
+                                                            #line 5004 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 3150 "PrintCLike.cpp.template"
+                                                            #line 3253 "PrintCLike.cpp.template"
                                                                     print(nonterminalTableName());
-                                                            #line 4856 "PrintCLike.cpp"
+                                                            #line 5008 "PrintCLike.cpp"
   append(L"[nonterminalId], 0).c_str()");
-                                                            #line 3151 "PrintCLike.cpp.template"
+                                                            #line 3254 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 4861 "PrintCLike.cpp"
+                                                            #line 5013 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 3153 "PrintCLike.cpp.template"
+                                                            #line 3256 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4865 "PrintCLike.cpp"
+                                                            #line 5017 "PrintCLike.cpp"
   append(L",\n");
   append(L"  nonterminalId < 0 || l1 <= 0 ? \"\" : \" \",\n");
   append(L"  l1 <= 0 ? \"\" : ");
-                                                            #line 3156 "PrintCLike.cpp.template"
+                                                            #line 3259 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 4872 "PrintCLike.cpp"
+                                                            #line 5024 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 3158 "PrintCLike.cpp.template"
+                                                            #line 3261 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4876 "PrintCLike.cpp"
+                                                            #line 5028 "PrintCLike.cpp"
   append(L"xmlEscape(lookaheadString().c_str(), 0).c_str()");
-                                                            #line 3159 "PrintCLike.cpp.template"
+                                                            #line 3262 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 4881 "PrintCLike.cpp"
+                                                            #line 5033 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 3161 "PrintCLike.cpp.template"
+                                                            #line 3264 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4885 "PrintCLike.cpp"
+                                                            #line 5037 "PrintCLike.cpp"
   append(L");\n");
-                                                            #line 3163 "PrintCLike.cpp.template"
+                                                            #line 3266 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
                                                                     if (isHaxe())
                                                                     {
-                                                            #line 4893 "PrintCLike.cpp"
+                                                            #line 5045 "PrintCLike.cpp"
   append(L"\n");
   append(L"var traceLine = ");
-                                                            #line 3169 "PrintCLike.cpp.template"
+                                                            #line 3272 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 4900 "PrintCLike.cpp"
+                                                            #line 5052 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3173 "PrintCLike.cpp.template"
+                                                            #line 3276 "PrintCLike.cpp.template"
                                                                       print(writeTrace());
                                                                     }
-                                                            #line 4905 "PrintCLike.cpp"
+                                                            #line 5057 "PrintCLike.cpp"
   append(L"\"  <parse ");
-                                                            #line 3175 "PrintCLike.cpp.template"
+                                                            #line 3278 "PrintCLike.cpp.template"
                                                                     if (useGlr)
                                                                     {
-                                                            #line 4910 "PrintCLike.cpp"
+                                                            #line 5062 "PrintCLike.cpp"
   append(L"thread=\\\"\" + ");
-                                                            #line 3177 "PrintCLike.cpp.template"
+                                                            #line 3280 "PrintCLike.cpp.template"
                                                                       if (isGo())
                                                                       {
-                                                            #line 4915 "PrintCLike.cpp"
+                                                            #line 5067 "PrintCLike.cpp"
   append(L"strconv.Itoa(");
-                                                            #line 3179 "PrintCLike.cpp.template"
+                                                            #line 3282 "PrintCLike.cpp.template"
                                                                       }
                                                                       else if (isPython())
                                                                       {
-                                                            #line 4921 "PrintCLike.cpp"
+                                                            #line 5073 "PrintCLike.cpp"
   append(L"str(");
-                                                            #line 3182 "PrintCLike.cpp.template"
+                                                            #line 3285 "PrintCLike.cpp.template"
                                                                       }
                                                                       print(thiz());
-                                                            #line 4926 "PrintCLike.cpp"
+                                                            #line 5078 "PrintCLike.cpp"
   append(L"id");
-                                                            #line 3184 "PrintCLike.cpp.template"
+                                                            #line 3287 "PrintCLike.cpp.template"
                                                                       if (isGo() || isPython())
                                                                       {
-                                                            #line 4931 "PrintCLike.cpp"
+                                                            #line 5083 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3186 "PrintCLike.cpp.template"
+                                                            #line 3289 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 4935 "PrintCLike.cpp"
+                                                            #line 5087 "PrintCLike.cpp"
   append(L" + \"\\\" offset=\\\"\" + ");
-                                                            #line 3187 "PrintCLike.cpp.template"
+                                                            #line 3290 "PrintCLike.cpp.template"
                                                                       if (isGo())
                                                                       {
-                                                            #line 4940 "PrintCLike.cpp"
+                                                            #line 5092 "PrintCLike.cpp"
   append(L"strconv.Itoa(");
-                                                            #line 3189 "PrintCLike.cpp.template"
+                                                            #line 3292 "PrintCLike.cpp.template"
                                                                       }
                                                                       else if (isPython())
                                                                       {
-                                                            #line 4946 "PrintCLike.cpp"
+                                                            #line 5098 "PrintCLike.cpp"
   append(L"str(");
-                                                            #line 3192 "PrintCLike.cpp.template"
+                                                            #line 3295 "PrintCLike.cpp.template"
                                                                       }
                                                                       print(thiz());
-                                                            #line 4951 "PrintCLike.cpp"
+                                                            #line 5103 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 3194 "PrintCLike.cpp.template"
+                                                            #line 3297 "PrintCLike.cpp.template"
                                                                       if (isGo() || isPython())
                                                                       {
-                                                            #line 4956 "PrintCLike.cpp"
+                                                            #line 5108 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3196 "PrintCLike.cpp.template"
+                                                            #line 3299 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 4960 "PrintCLike.cpp"
+                                                            #line 5112 "PrintCLike.cpp"
   append(L" + \"\\\" ");
-                                                            #line 3197 "PrintCLike.cpp.template"
+                                                            #line 3300 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4964 "PrintCLike.cpp"
+                                                            #line 5116 "PrintCLike.cpp"
   append(L"state=\\\"\" + ");
-                                                            #line 3198 "PrintCLike.cpp.template"
+                                                            #line 3301 "PrintCLike.cpp.template"
                                                                     if (isGo())
                                                                     {
-                                                            #line 4969 "PrintCLike.cpp"
+                                                            #line 5121 "PrintCLike.cpp"
   append(L"strconv.Itoa(");
-                                                            #line 3200 "PrintCLike.cpp.template"
+                                                            #line 3303 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isPython())
                                                                     {
-                                                            #line 4975 "PrintCLike.cpp"
+                                                            #line 5127 "PrintCLike.cpp"
   append(L"str(");
-                                                            #line 3203 "PrintCLike.cpp.template"
+                                                            #line 3306 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (useGlr) print(thiz());
-                                                            #line 4980 "PrintCLike.cpp"
+                                                            #line 5132 "PrintCLike.cpp"
   append(L"state");
-                                                            #line 3205 "PrintCLike.cpp.template"
+                                                            #line 3308 "PrintCLike.cpp.template"
                                                                     if (isGo() || isPython())
                                                                     {
-                                                            #line 4985 "PrintCLike.cpp"
+                                                            #line 5137 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3207 "PrintCLike.cpp.template"
+                                                            #line 3310 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 4989 "PrintCLike.cpp"
+                                                            #line 5141 "PrintCLike.cpp"
   append(L" + \"\\\" input=\\\"\"");
-                                                            #line 3208 "PrintCLike.cpp.template"
+                                                            #line 3311 "PrintCLike.cpp.template"
                                                                     print(endWriteTrace());
                                                                     print(semicolon());
-                                                            #line 4994 "PrintCLike.cpp"
+                                                            #line 5146 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 3212 "PrintCLike.cpp.template"
+                                                            #line 3315 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
-                                                            #line 4999 "PrintCLike.cpp"
+                                                            #line 5151 "PrintCLike.cpp"
   append(L"nonterminalId >= 0");
-                                                            #line 3213 "PrintCLike.cpp.template"
+                                                            #line 3316 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
                                                                     print(leftBrace());
-                                                            #line 5004 "PrintCLike.cpp"
+                                                            #line 5156 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3216 "PrintCLike.cpp.template"
+                                                            #line 3319 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                     print(staticPrefix());
-                                                            #line 5010 "PrintCLike.cpp"
+                                                            #line 5162 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 3218 "PrintCLike.cpp.template"
+                                                            #line 3321 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
                                                                     print(nonterminalTableName());
                                                                     print(leftbracket());
-                                                            #line 5016 "PrintCLike.cpp"
+                                                            #line 5168 "PrintCLike.cpp"
   append(L"nonterminalId");
-                                                            #line 3221 "PrintCLike.cpp.template"
+                                                            #line 3324 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
-                                                            #line 5020 "PrintCLike.cpp"
+                                                            #line 5172 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3222 "PrintCLike.cpp.template"
+                                                            #line 3325 "PrintCLike.cpp.template"
                                                                     print(endWriteTrace());
                                                                     print(semicolon());
-                                                            #line 5025 "PrintCLike.cpp"
+                                                            #line 5177 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 3225 "PrintCLike.cpp.template"
+                                                            #line 3328 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
-                                                            #line 5031 "PrintCLike.cpp"
+                                                            #line 5183 "PrintCLike.cpp"
   append(L"l1 != 0");
-                                                            #line 3227 "PrintCLike.cpp.template"
+                                                            #line 3330 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
                                                                     printIndented(1, leftBrace());
-                                                            #line 5036 "PrintCLike.cpp"
+                                                            #line 5188 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3230 "PrintCLike.cpp.template"
+                                                            #line 3333 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
-                                                            #line 5041 "PrintCLike.cpp"
+                                                            #line 5193 "PrintCLike.cpp"
   append(L"\" \"");
-                                                            #line 3231 "PrintCLike.cpp.template"
+                                                            #line 3334 "PrintCLike.cpp.template"
                                                                     print(endWriteTrace());
                                                                     print(semicolon());
                                                                     increaseIndent();
                                                                     print(rightBrace());
                                                                     decreaseIndent();
                                                                     print(rightBrace());
-                                                            #line 5050 "PrintCLike.cpp"
+                                                            #line 5202 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3238 "PrintCLike.cpp.template"
+                                                            #line 3341 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                     print(staticPrefix());
-                                                            #line 5055 "PrintCLike.cpp"
+                                                            #line 5207 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 3240 "PrintCLike.cpp.template"
+                                                            #line 3343 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 5059 "PrintCLike.cpp"
+                                                            #line 5211 "PrintCLike.cpp"
   append(L"lookaheadString");
-                                                            #line 3241 "PrintCLike.cpp.template"
+                                                            #line 3344 "PrintCLike.cpp.template"
                                                                     if (! isScala()) print(L"()");
-                                                            #line 5063 "PrintCLike.cpp"
+                                                            #line 5215 "PrintCLike.cpp"
   append(L") + \"\\\" action=\\\"\"");
-                                                            #line 3242 "PrintCLike.cpp.template"
+                                                            #line 3345 "PrintCLike.cpp.template"
                                                                     print(endWriteTrace());
                                                                     print(semicolon());
                                                                   }
                                                                 }
-                                                            #line 5070 "PrintCLike.cpp"
+                                                            #line 5222 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3247 "PrintCLike.cpp.template"
+                                                            #line 3350 "PrintCLike.cpp.template"
                                                                 print(intVal());
-                                                            #line 5074 "PrintCLike.cpp"
+                                                            #line 5226 "PrintCLike.cpp"
   append(L"argument");
-                                                            #line 3248 "PrintCLike.cpp.template"
+                                                            #line 3351 "PrintCLike.cpp.template"
                                                                 print(assign());
                                                                 if (useGlr) print(thiz());
-                                                            #line 5079 "PrintCLike.cpp"
+                                                            #line 5231 "PrintCLike.cpp"
   append(L"action >> ");
-                                                            #line 3250 "PrintCLike.cpp.template"
+                                                            #line 3353 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>(grammar->states->dominoBits + LrStates::actionBits));
                                                                 print(semicolon());
-                                                            #line 5084 "PrintCLike.cpp"
+                                                            #line 5236 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3253 "PrintCLike.cpp.template"
+                                                            #line 3356 "PrintCLike.cpp.template"
                                                                 print(intVal());
-                                                            #line 5088 "PrintCLike.cpp"
+                                                            #line 5240 "PrintCLike.cpp"
   append(L"lookback");
-                                                            #line 3254 "PrintCLike.cpp.template"
+                                                            #line 3357 "PrintCLike.cpp.template"
                                                                 print(assign());
-                                                            #line 5092 "PrintCLike.cpp"
+                                                            #line 5244 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 3255 "PrintCLike.cpp.template"
+                                                            #line 3358 "PrintCLike.cpp.template"
                                                                 if (useGlr) print(thiz());
-                                                            #line 5096 "PrintCLike.cpp"
+                                                            #line 5248 "PrintCLike.cpp"
   append(L"action >> ");
-                                                            #line 3256 "PrintCLike.cpp.template"
+                                                            #line 3359 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>((int) LrStates::actionBits));
-                                                            #line 5100 "PrintCLike.cpp"
+                                                            #line 5252 "PrintCLike.cpp"
   append(L") & ");
-                                                            #line 3257 "PrintCLike.cpp.template"
+                                                            #line 3360 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>((1 << grammar->states->dominoBits) -1));
                                                                 print(semicolon());
-                                                            #line 5105 "PrintCLike.cpp"
+                                                            #line 5257 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3260 "PrintCLike.cpp.template"
+                                                            #line 3363 "PrintCLike.cpp.template"
                                                                 print(intVar());
-                                                            #line 5109 "PrintCLike.cpp"
+                                                            #line 5261 "PrintCLike.cpp"
   append(L"shift");
-                                                            #line 3261 "PrintCLike.cpp.template"
+                                                            #line 3364 "PrintCLike.cpp.template"
                                                                 print(assign());
-                                                            #line 5113 "PrintCLike.cpp"
+                                                            #line 5265 "PrintCLike.cpp"
   append(L"-1");
-                                                            #line 3262 "PrintCLike.cpp.template"
+                                                            #line 3365 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 5117 "PrintCLike.cpp"
+                                                            #line 5269 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3264 "PrintCLike.cpp.template"
+                                                            #line 3367 "PrintCLike.cpp.template"
                                                                 print(intVar());
-                                                            #line 5121 "PrintCLike.cpp"
+                                                            #line 5273 "PrintCLike.cpp"
   append(L"reduce");
-                                                            #line 3265 "PrintCLike.cpp.template"
+                                                            #line 3368 "PrintCLike.cpp.template"
                                                                 print(assign());
-                                                            #line 5125 "PrintCLike.cpp"
+                                                            #line 5277 "PrintCLike.cpp"
   append(L"-1");
-                                                            #line 3266 "PrintCLike.cpp.template"
+                                                            #line 3369 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 5129 "PrintCLike.cpp"
+                                                            #line 5281 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3268 "PrintCLike.cpp.template"
+                                                            #line 3371 "PrintCLike.cpp.template"
                                                                 print(intVar());
-                                                            #line 5133 "PrintCLike.cpp"
+                                                            #line 5285 "PrintCLike.cpp"
   append(L"symbols");
-                                                            #line 3269 "PrintCLike.cpp.template"
+                                                            #line 3372 "PrintCLike.cpp.template"
                                                                 print(assign());
-                                                            #line 5137 "PrintCLike.cpp"
+                                                            #line 5289 "PrintCLike.cpp"
   append(L"-1");
-                                                            #line 3270 "PrintCLike.cpp.template"
+                                                            #line 3373 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (useGlr)
                                                                 {
-                                                            #line 5143 "PrintCLike.cpp"
+                                                            #line 5295 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3274 "PrintCLike.cpp.template"
+                                                            #line 3377 "PrintCLike.cpp.template"
                                                                   print(intVar());
-                                                            #line 5147 "PrintCLike.cpp"
+                                                            #line 5299 "PrintCLike.cpp"
   append(L"pos");
-                                                            #line 3275 "PrintCLike.cpp.template"
+                                                            #line 3378 "PrintCLike.cpp.template"
                                                                   print(assign());
-                                                            #line 5151 "PrintCLike.cpp"
+                                                            #line 5303 "PrintCLike.cpp"
   append(L"-1");
-                                                            #line 3276 "PrintCLike.cpp.template"
+                                                            #line 3379 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (isPython())
                                                                 {
-                                                            #line 5158 "PrintCLike.cpp"
+                                                            #line 5310 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3281 "PrintCLike.cpp.template"
+                                                            #line 3384 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5162 "PrintCLike.cpp"
+                                                            #line 5314 "PrintCLike.cpp"
   append(L"action &= ");
-                                                            #line 3282 "PrintCLike.cpp.template"
+                                                            #line 3385 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>((int) LrStates::actionMask));
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5169 "PrintCLike.cpp"
+                                                            #line 5321 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3287 "PrintCLike.cpp.template"
+                                                            #line 3390 "PrintCLike.cpp.template"
                                                                   if (! isScala())
                                                                   {
-                                                            #line 5174 "PrintCLike.cpp"
+                                                            #line 5326 "PrintCLike.cpp"
   append(L"switch ");
-                                                            #line 3289 "PrintCLike.cpp.template"
+                                                            #line 3392 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(ifLeftParen());
                                                                   if (useGlr) print(thiz());
-                                                            #line 5180 "PrintCLike.cpp"
+                                                            #line 5332 "PrintCLike.cpp"
   append(L"action & ");
-                                                            #line 3292 "PrintCLike.cpp.template"
+                                                            #line 3395 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>((int) LrStates::actionMask));
                                                                   print(ifRightParen());
                                                                   if (isScala())
                                                                   {
-                                                            #line 5187 "PrintCLike.cpp"
+                                                            #line 5339 "PrintCLike.cpp"
   append(L" match");
-                                                            #line 3296 "PrintCLike.cpp.template"
+                                                            #line 3399 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(leftBrace());
                                                                 }
                                                                 if (isPython())
                                                                 {
-                                                            #line 5195 "PrintCLike.cpp"
+                                                            #line 5347 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 3302 "PrintCLike.cpp.template"
+                                                            #line 3405 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5200 "PrintCLike.cpp"
+                                                            #line 5352 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3303 "PrintCLike.cpp.template"
+                                                            #line 3406 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5206 "PrintCLike.cpp"
+                                                            #line 5358 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3307 "PrintCLike.cpp.template"
+                                                            #line 3410 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(format.toString<wchar_t>((int) LrStates::SHIFT));
                                                                 print(caseIntroducer());
-                                                            #line 5213 "PrintCLike.cpp"
+                                                            #line 5365 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3310 "PrintCLike.cpp.template"
+                                                            #line 3413 "PrintCLike.cpp.template"
                                                                 print(inlineCommentIntroducer());
-                                                            #line 5217 "PrintCLike.cpp"
+                                                            #line 5369 "PrintCLike.cpp"
   append(L"SHIFT\n");
   append(L"  shift = argument");
-                                                            #line 3312 "PrintCLike.cpp.template"
+                                                            #line 3415 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (! isHaxe() && ! isScala() && ! isGo() && ! isPython())
                                                                 {
-                                                            #line 5224 "PrintCLike.cpp"
+                                                            #line 5376 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 3316 "PrintCLike.cpp.template"
+                                                            #line 3419 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
-                                                            #line 5230 "PrintCLike.cpp"
+                                                            #line 5382 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3319 "PrintCLike.cpp.template"
+                                                            #line 3422 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 5235 "PrintCLike.cpp"
+                                                            #line 5387 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif ");
-                                                            #line 3322 "PrintCLike.cpp.template"
+                                                            #line 3425 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5240 "PrintCLike.cpp"
+                                                            #line 5392 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3323 "PrintCLike.cpp.template"
+                                                            #line 3426 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5246 "PrintCLike.cpp"
+                                                            #line 5398 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3327 "PrintCLike.cpp.template"
+                                                            #line 3430 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(format.toString<wchar_t>((int) LrStates::REDUCE));
                                                                 print(caseIntroducer());
-                                                            #line 5253 "PrintCLike.cpp"
+                                                            #line 5405 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3330 "PrintCLike.cpp.template"
+                                                            #line 3433 "PrintCLike.cpp.template"
                                                                 print(inlineCommentIntroducer());
-                                                            #line 5257 "PrintCLike.cpp"
+                                                            #line 5409 "PrintCLike.cpp"
   append(L"REDUCE\n");
   append(L"  reduce = argument");
-                                                            #line 3332 "PrintCLike.cpp.template"
+                                                            #line 3435 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 5262 "PrintCLike.cpp"
+                                                            #line 5414 "PrintCLike.cpp"
   append(L"\n");
   append(L"  symbols = lookback");
-                                                            #line 3334 "PrintCLike.cpp.template"
+                                                            #line 3437 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (! isHaxe() && ! isScala() && ! isGo() && ! isPython())
                                                                 {
-                                                            #line 5269 "PrintCLike.cpp"
+                                                            #line 5421 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 3338 "PrintCLike.cpp.template"
+                                                            #line 3441 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (grammar->states->hasLookback)
                                                                 {
-                                                            #line 5277 "PrintCLike.cpp"
+                                                            #line 5429 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3343 "PrintCLike.cpp.template"
+                                                            #line 3446 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 5282 "PrintCLike.cpp"
+                                                            #line 5434 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif ");
-                                                            #line 3346 "PrintCLike.cpp.template"
+                                                            #line 3449 "PrintCLike.cpp.template"
                                                                     if (useGlr) print(thiz());
-                                                            #line 5287 "PrintCLike.cpp"
+                                                            #line 5439 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3347 "PrintCLike.cpp.template"
+                                                            #line 3450 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5293 "PrintCLike.cpp"
+                                                            #line 5445 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3351 "PrintCLike.cpp.template"
+                                                            #line 3454 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(format.toString<wchar_t>((int) LrStates::REDUCE_LOOKBACK));
                                                                   print(caseIntroducer());
-                                                            #line 5300 "PrintCLike.cpp"
+                                                            #line 5452 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3354 "PrintCLike.cpp.template"
+                                                            #line 3457 "PrintCLike.cpp.template"
                                                                   print(inlineCommentIntroducer());
-                                                            #line 5304 "PrintCLike.cpp"
+                                                            #line 5456 "PrintCLike.cpp"
   append(L"REDUCE+LOOKBACK\n");
   append(L"  reduce = argument");
-                                                            #line 3356 "PrintCLike.cpp.template"
+                                                            #line 3459 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 5309 "PrintCLike.cpp"
+                                                            #line 5461 "PrintCLike.cpp"
   append(L"\n");
   append(L"  symbols = ");
-                                                            #line 3358 "PrintCLike.cpp.template"
+                                                            #line 3461 "PrintCLike.cpp.template"
                                                                   print(thiz());
                                                                   if (useGlr)
                                                                   {
-                                                            #line 5316 "PrintCLike.cpp"
+                                                            #line 5468 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 3361 "PrintCLike.cpp.template"
+                                                            #line 3464 "PrintCLike.cpp.template"
                                                                     if (isTypescript()) print(L"!");
                                                                     print(arrow());
                                                                   }
                                                                   if (isGo() && useGlr)
                                                                   {
-                                                            #line 5324 "PrintCLike.cpp"
+                                                            #line 5476 "PrintCLike.cpp"
   append(L"Count");
-                                                            #line 3366 "PrintCLike.cpp.template"
+                                                            #line 3469 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5330 "PrintCLike.cpp"
+                                                            #line 5482 "PrintCLike.cpp"
   append(L"count");
-                                                            #line 3369 "PrintCLike.cpp.template"
+                                                            #line 3472 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 5334 "PrintCLike.cpp"
+                                                            #line 5486 "PrintCLike.cpp"
   append(L"(lookback)");
-                                                            #line 3370 "PrintCLike.cpp.template"
+                                                            #line 3473 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (! isHaxe() && ! isScala() && ! isGo() && ! isPython())
                                                                   {
-                                                            #line 5340 "PrintCLike.cpp"
+                                                            #line 5492 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 3374 "PrintCLike.cpp.template"
+                                                            #line 3477 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                 }
-                                                            #line 5347 "PrintCLike.cpp"
+                                                            #line 5499 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3378 "PrintCLike.cpp.template"
+                                                            #line 3481 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 5352 "PrintCLike.cpp"
+                                                            #line 5504 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif ");
-                                                            #line 3381 "PrintCLike.cpp.template"
+                                                            #line 3484 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5357 "PrintCLike.cpp"
+                                                            #line 5509 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3382 "PrintCLike.cpp.template"
+                                                            #line 3485 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5363 "PrintCLike.cpp"
+                                                            #line 5515 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3386 "PrintCLike.cpp.template"
+                                                            #line 3489 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(format.toString<wchar_t>((int) LrStates::SHIFT_REDUCE));
                                                                 print(caseIntroducer());
-                                                            #line 5370 "PrintCLike.cpp"
+                                                            #line 5522 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3389 "PrintCLike.cpp.template"
+                                                            #line 3492 "PrintCLike.cpp.template"
                                                                 print(inlineCommentIntroducer());
-                                                            #line 5374 "PrintCLike.cpp"
+                                                            #line 5526 "PrintCLike.cpp"
   append(L"SHIFT+REDUCE\n");
   append(L"  shift = ");
-                                                            #line 3391 "PrintCLike.cpp.template"
+                                                            #line 3494 "PrintCLike.cpp.template"
                                                                 if (useGlr) print(thiz());
-                                                            #line 5379 "PrintCLike.cpp"
+                                                            #line 5531 "PrintCLike.cpp"
   append(L"state");
-                                                            #line 3392 "PrintCLike.cpp.template"
+                                                            #line 3495 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 5383 "PrintCLike.cpp"
+                                                            #line 5535 "PrintCLike.cpp"
   append(L"\n");
   append(L"  reduce = argument");
-                                                            #line 3394 "PrintCLike.cpp.template"
+                                                            #line 3497 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 5388 "PrintCLike.cpp"
+                                                            #line 5540 "PrintCLike.cpp"
   append(L"\n");
   append(L"  symbols = lookback + 1");
-                                                            #line 3396 "PrintCLike.cpp.template"
+                                                            #line 3499 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (! isHaxe() && ! isScala() && ! isGo() && ! isPython())
                                                                 {
-                                                            #line 5395 "PrintCLike.cpp"
+                                                            #line 5547 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 3400 "PrintCLike.cpp.template"
+                                                            #line 3503 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (grammar->states->hasLookback)
                                                                 {
-                                                            #line 5403 "PrintCLike.cpp"
+                                                            #line 5555 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3405 "PrintCLike.cpp.template"
+                                                            #line 3508 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 5408 "PrintCLike.cpp"
+                                                            #line 5560 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif ");
-                                                            #line 3408 "PrintCLike.cpp.template"
+                                                            #line 3511 "PrintCLike.cpp.template"
                                                                     if (useGlr) print(thiz());
-                                                            #line 5413 "PrintCLike.cpp"
+                                                            #line 5565 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3409 "PrintCLike.cpp.template"
+                                                            #line 3512 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5419 "PrintCLike.cpp"
+                                                            #line 5571 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3413 "PrintCLike.cpp.template"
+                                                            #line 3516 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(format.toString<wchar_t>((int) LrStates::SHIFT_REDUCE_LOOKBACK));
                                                                   print(caseIntroducer());
-                                                            #line 5426 "PrintCLike.cpp"
+                                                            #line 5578 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3416 "PrintCLike.cpp.template"
+                                                            #line 3519 "PrintCLike.cpp.template"
                                                                   print(inlineCommentIntroducer());
-                                                            #line 5430 "PrintCLike.cpp"
+                                                            #line 5582 "PrintCLike.cpp"
   append(L"SHIFT+REDUCE+LOOKBACK\n");
   append(L"  shift = ");
-                                                            #line 3418 "PrintCLike.cpp.template"
+                                                            #line 3521 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5435 "PrintCLike.cpp"
+                                                            #line 5587 "PrintCLike.cpp"
   append(L"state");
-                                                            #line 3419 "PrintCLike.cpp.template"
+                                                            #line 3522 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 5439 "PrintCLike.cpp"
+                                                            #line 5591 "PrintCLike.cpp"
   append(L"\n");
   append(L"  reduce = argument");
-                                                            #line 3421 "PrintCLike.cpp.template"
+                                                            #line 3524 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 5444 "PrintCLike.cpp"
+                                                            #line 5596 "PrintCLike.cpp"
   append(L"\n");
   append(L"  symbols = ");
-                                                            #line 3423 "PrintCLike.cpp.template"
+                                                            #line 3526 "PrintCLike.cpp.template"
                                                                   print(thiz());
                                                                   if (useGlr)
                                                                   {
-                                                            #line 5451 "PrintCLike.cpp"
+                                                            #line 5603 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 3426 "PrintCLike.cpp.template"
+                                                            #line 3529 "PrintCLike.cpp.template"
                                                                     if (isTypescript()) print(L"!");
                                                                     print(arrow());
                                                                   }
                                                                   if (isGo() && useGlr)
                                                                   {
-                                                            #line 5459 "PrintCLike.cpp"
+                                                            #line 5611 "PrintCLike.cpp"
   append(L"Count");
-                                                            #line 3431 "PrintCLike.cpp.template"
+                                                            #line 3534 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5465 "PrintCLike.cpp"
+                                                            #line 5617 "PrintCLike.cpp"
   append(L"count");
-                                                            #line 3434 "PrintCLike.cpp.template"
+                                                            #line 3537 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 5469 "PrintCLike.cpp"
+                                                            #line 5621 "PrintCLike.cpp"
   append(L"(lookback) + 1");
-                                                            #line 3435 "PrintCLike.cpp.template"
+                                                            #line 3538 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (! isHaxe() && ! isScala() && ! isGo() && ! isPython())
                                                                   {
-                                                            #line 5475 "PrintCLike.cpp"
+                                                            #line 5627 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 3439 "PrintCLike.cpp.template"
+                                                            #line 3542 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                 }
-                                                            #line 5482 "PrintCLike.cpp"
+                                                            #line 5634 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3443 "PrintCLike.cpp.template"
+                                                            #line 3546 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 5487 "PrintCLike.cpp"
+                                                            #line 5639 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif ");
-                                                            #line 3446 "PrintCLike.cpp.template"
+                                                            #line 3549 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5492 "PrintCLike.cpp"
+                                                            #line 5644 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3447 "PrintCLike.cpp.template"
+                                                            #line 3550 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5498 "PrintCLike.cpp"
+                                                            #line 5650 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3451 "PrintCLike.cpp.template"
+                                                            #line 3554 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(format.toString<wchar_t>((int) LrStates::SHIFT_ACCEPT));
                                                                 print(caseIntroducer());
-                                                            #line 5505 "PrintCLike.cpp"
+                                                            #line 5657 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3454 "PrintCLike.cpp.template"
+                                                            #line 3557 "PrintCLike.cpp.template"
                                                                 print(inlineCommentIntroducer());
-                                                            #line 5509 "PrintCLike.cpp"
+                                                            #line 5661 "PrintCLike.cpp"
   append(L"ACCEPT");
-                                                            #line 3455 "PrintCLike.cpp.template"
+                                                            #line 3558 "PrintCLike.cpp.template"
                                                                 if (trace)
                                                                 {
                                                                   if (isCpp())
                                                                   {
-                                                            #line 5516 "PrintCLike.cpp"
+                                                            #line 5668 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, ");
-                                                            #line 3460 "PrintCLike.cpp.template"
+                                                            #line 3563 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5523 "PrintCLike.cpp"
+                                                            #line 5675 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3464 "PrintCLike.cpp.template"
+                                                            #line 3567 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                   }
-                                                            #line 5529 "PrintCLike.cpp"
+                                                            #line 5681 "PrintCLike.cpp"
   append(L"\"accept\\\"/>");
-                                                            #line 3466 "PrintCLike.cpp.template"
+                                                            #line 3569 "PrintCLike.cpp.template"
                                                                   if (! isHaxe())
                                                                   {
-                                                            #line 5534 "PrintCLike.cpp"
+                                                            #line 5686 "PrintCLike.cpp"
   append(L"\\n");
-                                                            #line 3468 "PrintCLike.cpp.template"
+                                                            #line 3571 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 5538 "PrintCLike.cpp"
+                                                            #line 5690 "PrintCLike.cpp"
   append(L"\"");
-                                                            #line 3469 "PrintCLike.cpp.template"
+                                                            #line 3572 "PrintCLike.cpp.template"
                                                                   print(endWriteTrace());
                                                                   print(semicolon());
                                                                   if (isHaxe())
                                                                   {
-                                                            #line 5545 "PrintCLike.cpp"
+                                                            #line 5697 "PrintCLike.cpp"
   append(L"\n");
   append(L"  trace(traceLine);");
-                                                            #line 3474 "PrintCLike.cpp.template"
+                                                            #line 3577 "PrintCLike.cpp.template"
                                                                   }
                                                                 }
                                                                 if (useGlr)
                                                                 {
-                                                            #line 5553 "PrintCLike.cpp"
+                                                            #line 5705 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3479 "PrintCLike.cpp.template"
+                                                            #line 3582 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5558 "PrintCLike.cpp"
+                                                            #line 5710 "PrintCLike.cpp"
   append(L"accepted = ");
-                                                            #line 3480 "PrintCLike.cpp.template"
+                                                            #line 3583 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 5563 "PrintCLike.cpp"
+                                                            #line 5715 "PrintCLike.cpp"
   append(L"T");
-                                                            #line 3482 "PrintCLike.cpp.template"
+                                                            #line 3585 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5569 "PrintCLike.cpp"
+                                                            #line 5721 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 3485 "PrintCLike.cpp.template"
+                                                            #line 3588 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 5573 "PrintCLike.cpp"
+                                                            #line 5725 "PrintCLike.cpp"
   append(L"rue");
-                                                            #line 3486 "PrintCLike.cpp.template"
+                                                            #line 3589 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 5577 "PrintCLike.cpp"
+                                                            #line 5729 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3488 "PrintCLike.cpp.template"
+                                                            #line 3591 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5582 "PrintCLike.cpp"
+                                                            #line 5734 "PrintCLike.cpp"
   append(L"action = 0");
-                                                            #line 3489 "PrintCLike.cpp.template"
+                                                            #line 3592 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 5586 "PrintCLike.cpp"
+                                                            #line 5738 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 3491 "PrintCLike.cpp.template"
+                                                            #line 3594 "PrintCLike.cpp.template"
                                                                   if (isHaxe() || isTypescript() || isPython()) print(staticPrefix());
-                                                            #line 5591 "PrintCLike.cpp"
+                                                            #line 5743 "PrintCLike.cpp"
   append(L"ACCEPTED");
-                                                            #line 3492 "PrintCLike.cpp.template"
+                                                            #line 3595 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5598 "PrintCLike.cpp"
+                                                            #line 5750 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return");
-                                                            #line 3497 "PrintCLike.cpp.template"
+                                                            #line 3600 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
 
                                                                 if (useGlr)
                                                                 {
-                                                            #line 5607 "PrintCLike.cpp"
+                                                            #line 5759 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3503 "PrintCLike.cpp.template"
+                                                            #line 3606 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 5612 "PrintCLike.cpp"
+                                                            #line 5764 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif ");
-                                                            #line 3506 "PrintCLike.cpp.template"
+                                                            #line 3609 "PrintCLike.cpp.template"
                                                                     if (useGlr) print(thiz());
-                                                            #line 5617 "PrintCLike.cpp"
+                                                            #line 5769 "PrintCLike.cpp"
   append(L"action == ");
-                                                            #line 3507 "PrintCLike.cpp.template"
+                                                            #line 3610 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5623 "PrintCLike.cpp"
+                                                            #line 5775 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 3511 "PrintCLike.cpp.template"
+                                                            #line 3614 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(format.toString<wchar_t>((int) LrStates::FORK));
                                                                   print(caseIntroducer());
-                                                            #line 5630 "PrintCLike.cpp"
+                                                            #line 5782 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3514 "PrintCLike.cpp.template"
+                                                            #line 3617 "PrintCLike.cpp.template"
                                                                   print(inlineCommentIntroducer());
-                                                            #line 5634 "PrintCLike.cpp"
+                                                            #line 5786 "PrintCLike.cpp"
   append(L"FORK");
-                                                            #line 3515 "PrintCLike.cpp.template"
+                                                            #line 3618 "PrintCLike.cpp.template"
                                                                   if (trace)
                                                                   {
                                                                     if (isCpp())
                                                                     {
-                                                            #line 5641 "PrintCLike.cpp"
+                                                            #line 5793 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, \"fork\\\"/>\\n\");");
-                                                            #line 3520 "PrintCLike.cpp.template"
+                                                            #line 3623 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 5648 "PrintCLike.cpp"
+                                                            #line 5800 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3524 "PrintCLike.cpp.template"
+                                                            #line 3627 "PrintCLike.cpp.template"
                                                                       print(writeTrace());
-                                                            #line 5653 "PrintCLike.cpp"
+                                                            #line 5805 "PrintCLike.cpp"
   append(L"\"fork\\\"/>");
-                                                            #line 3525 "PrintCLike.cpp.template"
+                                                            #line 3628 "PrintCLike.cpp.template"
                                                                       if (! isHaxe())
                                                                       {
-                                                            #line 5658 "PrintCLike.cpp"
+                                                            #line 5810 "PrintCLike.cpp"
   append(L"\\n\"");
-                                                            #line 3527 "PrintCLike.cpp.template"
+                                                            #line 3630 "PrintCLike.cpp.template"
                                                                         print(endWriteTrace());
                                                                         print(semicolon());
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 5666 "PrintCLike.cpp"
+                                                            #line 5818 "PrintCLike.cpp"
   append(L"\";\n");
   append(L"  trace(traceLine);");
-                                                            #line 3533 "PrintCLike.cpp.template"
+                                                            #line 3636 "PrintCLike.cpp.template"
                                                                       }
                                                                     }
                                                                   }
                                                                   if (isGo())
                                                                   {
-                                                            #line 5675 "PrintCLike.cpp"
+                                                            #line 5827 "PrintCLike.cpp"
   append(L"\n");
   append(L"  heap.Push(this.threads, new(ParsingThread).copy(this, appendix[argument]))");
-                                                            #line 3540 "PrintCLike.cpp.template"
+                                                            #line 3643 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isPython())
                                                                   {
-                                                            #line 5682 "PrintCLike.cpp"
+                                                            #line 5834 "PrintCLike.cpp"
   append(L"\n");
   append(L"  forked = ");
-                                                            #line 3544 "PrintCLike.cpp.template"
+                                                            #line 3647 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
-                                                            #line 5687 "PrintCLike.cpp"
+                                                            #line 5839 "PrintCLike.cpp"
   append(L"ParsingThread().copy(self, ");
-                                                            #line 3545 "PrintCLike.cpp.template"
+                                                            #line 3648 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
-                                                            #line 5691 "PrintCLike.cpp"
+                                                            #line 5843 "PrintCLike.cpp"
   append(L"APPENDIX[argument])\n");
   append(L"  heapq.heappush(self.threads, (False, forked.e0, forked.id, forked))");
-                                                            #line 3548 "PrintCLike.cpp.template"
+                                                            #line 3651 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5698 "PrintCLike.cpp"
+                                                            #line 5850 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3552 "PrintCLike.cpp.template"
+                                                            #line 3655 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 5703 "PrintCLike.cpp"
+                                                            #line 5855 "PrintCLike.cpp"
   append(L"threads");
-                                                            #line 3553 "PrintCLike.cpp.template"
+                                                            #line 3656 "PrintCLike.cpp.template"
                                                                     if (isCpp())
                                                                     {
-                                                            #line 5708 "PrintCLike.cpp"
+                                                            #line 5860 "PrintCLike.cpp"
   append(L"->push(");
-                                                            #line 3555 "PrintCLike.cpp.template"
+                                                            #line 3658 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isScala())
                                                                     {
-                                                            #line 5714 "PrintCLike.cpp"
+                                                            #line 5866 "PrintCLike.cpp"
   append(L" += ");
-                                                            #line 3558 "PrintCLike.cpp.template"
+                                                            #line 3661 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 5720 "PrintCLike.cpp"
+                                                            #line 5872 "PrintCLike.cpp"
   append(L".offer(");
-                                                            #line 3561 "PrintCLike.cpp.template"
+                                                            #line 3664 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (isCpp() || isScala()) print(L"(");
-                                                            #line 5725 "PrintCLike.cpp"
+                                                            #line 5877 "PrintCLike.cpp"
   append(L"new ParsingThread");
-                                                            #line 3563 "PrintCLike.cpp.template"
+                                                            #line 3666 "PrintCLike.cpp.template"
                                                                     if (! isScala()) print(L"()");
                                                                     if (isCpp() || isScala()) print(L")");
                                                                     print(arrow());
-                                                            #line 5731 "PrintCLike.cpp"
+                                                            #line 5883 "PrintCLike.cpp"
   append(L"copy(this");
-                                                            #line 3566 "PrintCLike.cpp.template"
+                                                            #line 3669 "PrintCLike.cpp.template"
                                                                     if (isJavascript())
                                                                     {
-                                                            #line 5736 "PrintCLike.cpp"
+                                                            #line 5888 "PrintCLike.cpp"
   append(L"Thread");
-                                                            #line 3568 "PrintCLike.cpp.template"
+                                                            #line 3671 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 5740 "PrintCLike.cpp"
+                                                            #line 5892 "PrintCLike.cpp"
   append(L", ");
-                                                            #line 3569 "PrintCLike.cpp.template"
+                                                            #line 3672 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
-                                                            #line 5744 "PrintCLike.cpp"
+                                                            #line 5896 "PrintCLike.cpp"
   append(L"APPENDIX");
-                                                            #line 3570 "PrintCLike.cpp.template"
+                                                            #line 3673 "PrintCLike.cpp.template"
                                                                     print(leftbracket());
-                                                            #line 5748 "PrintCLike.cpp"
+                                                            #line 5900 "PrintCLike.cpp"
   append(L"argument");
-                                                            #line 3571 "PrintCLike.cpp.template"
+                                                            #line 3674 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
-                                                            #line 5752 "PrintCLike.cpp"
+                                                            #line 5904 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3572 "PrintCLike.cpp.template"
+                                                            #line 3675 "PrintCLike.cpp.template"
                                                                     if (! isScala()) print(L")");
                                                                     print(semicolon());
                                                                   }
-                                                            #line 5758 "PrintCLike.cpp"
+                                                            #line 5910 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3576 "PrintCLike.cpp.template"
+                                                            #line 3679 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 5763 "PrintCLike.cpp"
+                                                            #line 5915 "PrintCLike.cpp"
   append(L"action = ");
-                                                            #line 3577 "PrintCLike.cpp.template"
+                                                            #line 3680 "PrintCLike.cpp.template"
                                                                   print(staticPrefix());
                                                                   if (isGo())
                                                                   {
-                                                            #line 5769 "PrintCLike.cpp"
+                                                            #line 5921 "PrintCLike.cpp"
   append(L"appendix");
-                                                            #line 3580 "PrintCLike.cpp.template"
+                                                            #line 3683 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5775 "PrintCLike.cpp"
+                                                            #line 5927 "PrintCLike.cpp"
   append(L"APPENDIX");
-                                                            #line 3583 "PrintCLike.cpp.template"
+                                                            #line 3686 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(leftbracket());
-                                                            #line 5780 "PrintCLike.cpp"
+                                                            #line 5932 "PrintCLike.cpp"
   append(L"argument + 1");
-                                                            #line 3585 "PrintCLike.cpp.template"
+                                                            #line 3688 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
                                                                   print(semicolon());
-                                                            #line 5785 "PrintCLike.cpp"
+                                                            #line 5937 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 3588 "PrintCLike.cpp.template"
+                                                            #line 3691 "PrintCLike.cpp.template"
                                                                   if (isHaxe() || isTypescript() || isPython()) print(staticPrefix());
-                                                            #line 5790 "PrintCLike.cpp"
+                                                            #line 5942 "PrintCLike.cpp"
   append(L"PARSING");
-                                                            #line 3589 "PrintCLike.cpp.template"
+                                                            #line 3692 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
-                                                            #line 5795 "PrintCLike.cpp"
+                                                            #line 5947 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3592 "PrintCLike.cpp.template"
+                                                            #line 3695 "PrintCLike.cpp.template"
                                                                 if (isPython())
                                                                 {
-                                                            #line 5800 "PrintCLike.cpp"
+                                                            #line 5952 "PrintCLike.cpp"
   append(L"\n");
   append(L"else");
-                                                            #line 3595 "PrintCLike.cpp.template"
+                                                            #line 3698 "PrintCLike.cpp.template"
                                                                 }
                                                                 else if (isScala())
                                                                 {
-                                                            #line 5807 "PrintCLike.cpp"
+                                                            #line 5959 "PrintCLike.cpp"
   append(L"\n");
   append(L"case _");
-                                                            #line 3599 "PrintCLike.cpp.template"
+                                                            #line 3702 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5814 "PrintCLike.cpp"
+                                                            #line 5966 "PrintCLike.cpp"
   append(L"\n");
   append(L"default");
-                                                            #line 3603 "PrintCLike.cpp.template"
+                                                            #line 3706 "PrintCLike.cpp.template"
                                                                 }
                                                                 print(caseIntroducer());
-                                                            #line 5820 "PrintCLike.cpp"
+                                                            #line 5972 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 3605 "PrintCLike.cpp.template"
+                                                            #line 3708 "PrintCLike.cpp.template"
                                                                 print(inlineCommentIntroducer());
-                                                            #line 5824 "PrintCLike.cpp"
+                                                            #line 5976 "PrintCLike.cpp"
   append(L"ERROR");
-                                                            #line 3606 "PrintCLike.cpp.template"
+                                                            #line 3709 "PrintCLike.cpp.template"
                                                                 if (useGlr)
                                                                 {
                                                                   if (trace)
                                                                   {
                                                                     if (isCpp())
                                                                     {
-                                                            #line 5833 "PrintCLike.cpp"
+                                                            #line 5985 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, \"fail\\\"/>\\n\");");
-                                                            #line 3613 "PrintCLike.cpp.template"
+                                                            #line 3716 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 5840 "PrintCLike.cpp"
+                                                            #line 5992 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3617 "PrintCLike.cpp.template"
+                                                            #line 3720 "PrintCLike.cpp.template"
                                                                       print(writeTrace());
-                                                            #line 5845 "PrintCLike.cpp"
+                                                            #line 5997 "PrintCLike.cpp"
   append(L"\"fail\\\"/>");
-                                                            #line 3618 "PrintCLike.cpp.template"
+                                                            #line 3721 "PrintCLike.cpp.template"
                                                                       if (! isHaxe())
                                                                       {
-                                                            #line 5850 "PrintCLike.cpp"
+                                                            #line 6002 "PrintCLike.cpp"
   append(L"\\n\"");
-                                                            #line 3620 "PrintCLike.cpp.template"
+                                                            #line 3723 "PrintCLike.cpp.template"
                                                                         print(endWriteTrace());
                                                                         print(semicolon());
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 5858 "PrintCLike.cpp"
+                                                            #line 6010 "PrintCLike.cpp"
   append(L"\";\n");
   append(L"  trace(traceLine);");
-                                                            #line 3626 "PrintCLike.cpp.template"
+                                                            #line 3729 "PrintCLike.cpp.template"
                                                                       }
                                                                     }
                                                                   }
-                                                            #line 5865 "PrintCLike.cpp"
+                                                            #line 6017 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 3630 "PrintCLike.cpp.template"
+                                                            #line 3733 "PrintCLike.cpp.template"
                                                                   if (isHaxe() || isTypescript() || isPython()) print(staticPrefix());
-                                                            #line 5870 "PrintCLike.cpp"
+                                                            #line 6022 "PrintCLike.cpp"
   append(L"ERROR");
-                                                            #line 3631 "PrintCLike.cpp.template"
+                                                            #line 3734 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 5877 "PrintCLike.cpp"
+                                                            #line 6029 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3636 "PrintCLike.cpp.template"
+                                                            #line 3739 "PrintCLike.cpp.template"
                                                                   print(beginThrowStmt());
                                                                   print(thiz());
-                                                            #line 5883 "PrintCLike.cpp"
+                                                            #line 6035 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 3638 "PrintCLike.cpp.template"
+                                                            #line 3741 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 5887 "PrintCLike.cpp"
+                                                            #line 6039 "PrintCLike.cpp"
   append(L"e1, ");
-                                                            #line 3639 "PrintCLike.cpp.template"
+                                                            #line 3742 "PrintCLike.cpp.template"
                                                                   print(staticPrefix());
                                                                   if (isGo())
                                                                   {
-                                                            #line 5893 "PrintCLike.cpp"
+                                                            #line 6045 "PrintCLike.cpp"
   append(L"tokenset");
-                                                            #line 3642 "PrintCLike.cpp.template"
+                                                            #line 3745 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5899 "PrintCLike.cpp"
+                                                            #line 6051 "PrintCLike.cpp"
   append(L"TOKENSET");
-                                                            #line 3645 "PrintCLike.cpp.template"
+                                                            #line 3748 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(leftbracket());
-                                                            #line 5904 "PrintCLike.cpp"
+                                                            #line 6056 "PrintCLike.cpp"
   append(L"state");
-                                                            #line 3647 "PrintCLike.cpp.template"
+                                                            #line 3750 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
-                                                            #line 5908 "PrintCLike.cpp"
+                                                            #line 6060 "PrintCLike.cpp"
   append(L" + 1, ");
-                                                            #line 3648 "PrintCLike.cpp.template"
+                                                            #line 3751 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 5912 "PrintCLike.cpp"
+                                                            #line 6064 "PrintCLike.cpp"
   append(L"l1, -1");
-                                                            #line 3649 "PrintCLike.cpp.template"
+                                                            #line 3752 "PrintCLike.cpp.template"
                                                                   print(endThrowStmt());
                                                                   print(semicolon());
                                                                 }
                                                                 print(rightBrace());
-                                                            #line 5919 "PrintCLike.cpp"
+                                                            #line 6071 "PrintCLike.cpp"
   append(L"\n");
   append(L"\n");
   append(L"if ");
-                                                            #line 3655 "PrintCLike.cpp.template"
+                                                            #line 3758 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
-                                                            #line 5925 "PrintCLike.cpp"
+                                                            #line 6077 "PrintCLike.cpp"
   append(L"shift >= 0");
-                                                            #line 3656 "PrintCLike.cpp.template"
+                                                            #line 3759 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
                                                                 if (trace)
                                                                 {
                                                                   if (isCpp())
                                                                   {
-                                                            #line 5934 "PrintCLike.cpp"
+                                                            #line 6086 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, ");
-                                                            #line 3663 "PrintCLike.cpp.template"
+                                                            #line 3766 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 5941 "PrintCLike.cpp"
+                                                            #line 6093 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3667 "PrintCLike.cpp.template"
+                                                            #line 3770 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                   }
-                                                            #line 5947 "PrintCLike.cpp"
+                                                            #line 6099 "PrintCLike.cpp"
   append(L"\"shift\"");
-                                                            #line 3669 "PrintCLike.cpp.template"
+                                                            #line 3772 "PrintCLike.cpp.template"
                                                                   print(endWriteTrace());
                                                                   print(semicolon());
                                                                 }
-                                                            #line 5953 "PrintCLike.cpp"
+                                                            #line 6105 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 3673 "PrintCLike.cpp.template"
+                                                            #line 3776 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
-                                                            #line 5958 "PrintCLike.cpp"
+                                                            #line 6110 "PrintCLike.cpp"
   append(L"nonterminalId < 0");
-                                                            #line 3674 "PrintCLike.cpp.template"
+                                                            #line 3777 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 printIndented(1, leftBrace());
                                                                 if (resolvesAmbiguity)
                                                                 {
-                                                            #line 5965 "PrintCLike.cpp"
+                                                            #line 6117 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3679 "PrintCLike.cpp.template"
+                                                            #line 3782 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 5970 "PrintCLike.cpp"
+                                                            #line 6122 "PrintCLike.cpp"
   append(L"eventCount");
-                                                            #line 3680 "PrintCLike.cpp.template"
+                                                            #line 3783 "PrintCLike.cpp.template"
                                                                   print(incrementOp());
                                                                   print(semicolon());
                                                                 }
                                                                 if (tree)
                                                                 {
-                                                            #line 5978 "PrintCLike.cpp"
+                                                            #line 6130 "PrintCLike.cpp"
   append(L"\n");
   append(L"    if ");
-                                                            #line 3686 "PrintCLike.cpp.template"
+                                                            #line 3789 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   if (useGlr) print(thiz());
-                                                            #line 5984 "PrintCLike.cpp"
+                                                            #line 6136 "PrintCLike.cpp"
   append(L"eventHandler != ");
-                                                            #line 3688 "PrintCLike.cpp.template"
+                                                            #line 3791 "PrintCLike.cpp.template"
                                                                   print(nullPtr());
                                                                   if (shiftAmbiguity)
                                                                   {
@@ -5995,66 +6147,66 @@
                                                                   printIndented(2, leftBrace());
                                                                   if (useGlr)
                                                                   {
-                                                            #line 5999 "PrintCLike.cpp"
+                                                            #line 6151 "PrintCLike.cpp"
   append(L"\n");
   append(L"      if ");
-                                                            #line 3701 "PrintCLike.cpp.template"
+                                                            #line 3804 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
                                                                     if (isGo())
                                                                     {
-                                                            #line 6007 "PrintCLike.cpp"
+                                                            #line 6159 "PrintCLike.cpp"
   append(L"IsUnambiguous");
-                                                            #line 3705 "PrintCLike.cpp.template"
+                                                            #line 3808 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 6013 "PrintCLike.cpp"
+                                                            #line 6165 "PrintCLike.cpp"
   append(L"isUnambiguous");
-                                                            #line 3708 "PrintCLike.cpp.template"
+                                                            #line 3811 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (! isScala()) print(L"()");
                                                                     print(ifRightParen());
                                                                     printIndented(3, leftBrace());
                                                                     increaseIndent();
                                                                   }
-                                                            #line 6022 "PrintCLike.cpp"
+                                                            #line 6174 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 3715 "PrintCLike.cpp.template"
+                                                            #line 3818 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6027 "PrintCLike.cpp"
+                                                            #line 6179 "PrintCLike.cpp"
   append(L"eventHandler");
-                                                            #line 3716 "PrintCLike.cpp.template"
+                                                            #line 3819 "PrintCLike.cpp.template"
                                                                   if (shiftAmbiguity && isTypescript()) print(L"!");
                                                                   print(arrow());
                                                                   if (isGo())
                                                                   {
-                                                            #line 6034 "PrintCLike.cpp"
+                                                            #line 6186 "PrintCLike.cpp"
   append(L"T");
-                                                            #line 3720 "PrintCLike.cpp.template"
+                                                            #line 3823 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6040 "PrintCLike.cpp"
+                                                            #line 6192 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 3723 "PrintCLike.cpp.template"
+                                                            #line 3826 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 6044 "PrintCLike.cpp"
+                                                            #line 6196 "PrintCLike.cpp"
   append(L"erminal(");
-                                                            #line 3724 "PrintCLike.cpp.template"
+                                                            #line 3827 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6048 "PrintCLike.cpp"
+                                                            #line 6200 "PrintCLike.cpp"
   append(L"l1, ");
-                                                            #line 3725 "PrintCLike.cpp.template"
+                                                            #line 3828 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6052 "PrintCLike.cpp"
+                                                            #line 6204 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 3726 "PrintCLike.cpp.template"
+                                                            #line 3829 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6056 "PrintCLike.cpp"
+                                                            #line 6208 "PrintCLike.cpp"
   append(L"e1)");
-                                                            #line 3727 "PrintCLike.cpp.template"
+                                                            #line 3830 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (! useGlr)
                                                                   {
@@ -6065,83 +6217,83 @@
                                                                   else
                                                                   {
                                                                     decreaseIndent();
-                                                            #line 6069 "PrintCLike.cpp"
+                                                            #line 6221 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 3738 "PrintCLike.cpp.template"
+                                                            #line 3841 "PrintCLike.cpp.template"
                                                                     printIndented(3, elseWithBraces());
-                                                            #line 6074 "PrintCLike.cpp"
+                                                            #line 6226 "PrintCLike.cpp"
   append(L"\n");
   append(L"        ");
-                                                            #line 3740 "PrintCLike.cpp.template"
+                                                            #line 3843 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6079 "PrintCLike.cpp"
+                                                            #line 6231 "PrintCLike.cpp"
   append(L"deferredEvent = ");
-                                                            #line 3741 "PrintCLike.cpp.template"
+                                                            #line 3844 "PrintCLike.cpp.template"
                                                                     if (isGo())
                                                                     {
-                                                            #line 6084 "PrintCLike.cpp"
+                                                            #line 6236 "PrintCLike.cpp"
   append(L"&TerminalEvent{&AbstractDeferredEvent{");
-                                                            #line 3743 "PrintCLike.cpp.template"
+                                                            #line 3846 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
                                                                       if (! isPython())
                                                                       {
-                                                            #line 6092 "PrintCLike.cpp"
+                                                            #line 6244 "PrintCLike.cpp"
   append(L"new ");
-                                                            #line 3748 "PrintCLike.cpp.template"
+                                                            #line 3851 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (! isHaxe() && ! isTypescript()) print(staticPrefix());
                                                                       if (isJavascript() || isTypescript())
                                                                       {
-                                                            #line 6099 "PrintCLike.cpp"
+                                                            #line 6251 "PrintCLike.cpp"
   append(L"DeferredEvent");
-                                                            #line 3752 "PrintCLike.cpp.template"
+                                                            #line 3855 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 6105 "PrintCLike.cpp"
+                                                            #line 6257 "PrintCLike.cpp"
   append(L"TerminalEvent");
-                                                            #line 3755 "PrintCLike.cpp.template"
+                                                            #line 3858 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 6109 "PrintCLike.cpp"
+                                                            #line 6261 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 3756 "PrintCLike.cpp.template"
+                                                            #line 3859 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
-                                                            #line 6114 "PrintCLike.cpp"
+                                                            #line 6266 "PrintCLike.cpp"
   append(L"deferredEvent, ");
-                                                            #line 3758 "PrintCLike.cpp.template"
+                                                            #line 3861 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6118 "PrintCLike.cpp"
+                                                            #line 6270 "PrintCLike.cpp"
   append(L"l1, ");
-                                                            #line 3759 "PrintCLike.cpp.template"
+                                                            #line 3862 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6122 "PrintCLike.cpp"
+                                                            #line 6274 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 3760 "PrintCLike.cpp.template"
+                                                            #line 3863 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6126 "PrintCLike.cpp"
+                                                            #line 6278 "PrintCLike.cpp"
   append(L"e1");
-                                                            #line 3761 "PrintCLike.cpp.template"
+                                                            #line 3864 "PrintCLike.cpp.template"
                                                                     if (isTypescript())
                                                                     {
-                                                            #line 6131 "PrintCLike.cpp"
+                                                            #line 6283 "PrintCLike.cpp"
   append(L", -1");
-                                                            #line 3763 "PrintCLike.cpp.template"
+                                                            #line 3866 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (isGo())
                                                                     {
-                                                            #line 6137 "PrintCLike.cpp"
+                                                            #line 6289 "PrintCLike.cpp"
   append(L"}}");
-                                                            #line 3767 "PrintCLike.cpp.template"
+                                                            #line 3870 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 6143 "PrintCLike.cpp"
+                                                            #line 6295 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3771 "PrintCLike.cpp.template"
+                                                            #line 3874 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                     increaseIndent(3);
@@ -6150,115 +6302,115 @@
                                                                     print(rightBrace());
                                                                     decreaseIndent(2);
                                                                   }
-                                                            #line 6154 "PrintCLike.cpp"
+                                                            #line 6306 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3780 "PrintCLike.cpp.template"
+                                                            #line 3883 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6159 "PrintCLike.cpp"
+                                                            #line 6311 "PrintCLike.cpp"
   append(L"es = ");
-                                                            #line 3781 "PrintCLike.cpp.template"
+                                                            #line 3884 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6163 "PrintCLike.cpp"
+                                                            #line 6315 "PrintCLike.cpp"
   append(L"e1");
-                                                            #line 3782 "PrintCLike.cpp.template"
+                                                            #line 3885 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (useGlr)
                                                                 {
-                                                            #line 6170 "PrintCLike.cpp"
+                                                            #line 6322 "PrintCLike.cpp"
   append(L"\n");
   append(L"    pos = ");
-                                                            #line 3787 "PrintCLike.cpp.template"
+                                                            #line 3890 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6175 "PrintCLike.cpp"
+                                                            #line 6327 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 3788 "PrintCLike.cpp.template"
+                                                            #line 3891 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 6182 "PrintCLike.cpp"
+                                                            #line 6334 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3793 "PrintCLike.cpp.template"
+                                                            #line 3896 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6187 "PrintCLike.cpp"
+                                                            #line 6339 "PrintCLike.cpp"
   append(L"push(state, lookback");
-                                                            #line 3794 "PrintCLike.cpp.template"
+                                                            #line 3897 "PrintCLike.cpp.template"
                                                                   if (tree)
                                                                   {
-                                                            #line 6192 "PrintCLike.cpp"
+                                                            #line 6344 "PrintCLike.cpp"
   append(L", ");
-                                                            #line 3796 "PrintCLike.cpp.template"
+                                                            #line 3899 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6196 "PrintCLike.cpp"
+                                                            #line 6348 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 3797 "PrintCLike.cpp.template"
+                                                            #line 3900 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 6200 "PrintCLike.cpp"
+                                                            #line 6352 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3798 "PrintCLike.cpp.template"
+                                                            #line 3901 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
-                                                            #line 6205 "PrintCLike.cpp"
+                                                            #line 6357 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3801 "PrintCLike.cpp.template"
+                                                            #line 3904 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 6210 "PrintCLike.cpp"
+                                                            #line 6362 "PrintCLike.cpp"
   append(L"consume(");
-                                                            #line 3802 "PrintCLike.cpp.template"
+                                                            #line 3905 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 6214 "PrintCLike.cpp"
+                                                            #line 6366 "PrintCLike.cpp"
   append(L"l1)");
-                                                            #line 3803 "PrintCLike.cpp.template"
+                                                            #line 3906 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 6218 "PrintCLike.cpp"
+                                                            #line 6370 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3805 "PrintCLike.cpp.template"
+                                                            #line 3908 "PrintCLike.cpp.template"
                                                                 printIndented(1, elseWithBraces());
                                                                 if (useGlr)
                                                                 {
-                                                            #line 6225 "PrintCLike.cpp"
+                                                            #line 6377 "PrintCLike.cpp"
   append(L"\n");
   append(L"    pos = ");
-                                                            #line 3809 "PrintCLike.cpp.template"
+                                                            #line 3912 "PrintCLike.cpp.template"
                                                                   if (tree)
                                                                   {
                                                                     print(thiz());
-                                                            #line 6232 "PrintCLike.cpp"
+                                                            #line 6384 "PrintCLike.cpp"
   append(L"bs");
-                                                            #line 3812 "PrintCLike.cpp.template"
+                                                            #line 3915 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6238 "PrintCLike.cpp"
+                                                            #line 6390 "PrintCLike.cpp"
   append(L"0");
-                                                            #line 3815 "PrintCLike.cpp.template"
+                                                            #line 3918 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(semicolon());
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 6246 "PrintCLike.cpp"
+                                                            #line 6398 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3821 "PrintCLike.cpp.template"
+                                                            #line 3924 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6251 "PrintCLike.cpp"
+                                                            #line 6403 "PrintCLike.cpp"
   append(L"push(state, lookback");
-                                                            #line 3822 "PrintCLike.cpp.template"
+                                                            #line 3925 "PrintCLike.cpp.template"
                                                                   if (tree)
                                                                   {
-                                                            #line 6256 "PrintCLike.cpp"
+                                                            #line 6408 "PrintCLike.cpp"
   append(L", bs");
-                                                            #line 3824 "PrintCLike.cpp.template"
+                                                            #line 3927 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 6260 "PrintCLike.cpp"
+                                                            #line 6412 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3825 "PrintCLike.cpp.template"
+                                                            #line 3928 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 increaseIndent();
@@ -6266,263 +6418,263 @@
                                                                 decreaseIndent();
                                                                 if (! useGlr)
                                                                 {
-                                                            #line 6270 "PrintCLike.cpp"
+                                                            #line 6422 "PrintCLike.cpp"
   append(L"\n");
   append(L"  state = shift");
-                                                            #line 3833 "PrintCLike.cpp.template"
+                                                            #line 3936 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 print(rightBrace());
-                                                            #line 6277 "PrintCLike.cpp"
+                                                            #line 6429 "PrintCLike.cpp"
   append(L"\n");
   append(L"\n");
   append(L"if ");
-                                                            #line 3838 "PrintCLike.cpp.template"
+                                                            #line 3941 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
-                                                            #line 6283 "PrintCLike.cpp"
+                                                            #line 6435 "PrintCLike.cpp"
   append(L"reduce < 0");
-                                                            #line 3839 "PrintCLike.cpp.template"
+                                                            #line 3942 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
                                                                 if (trace)
                                                                 {
                                                                   if (isCpp())
                                                                   {
-                                                            #line 6292 "PrintCLike.cpp"
+                                                            #line 6444 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, ");
-                                                            #line 3846 "PrintCLike.cpp.template"
+                                                            #line 3949 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6299 "PrintCLike.cpp"
+                                                            #line 6451 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3850 "PrintCLike.cpp.template"
+                                                            #line 3953 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                   }
-                                                            #line 6305 "PrintCLike.cpp"
+                                                            #line 6457 "PrintCLike.cpp"
   append(L"\"\\\"/>");
-                                                            #line 3852 "PrintCLike.cpp.template"
+                                                            #line 3955 "PrintCLike.cpp.template"
                                                                   if (! isHaxe())
                                                                   {
-                                                            #line 6310 "PrintCLike.cpp"
+                                                            #line 6462 "PrintCLike.cpp"
   append(L"\\n\"");
-                                                            #line 3854 "PrintCLike.cpp.template"
+                                                            #line 3957 "PrintCLike.cpp.template"
                                                                     print(endWriteTrace());
                                                                     print(semicolon());
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6318 "PrintCLike.cpp"
+                                                            #line 6470 "PrintCLike.cpp"
   append(L"\";\n");
   append(L"  trace(traceLine);");
-                                                            #line 3860 "PrintCLike.cpp.template"
+                                                            #line 3963 "PrintCLike.cpp.template"
                                                                   }
                                                                 }
                                                                 if (useGlr)
                                                                 {
                                                                   printStackAllocation();
                                                                 }
-                                                            #line 6328 "PrintCLike.cpp"
+                                                            #line 6480 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3867 "PrintCLike.cpp.template"
+                                                            #line 3970 "PrintCLike.cpp.template"
                                                                 if (useGlr) print(thiz());
-                                                            #line 6333 "PrintCLike.cpp"
+                                                            #line 6485 "PrintCLike.cpp"
   append(L"action = ");
-                                                            #line 3868 "PrintCLike.cpp.template"
+                                                            #line 3971 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 6337 "PrintCLike.cpp"
+                                                            #line 6489 "PrintCLike.cpp"
   append(L"predict(");
-                                                            #line 3869 "PrintCLike.cpp.template"
+                                                            #line 3972 "PrintCLike.cpp.template"
                                                                 if (useGlr) print(thiz());
-                                                            #line 6341 "PrintCLike.cpp"
+                                                            #line 6493 "PrintCLike.cpp"
   append(L"state)");
-                                                            #line 3870 "PrintCLike.cpp.template"
+                                                            #line 3973 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (useGlr)
                                                                 {
                                                                   if (isCpp())
                                                                   {
-                                                            #line 6349 "PrintCLike.cpp"
+                                                            #line 6501 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 3876 "PrintCLike.cpp.template"
+                                                            #line 3979 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6357 "PrintCLike.cpp"
+                                                            #line 6509 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 3881 "PrintCLike.cpp.template"
+                                                            #line 3984 "PrintCLike.cpp.template"
                                                                     if (isHaxe() || isTypescript() || isPython()) print(staticPrefix());
-                                                            #line 6362 "PrintCLike.cpp"
+                                                            #line 6514 "PrintCLike.cpp"
   append(L"PARSING");
-                                                            #line 3882 "PrintCLike.cpp.template"
+                                                            #line 3985 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 6370 "PrintCLike.cpp"
+                                                            #line 6522 "PrintCLike.cpp"
   append(L"\n");
   append(L"  nonterminalId = -1");
-                                                            #line 3888 "PrintCLike.cpp.template"
+                                                            #line 3991 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
-                                                            #line 6376 "PrintCLike.cpp"
+                                                            #line 6528 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 3891 "PrintCLike.cpp.template"
+                                                            #line 3994 "PrintCLike.cpp.template"
                                                                 print(elseWithBraces());
                                                                 if (hasCustomCode)
                                                                 {
-                                                            #line 6382 "PrintCLike.cpp"
+                                                            #line 6534 "PrintCLike.cpp"
   append(L"\n");
   append(L"  nonterminalId = ");
-                                                            #line 3895 "PrintCLike.cpp.template"
+                                                            #line 3998 "PrintCLike.cpp.template"
                                                                   print(staticPrefix());
                                                                   if (isGo())
                                                                   {
-                                                            #line 6389 "PrintCLike.cpp"
+                                                            #line 6541 "PrintCLike.cpp"
   append(L"reduction");
-                                                            #line 3898 "PrintCLike.cpp.template"
+                                                            #line 4001 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6395 "PrintCLike.cpp"
+                                                            #line 6547 "PrintCLike.cpp"
   append(L"REDUCTION");
-                                                            #line 3901 "PrintCLike.cpp.template"
+                                                            #line 4004 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(leftbracket());
-                                                            #line 6400 "PrintCLike.cpp"
+                                                            #line 6552 "PrintCLike.cpp"
   append(L"reduce");
-                                                            #line 3903 "PrintCLike.cpp.template"
+                                                            #line 4006 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
                                                                   print(semicolon());
-                                                            #line 6405 "PrintCLike.cpp"
+                                                            #line 6557 "PrintCLike.cpp"
   append(L"\n");
   append(L"  reduce = ");
-                                                            #line 3906 "PrintCLike.cpp.template"
+                                                            #line 4009 "PrintCLike.cpp.template"
                                                                   print(staticPrefix());
                                                                   if (isGo())
                                                                   {
-                                                            #line 6412 "PrintCLike.cpp"
+                                                            #line 6564 "PrintCLike.cpp"
   append(L"reduction");
-                                                            #line 3909 "PrintCLike.cpp.template"
+                                                            #line 4012 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6418 "PrintCLike.cpp"
+                                                            #line 6570 "PrintCLike.cpp"
   append(L"REDUCTION");
-                                                            #line 3912 "PrintCLike.cpp.template"
+                                                            #line 4015 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(leftbracket());
-                                                            #line 6423 "PrintCLike.cpp"
+                                                            #line 6575 "PrintCLike.cpp"
   append(L"reduce + 1");
-                                                            #line 3914 "PrintCLike.cpp.template"
+                                                            #line 4017 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
                                                                   print(semicolon());
-                                                            #line 6428 "PrintCLike.cpp"
+                                                            #line 6580 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 3917 "PrintCLike.cpp.template"
+                                                            #line 4020 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 6433 "PrintCLike.cpp"
+                                                            #line 6585 "PrintCLike.cpp"
   append(L"reduce >= 0");
-                                                            #line 3918 "PrintCLike.cpp.template"
+                                                            #line 4021 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   increaseIndent();
                                                                   print(leftBrace());
                                                                   if (useGlr)
                                                                   {
-                                                            #line 6441 "PrintCLike.cpp"
+                                                            #line 6593 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 3924 "PrintCLike.cpp.template"
+                                                            #line 4027 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
                                                                     if (isGo())
                                                                     {
-                                                            #line 6449 "PrintCLike.cpp"
+                                                            #line 6601 "PrintCLike.cpp"
   append(L"IsUnambiguous");
-                                                            #line 3928 "PrintCLike.cpp.template"
+                                                            #line 4031 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 6455 "PrintCLike.cpp"
+                                                            #line 6607 "PrintCLike.cpp"
   append(L"isUnambiguous");
-                                                            #line 3931 "PrintCLike.cpp.template"
+                                                            #line 4034 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (! isScala()) print(L"()");
                                                                     print(ifRightParen());
                                                                     print(leftBrace());
-                                                            #line 6462 "PrintCLike.cpp"
+                                                            #line 6614 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3936 "PrintCLike.cpp.template"
+                                                            #line 4039 "PrintCLike.cpp.template"
                                                                     print(thiz());
                                                                     print(isGo() && useGlr ? L"E" : L"e");
-                                                            #line 6468 "PrintCLike.cpp"
+                                                            #line 6620 "PrintCLike.cpp"
   append(L"xecute(reduce)");
-                                                            #line 3938 "PrintCLike.cpp.template"
+                                                            #line 4041 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 6472 "PrintCLike.cpp"
+                                                            #line 6624 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3940 "PrintCLike.cpp.template"
+                                                            #line 4043 "PrintCLike.cpp.template"
                                                                     print(elseWithBraces());
-                                                            #line 6477 "PrintCLike.cpp"
+                                                            #line 6629 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 3942 "PrintCLike.cpp.template"
+                                                            #line 4045 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6482 "PrintCLike.cpp"
+                                                            #line 6634 "PrintCLike.cpp"
   append(L"deferredCode = ");
-                                                            #line 3943 "PrintCLike.cpp.template"
+                                                            #line 4046 "PrintCLike.cpp.template"
                                                                     if (isGo())
                                                                     {
-                                                            #line 6487 "PrintCLike.cpp"
+                                                            #line 6639 "PrintCLike.cpp"
   append(L"&DeferredCode{");
-                                                            #line 3945 "PrintCLike.cpp.template"
+                                                            #line 4048 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
                                                                       if (! isPython())
                                                                       {
-                                                            #line 6495 "PrintCLike.cpp"
+                                                            #line 6647 "PrintCLike.cpp"
   append(L"new ");
-                                                            #line 3950 "PrintCLike.cpp.template"
+                                                            #line 4053 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (! isHaxe() && ! isTypescript()) print(staticPrefix());
-                                                            #line 6500 "PrintCLike.cpp"
+                                                            #line 6652 "PrintCLike.cpp"
   append(L"DeferredCode(");
-                                                            #line 3952 "PrintCLike.cpp.template"
+                                                            #line 4055 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
-                                                            #line 6505 "PrintCLike.cpp"
+                                                            #line 6657 "PrintCLike.cpp"
   append(L"deferredCode, reduce, ");
-                                                            #line 3954 "PrintCLike.cpp.template"
+                                                            #line 4057 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6509 "PrintCLike.cpp"
+                                                            #line 6661 "PrintCLike.cpp"
   append(L"b0, ");
-                                                            #line 3955 "PrintCLike.cpp.template"
+                                                            #line 4058 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6513 "PrintCLike.cpp"
+                                                            #line 6665 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 3957 "PrintCLike.cpp.template"
+                                                            #line 4060 "PrintCLike.cpp.template"
                                                                     if (isGo())
                                                                     {
-                                                            #line 6518 "PrintCLike.cpp"
+                                                            #line 6670 "PrintCLike.cpp"
   append(L"}");
-                                                            #line 3960 "PrintCLike.cpp.template"
+                                                            #line 4063 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 6524 "PrintCLike.cpp"
+                                                            #line 6676 "PrintCLike.cpp"
   append(L")");
-                                                            #line 3964 "PrintCLike.cpp.template"
+                                                            #line 4067 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(semicolon());
                                                                     increaseIndent();
@@ -6531,15 +6683,15 @@
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6535 "PrintCLike.cpp"
+                                                            #line 6687 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3973 "PrintCLike.cpp.template"
+                                                            #line 4076 "PrintCLike.cpp.template"
                                                                     print(thiz());
                                                                     print(isGo() && useGlr ? L"E" : L"e");
-                                                            #line 6541 "PrintCLike.cpp"
+                                                            #line 6693 "PrintCLike.cpp"
   append(L"xecute(reduce)");
-                                                            #line 3975 "PrintCLike.cpp.template"
+                                                            #line 4078 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   print(rightBrace());
@@ -6547,55 +6699,55 @@
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 6551 "PrintCLike.cpp"
+                                                            #line 6703 "PrintCLike.cpp"
   append(L"\n");
   append(L"  nonterminalId = reduce");
-                                                            #line 3983 "PrintCLike.cpp.template"
+                                                            #line 4086 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (resolvesAmbiguity)
                                                                 {
-                                                            #line 6559 "PrintCLike.cpp"
+                                                            #line 6711 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 3988 "PrintCLike.cpp.template"
+                                                            #line 4091 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6564 "PrintCLike.cpp"
+                                                            #line 6716 "PrintCLike.cpp"
   append(L"eventCount");
-                                                            #line 3989 "PrintCLike.cpp.template"
+                                                            #line 4092 "PrintCLike.cpp.template"
                                                                   print(incrementOp());
                                                                   print(semicolon());
                                                                 }
                                                                 if (trace)
                                                                 {
-                                                            #line 6572 "PrintCLike.cpp"
+                                                            #line 6724 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 3995 "PrintCLike.cpp.template"
+                                                            #line 4098 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 6577 "PrintCLike.cpp"
+                                                            #line 6729 "PrintCLike.cpp"
   append(L"shift >= 0");
-                                                            #line 3996 "PrintCLike.cpp.template"
+                                                            #line 4099 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   printIndented(1, leftBrace());
                                                                   if (isCpp())
                                                                   {
-                                                            #line 6584 "PrintCLike.cpp"
+                                                            #line 6736 "PrintCLike.cpp"
   append(L"\n");
   append(L"    fprintf(stderr, ");
-                                                            #line 4001 "PrintCLike.cpp.template"
+                                                            #line 4104 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6591 "PrintCLike.cpp"
+                                                            #line 6743 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4005 "PrintCLike.cpp.template"
+                                                            #line 4108 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
                                                                   }
-                                                            #line 6597 "PrintCLike.cpp"
+                                                            #line 6749 "PrintCLike.cpp"
   append(L"\" \"");
-                                                            #line 4007 "PrintCLike.cpp.template"
+                                                            #line 4110 "PrintCLike.cpp.template"
                                                                   print(endWriteTrace());
                                                                   print(semicolon());
                                                                   increaseIndent();
@@ -6603,135 +6755,135 @@
                                                                   decreaseIndent();
                                                                   if (isCpp())
                                                                   {
-                                                            #line 6607 "PrintCLike.cpp"
+                                                            #line 6759 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, \"reduce\\\" nonterminal=\\\"%s\\\" count=\\\"%d\\\"/>\\n\", ");
-                                                            #line 4015 "PrintCLike.cpp.template"
+                                                            #line 4118 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 6613 "PrintCLike.cpp"
+                                                            #line 6765 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 4017 "PrintCLike.cpp.template"
+                                                            #line 4120 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 6617 "PrintCLike.cpp"
+                                                            #line 6769 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 4018 "PrintCLike.cpp.template"
+                                                            #line 4121 "PrintCLike.cpp.template"
                                                                     print(nonterminalTableName());
-                                                            #line 6621 "PrintCLike.cpp"
+                                                            #line 6773 "PrintCLike.cpp"
   append(L"[nonterminalId], 0).c_str()");
-                                                            #line 4019 "PrintCLike.cpp.template"
+                                                            #line 4122 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 6626 "PrintCLike.cpp"
+                                                            #line 6778 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 4021 "PrintCLike.cpp.template"
+                                                            #line 4124 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 6630 "PrintCLike.cpp"
+                                                            #line 6782 "PrintCLike.cpp"
   append(L", symbols);");
-                                                            #line 4022 "PrintCLike.cpp.template"
+                                                            #line 4125 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6636 "PrintCLike.cpp"
+                                                            #line 6788 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4026 "PrintCLike.cpp.template"
+                                                            #line 4129 "PrintCLike.cpp.template"
                                                                     print(writeTrace());
-                                                            #line 6641 "PrintCLike.cpp"
+                                                            #line 6793 "PrintCLike.cpp"
   append(L"\"reduce\\\" nonterminal=\\\"\" + ");
-                                                            #line 4027 "PrintCLike.cpp.template"
+                                                            #line 4130 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
-                                                            #line 6645 "PrintCLike.cpp"
+                                                            #line 6797 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 4028 "PrintCLike.cpp.template"
+                                                            #line 4131 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
                                                                     print(nonterminalTableName());
                                                                     print(leftbracket());
-                                                            #line 6651 "PrintCLike.cpp"
+                                                            #line 6803 "PrintCLike.cpp"
   append(L"nonterminalId");
-                                                            #line 4031 "PrintCLike.cpp.template"
+                                                            #line 4134 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
-                                                            #line 6655 "PrintCLike.cpp"
+                                                            #line 6807 "PrintCLike.cpp"
   append(L") + \"\\\" count=\\\"\" + ");
-                                                            #line 4033 "PrintCLike.cpp.template"
+                                                            #line 4136 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 6660 "PrintCLike.cpp"
+                                                            #line 6812 "PrintCLike.cpp"
   append(L"str(");
-                                                            #line 4036 "PrintCLike.cpp.template"
+                                                            #line 4139 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isGo())
                                                                     {
-                                                            #line 6666 "PrintCLike.cpp"
+                                                            #line 6818 "PrintCLike.cpp"
   append(L"strconv.Itoa(");
-                                                            #line 4040 "PrintCLike.cpp.template"
+                                                            #line 4143 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 6670 "PrintCLike.cpp"
+                                                            #line 6822 "PrintCLike.cpp"
   append(L"symbols");
-                                                            #line 4042 "PrintCLike.cpp.template"
+                                                            #line 4145 "PrintCLike.cpp.template"
                                                                     if (isGo() || isPython())
                                                                     {
-                                                            #line 6675 "PrintCLike.cpp"
+                                                            #line 6827 "PrintCLike.cpp"
   append(L")");
-                                                            #line 4045 "PrintCLike.cpp.template"
+                                                            #line 4148 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 6679 "PrintCLike.cpp"
+                                                            #line 6831 "PrintCLike.cpp"
   append(L" + \"\\\"/>");
-                                                            #line 4047 "PrintCLike.cpp.template"
+                                                            #line 4150 "PrintCLike.cpp.template"
                                                                     if (! isHaxe())
                                                                     {
-                                                            #line 6684 "PrintCLike.cpp"
+                                                            #line 6836 "PrintCLike.cpp"
   append(L"\\n\"");
-                                                            #line 4049 "PrintCLike.cpp.template"
+                                                            #line 4152 "PrintCLike.cpp.template"
                                                                       print(endWriteTrace());
                                                                       print(semicolon());
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 6692 "PrintCLike.cpp"
+                                                            #line 6844 "PrintCLike.cpp"
   append(L"\";\n");
   append(L"  trace(traceLine);");
-                                                            #line 4055 "PrintCLike.cpp.template"
+                                                            #line 4158 "PrintCLike.cpp.template"
                                                                     }
                                                                   }
                                                                 }
                                                                 if (tree)
                                                                 {
-                                                            #line 6701 "PrintCLike.cpp"
+                                                            #line 6853 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 4061 "PrintCLike.cpp.template"
+                                                            #line 4164 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   print(thiz());
-                                                            #line 6707 "PrintCLike.cpp"
+                                                            #line 6859 "PrintCLike.cpp"
   append(L"l1 == 0");
-                                                            #line 4063 "PrintCLike.cpp.template"
+                                                            #line 4166 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   printIndented(1, leftBrace());
-                                                            #line 6712 "PrintCLike.cpp"
+                                                            #line 6864 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4066 "PrintCLike.cpp.template"
+                                                            #line 4169 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6717 "PrintCLike.cpp"
+                                                            #line 6869 "PrintCLike.cpp"
   append(L"b1 = ");
-                                                            #line 4067 "PrintCLike.cpp.template"
+                                                            #line 4170 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6721 "PrintCLike.cpp"
+                                                            #line 6873 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 4068 "PrintCLike.cpp.template"
+                                                            #line 4171 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   increaseIndent();
                                                                   print(rightBrace());
                                                                   decreaseIndent();
-                                                            #line 6728 "PrintCLike.cpp"
+                                                            #line 6880 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 4073 "PrintCLike.cpp.template"
+                                                            #line 4176 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 6733 "PrintCLike.cpp"
+                                                            #line 6885 "PrintCLike.cpp"
   append(L"symbols > 0");
-                                                            #line 4074 "PrintCLike.cpp.template"
+                                                            #line 4177 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   printIndented(1, leftBrace());
                                                                   if (useGlr)
@@ -6740,182 +6892,182 @@
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6744 "PrintCLike.cpp"
+                                                            #line 6896 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4083 "PrintCLike.cpp.template"
+                                                            #line 4186 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6749 "PrintCLike.cpp"
+                                                            #line 6901 "PrintCLike.cpp"
   append(L"top -= symbols * 3");
-                                                            #line 4084 "PrintCLike.cpp.template"
+                                                            #line 4187 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 6753 "PrintCLike.cpp"
+                                                            #line 6905 "PrintCLike.cpp"
   append(L"\n");
   append(L"    state = ");
-                                                            #line 4086 "PrintCLike.cpp.template"
+                                                            #line 4189 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6758 "PrintCLike.cpp"
+                                                            #line 6910 "PrintCLike.cpp"
   append(L"iStack");
-                                                            #line 4087 "PrintCLike.cpp.template"
+                                                            #line 4190 "PrintCLike.cpp.template"
                                                                     print(leftbracket());
                                                                     print(thiz());
-                                                            #line 6763 "PrintCLike.cpp"
+                                                            #line 6915 "PrintCLike.cpp"
   append(L"top + 2");
-                                                            #line 4089 "PrintCLike.cpp.template"
+                                                            #line 4192 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
                                                                     print(semicolon());
-                                                            #line 6768 "PrintCLike.cpp"
+                                                            #line 6920 "PrintCLike.cpp"
   append(L"\n");
   append(L"    bs = ");
-                                                            #line 4092 "PrintCLike.cpp.template"
+                                                            #line 4195 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6773 "PrintCLike.cpp"
+                                                            #line 6925 "PrintCLike.cpp"
   append(L"iStack");
-                                                            #line 4093 "PrintCLike.cpp.template"
+                                                            #line 4196 "PrintCLike.cpp.template"
                                                                     print(leftbracket());
                                                                     print(thiz());
-                                                            #line 6778 "PrintCLike.cpp"
+                                                            #line 6930 "PrintCLike.cpp"
   append(L"top + 1");
-                                                            #line 4095 "PrintCLike.cpp.template"
+                                                            #line 4198 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
                                                                     print(semicolon());
                                                                   }
-                                                            #line 6784 "PrintCLike.cpp"
+                                                            #line 6936 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4099 "PrintCLike.cpp.template"
+                                                            #line 4202 "PrintCLike.cpp.template"
                                                                   printIndented(1, elseWithBraces());
-                                                            #line 6789 "PrintCLike.cpp"
+                                                            #line 6941 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4101 "PrintCLike.cpp.template"
+                                                            #line 4204 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6794 "PrintCLike.cpp"
+                                                            #line 6946 "PrintCLike.cpp"
   append(L"bs = ");
-                                                            #line 4102 "PrintCLike.cpp.template"
+                                                            #line 4205 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6798 "PrintCLike.cpp"
+                                                            #line 6950 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 4103 "PrintCLike.cpp.template"
+                                                            #line 4206 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 6802 "PrintCLike.cpp"
+                                                            #line 6954 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4105 "PrintCLike.cpp.template"
+                                                            #line 4208 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6807 "PrintCLike.cpp"
+                                                            #line 6959 "PrintCLike.cpp"
   append(L"es = ");
-                                                            #line 4106 "PrintCLike.cpp.template"
+                                                            #line 4209 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6811 "PrintCLike.cpp"
+                                                            #line 6963 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 4107 "PrintCLike.cpp.template"
+                                                            #line 4210 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   increaseIndent();
                                                                   print(rightBrace());
                                                                   decreaseIndent();
-                                                            #line 6818 "PrintCLike.cpp"
+                                                            #line 6970 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 4112 "PrintCLike.cpp.template"
+                                                            #line 4215 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 6823 "PrintCLike.cpp"
+                                                            #line 6975 "PrintCLike.cpp"
   append(L"nonterminalId == ");
-                                                            #line 4113 "PrintCLike.cpp.template"
+                                                            #line 4216 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6827 "PrintCLike.cpp"
+                                                            #line 6979 "PrintCLike.cpp"
   append(L"target ");
-                                                            #line 4114 "PrintCLike.cpp.template"
+                                                            #line 4217 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 6832 "PrintCLike.cpp"
+                                                            #line 6984 "PrintCLike.cpp"
   append(L"and");
-                                                            #line 4116 "PrintCLike.cpp.template"
+                                                            #line 4219 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6838 "PrintCLike.cpp"
+                                                            #line 6990 "PrintCLike.cpp"
   append(L"&&");
-                                                            #line 4119 "PrintCLike.cpp.template"
+                                                            #line 4222 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 6842 "PrintCLike.cpp"
+                                                            #line 6994 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 4120 "PrintCLike.cpp.template"
+                                                            #line 4223 "PrintCLike.cpp.template"
                                                                   if (useGlr)
                                                                   {
                                                                     print(thiz());
-                                                            #line 6848 "PrintCLike.cpp"
+                                                            #line 7000 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 4123 "PrintCLike.cpp.template"
+                                                            #line 4226 "PrintCLike.cpp.template"
                                                                     print(arrow());
-                                                            #line 6852 "PrintCLike.cpp"
+                                                            #line 7004 "PrintCLike.cpp"
   append(L"link == ");
-                                                            #line 4124 "PrintCLike.cpp.template"
+                                                            #line 4227 "PrintCLike.cpp.template"
                                                                     print(nullPtr());
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6859 "PrintCLike.cpp"
+                                                            #line 7011 "PrintCLike.cpp"
   append(L"t == ");
-                                                            #line 4128 "PrintCLike.cpp.template"
+                                                            #line 4231 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 6863 "PrintCLike.cpp"
+                                                            #line 7015 "PrintCLike.cpp"
   append(L"top");
-                                                            #line 4129 "PrintCLike.cpp.template"
+                                                            #line 4232 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(ifRightParen());
                                                                   printIndented(1, leftBrace());
-                                                            #line 6869 "PrintCLike.cpp"
+                                                            #line 7021 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4133 "PrintCLike.cpp.template"
+                                                            #line 4236 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6874 "PrintCLike.cpp"
+                                                            #line 7026 "PrintCLike.cpp"
   append(L"bs = ");
-                                                            #line 4134 "PrintCLike.cpp.template"
+                                                            #line 4237 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6878 "PrintCLike.cpp"
+                                                            #line 7030 "PrintCLike.cpp"
   append(L"bw");
-                                                            #line 4135 "PrintCLike.cpp.template"
+                                                            #line 4238 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 6882 "PrintCLike.cpp"
+                                                            #line 7034 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4137 "PrintCLike.cpp.template"
+                                                            #line 4240 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6887 "PrintCLike.cpp"
+                                                            #line 7039 "PrintCLike.cpp"
   append(L"es = ");
-                                                            #line 4138 "PrintCLike.cpp.template"
+                                                            #line 4241 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6891 "PrintCLike.cpp"
+                                                            #line 7043 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 4139 "PrintCLike.cpp.template"
+                                                            #line 4242 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 6895 "PrintCLike.cpp"
+                                                            #line 7047 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4141 "PrintCLike.cpp.template"
+                                                            #line 4244 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6900 "PrintCLike.cpp"
+                                                            #line 7052 "PrintCLike.cpp"
   append(L"bw = ");
-                                                            #line 4142 "PrintCLike.cpp.template"
+                                                            #line 4245 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 6904 "PrintCLike.cpp"
+                                                            #line 7056 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 4143 "PrintCLike.cpp.template"
+                                                            #line 4246 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   increaseIndent();
                                                                   print(rightBrace());
                                                                   decreaseIndent();
-                                                            #line 6911 "PrintCLike.cpp"
+                                                            #line 7063 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 4148 "PrintCLike.cpp.template"
+                                                            #line 4251 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   if (useGlr) print(thiz());
-                                                            #line 6917 "PrintCLike.cpp"
+                                                            #line 7069 "PrintCLike.cpp"
   append(L"eventHandler != ");
-                                                            #line 4150 "PrintCLike.cpp.template"
+                                                            #line 4253 "PrintCLike.cpp.template"
                                                                   print(nullPtr());
                                                                   if (shiftAmbiguity)
                                                                   {
@@ -6928,121 +7080,121 @@
                                                                   printIndented(1, leftBrace());
                                                                   if (useGlr)
                                                                   {
-                                                            #line 6932 "PrintCLike.cpp"
+                                                            #line 7084 "PrintCLike.cpp"
   append(L"\n");
   append(L"    if ");
-                                                            #line 4163 "PrintCLike.cpp.template"
+                                                            #line 4266 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
                                                                     if (isGo())
                                                                     {
-                                                            #line 6940 "PrintCLike.cpp"
+                                                            #line 7092 "PrintCLike.cpp"
   append(L"IsUnambiguous");
-                                                            #line 4167 "PrintCLike.cpp.template"
+                                                            #line 4270 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 6946 "PrintCLike.cpp"
+                                                            #line 7098 "PrintCLike.cpp"
   append(L"isUnambiguous");
-                                                            #line 4170 "PrintCLike.cpp.template"
+                                                            #line 4273 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (! isScala()) print(L"()");
                                                                     print(ifRightParen());
                                                                     printIndented(2, leftBrace());
                                                                     increaseIndent();
                                                                   }
-                                                            #line 6955 "PrintCLike.cpp"
+                                                            #line 7107 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4177 "PrintCLike.cpp.template"
+                                                            #line 4280 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6960 "PrintCLike.cpp"
+                                                            #line 7112 "PrintCLike.cpp"
   append(L"eventHandler");
-                                                            #line 4178 "PrintCLike.cpp.template"
+                                                            #line 4281 "PrintCLike.cpp.template"
                                                                   if (shiftAmbiguity && isTypescript()) print(L"!");
                                                                   print(arrow());
                                                                   if (isGo())
                                                                   {
-                                                            #line 6967 "PrintCLike.cpp"
+                                                            #line 7119 "PrintCLike.cpp"
   append(L"N");
-                                                            #line 4182 "PrintCLike.cpp.template"
+                                                            #line 4285 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 6973 "PrintCLike.cpp"
+                                                            #line 7125 "PrintCLike.cpp"
   append(L"n");
-                                                            #line 4185 "PrintCLike.cpp.template"
+                                                            #line 4288 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 6977 "PrintCLike.cpp"
+                                                            #line 7129 "PrintCLike.cpp"
   append(L"onterminal(nonterminalId, ");
-                                                            #line 4186 "PrintCLike.cpp.template"
+                                                            #line 4289 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6981 "PrintCLike.cpp"
+                                                            #line 7133 "PrintCLike.cpp"
   append(L"bs, ");
-                                                            #line 4187 "PrintCLike.cpp.template"
+                                                            #line 4290 "PrintCLike.cpp.template"
                                                                   if (useGlr) print(thiz());
-                                                            #line 6985 "PrintCLike.cpp"
+                                                            #line 7137 "PrintCLike.cpp"
   append(L"es, symbols)");
-                                                            #line 4188 "PrintCLike.cpp.template"
+                                                            #line 4291 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (useGlr)
                                                                   {
                                                                     decreaseIndent();
-                                                            #line 6992 "PrintCLike.cpp"
+                                                            #line 7144 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4193 "PrintCLike.cpp.template"
+                                                            #line 4296 "PrintCLike.cpp.template"
                                                                     printIndented(2, elseWithBraces());
-                                                            #line 6997 "PrintCLike.cpp"
+                                                            #line 7149 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 4195 "PrintCLike.cpp.template"
+                                                            #line 4298 "PrintCLike.cpp.template"
                                                                     if (useGlr) print(thiz());
-                                                            #line 7002 "PrintCLike.cpp"
+                                                            #line 7154 "PrintCLike.cpp"
   append(L"deferredEvent = ");
-                                                            #line 4196 "PrintCLike.cpp.template"
+                                                            #line 4299 "PrintCLike.cpp.template"
                                                                     if (isGo())
                                                                     {
-                                                            #line 7007 "PrintCLike.cpp"
+                                                            #line 7159 "PrintCLike.cpp"
   append(L"&NonterminalEvent{&AbstractDeferredEvent{this.deferredEvent, nonterminalId, this.bs, this.es}, symbols}");
-                                                            #line 4199 "PrintCLike.cpp.template"
+                                                            #line 4302 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
                                                                       if (! isPython())
                                                                       {
-                                                            #line 7015 "PrintCLike.cpp"
+                                                            #line 7167 "PrintCLike.cpp"
   append(L"new ");
-                                                            #line 4204 "PrintCLike.cpp.template"
+                                                            #line 4307 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (! isHaxe() && ! isTypescript()) print(staticPrefix());
                                                                       if (isJavascript() || isTypescript())
                                                                       {
-                                                            #line 7022 "PrintCLike.cpp"
+                                                            #line 7174 "PrintCLike.cpp"
   append(L"DeferredEvent");
-                                                            #line 4208 "PrintCLike.cpp.template"
+                                                            #line 4311 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 7028 "PrintCLike.cpp"
+                                                            #line 7180 "PrintCLike.cpp"
   append(L"NonterminalEvent");
-                                                            #line 4211 "PrintCLike.cpp.template"
+                                                            #line 4314 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 7032 "PrintCLike.cpp"
+                                                            #line 7184 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 4212 "PrintCLike.cpp.template"
+                                                            #line 4315 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 7036 "PrintCLike.cpp"
+                                                            #line 7188 "PrintCLike.cpp"
   append(L"deferredEvent, nonterminalId, ");
-                                                            #line 4213 "PrintCLike.cpp.template"
+                                                            #line 4316 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 7040 "PrintCLike.cpp"
+                                                            #line 7192 "PrintCLike.cpp"
   append(L"bs, ");
-                                                            #line 4214 "PrintCLike.cpp.template"
+                                                            #line 4317 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 7044 "PrintCLike.cpp"
+                                                            #line 7196 "PrintCLike.cpp"
   append(L"es, symbols)");
-                                                            #line 4216 "PrintCLike.cpp.template"
+                                                            #line 4319 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                     increaseIndent(2);
@@ -7055,14 +7207,14 @@
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 7059 "PrintCLike.cpp"
+                                                            #line 7211 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 4229 "PrintCLike.cpp.template"
+                                                            #line 4332 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 7064 "PrintCLike.cpp"
+                                                            #line 7216 "PrintCLike.cpp"
   append(L"symbols > 0");
-                                                            #line 4230 "PrintCLike.cpp.template"
+                                                            #line 4333 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   printIndented(1, leftBrace());
                                                                   if (useGlr)
@@ -7071,24 +7223,24 @@
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 7075 "PrintCLike.cpp"
+                                                            #line 7227 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4239 "PrintCLike.cpp.template"
+                                                            #line 4342 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7080 "PrintCLike.cpp"
+                                                            #line 7232 "PrintCLike.cpp"
   append(L"top -= symbols << 1;\n");
   append(L"    state = ");
-                                                            #line 4241 "PrintCLike.cpp.template"
+                                                            #line 4344 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7085 "PrintCLike.cpp"
+                                                            #line 7237 "PrintCLike.cpp"
   append(L"iStack");
-                                                            #line 4242 "PrintCLike.cpp.template"
+                                                            #line 4345 "PrintCLike.cpp.template"
                                                                     print(leftbracket());
                                                                     print(thiz());
-                                                            #line 7090 "PrintCLike.cpp"
+                                                            #line 7242 "PrintCLike.cpp"
   append(L"top + 1");
-                                                            #line 4244 "PrintCLike.cpp.template"
+                                                            #line 4347 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
                                                                     print(semicolon());
                                                                   }
@@ -7097,92 +7249,92 @@
                                                                   decreaseIndent();
                                                                   if (useGlr && tree)
                                                                   {
-                                                            #line 7101 "PrintCLike.cpp"
+                                                            #line 7253 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 4253 "PrintCLike.cpp.template"
+                                                            #line 4356 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
-                                                            #line 7106 "PrintCLike.cpp"
+                                                            #line 7258 "PrintCLike.cpp"
   append(L"nonterminalId == ");
-                                                            #line 4254 "PrintCLike.cpp.template"
+                                                            #line 4357 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7110 "PrintCLike.cpp"
+                                                            #line 7262 "PrintCLike.cpp"
   append(L"target ");
-                                                            #line 4255 "PrintCLike.cpp.template"
+                                                            #line 4358 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 7115 "PrintCLike.cpp"
+                                                            #line 7267 "PrintCLike.cpp"
   append(L"and");
-                                                            #line 4257 "PrintCLike.cpp.template"
+                                                            #line 4360 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 7121 "PrintCLike.cpp"
+                                                            #line 7273 "PrintCLike.cpp"
   append(L"&&");
-                                                            #line 4260 "PrintCLike.cpp.template"
+                                                            #line 4363 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 7125 "PrintCLike.cpp"
+                                                            #line 7277 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 4261 "PrintCLike.cpp.template"
+                                                            #line 4364 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7129 "PrintCLike.cpp"
+                                                            #line 7281 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 4262 "PrintCLike.cpp.template"
+                                                            #line 4365 "PrintCLike.cpp.template"
                                                                     print(arrow());
-                                                            #line 7133 "PrintCLike.cpp"
+                                                            #line 7285 "PrintCLike.cpp"
   append(L"link == ");
-                                                            #line 4263 "PrintCLike.cpp.template"
+                                                            #line 4366 "PrintCLike.cpp.template"
                                                                     print(nullPtr());
                                                                     print(ifRightParen());
                                                                     printIndented(1, leftBrace());
-                                                            #line 7139 "PrintCLike.cpp"
+                                                            #line 7291 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4267 "PrintCLike.cpp.template"
+                                                            #line 4370 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7144 "PrintCLike.cpp"
+                                                            #line 7296 "PrintCLike.cpp"
   append(L"bs = ");
-                                                            #line 4268 "PrintCLike.cpp.template"
+                                                            #line 4371 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7148 "PrintCLike.cpp"
+                                                            #line 7300 "PrintCLike.cpp"
   append(L"bw");
-                                                            #line 4269 "PrintCLike.cpp.template"
+                                                            #line 4372 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 7152 "PrintCLike.cpp"
+                                                            #line 7304 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 4271 "PrintCLike.cpp.template"
+                                                            #line 4374 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7157 "PrintCLike.cpp"
+                                                            #line 7309 "PrintCLike.cpp"
   append(L"bw = ");
-                                                            #line 4272 "PrintCLike.cpp.template"
+                                                            #line 4375 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7161 "PrintCLike.cpp"
+                                                            #line 7313 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 4273 "PrintCLike.cpp.template"
+                                                            #line 4376 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     increaseIndent();
                                                                     print(rightBrace());
                                                                     decreaseIndent();
                                                                   }
                                                                 }
-                                                            #line 7170 "PrintCLike.cpp"
+                                                            #line 7322 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4280 "PrintCLike.cpp.template"
+                                                            #line 4383 "PrintCLike.cpp.template"
                                                                 if (useGlr) print(thiz());
-                                                            #line 7175 "PrintCLike.cpp"
+                                                            #line 7327 "PrintCLike.cpp"
   append(L"action = ");
-                                                            #line 4281 "PrintCLike.cpp.template"
+                                                            #line 4384 "PrintCLike.cpp.template"
                                                                 print(staticPrefix());
                                                                 print(isGo() ? L"reduceAction" : L"goTo");
-                                                            #line 7180 "PrintCLike.cpp"
+                                                            #line 7332 "PrintCLike.cpp"
   append(L"(nonterminalId, ");
-                                                            #line 4283 "PrintCLike.cpp.template"
+                                                            #line 4386 "PrintCLike.cpp.template"
                                                                 if (useGlr) print(thiz());
-                                                            #line 7184 "PrintCLike.cpp"
+                                                            #line 7336 "PrintCLike.cpp"
   append(L"state)");
-                                                            #line 4284 "PrintCLike.cpp.template"
+                                                            #line 4387 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 decreaseIndent();
@@ -7192,69 +7344,69 @@
                                                                 {
                                                                   if (isScala())
                                                                   {
-                                                            #line 7196 "PrintCLike.cpp"
+                                                            #line 7348 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ERROR");
-                                                            #line 4294 "PrintCLike.cpp.template"
+                                                            #line 4397 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isCpp())
                                                                   {
-                                                            #line 7203 "PrintCLike.cpp"
+                                                            #line 7355 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return PARSING;");
-                                                            #line 4298 "PrintCLike.cpp.template"
+                                                            #line 4401 "PrintCLike.cpp.template"
                                                                   }
                                                                 }
                                                                 print(rightBrace());
                                                                 if (isJavascript() && useGlr)
                                                                 {
-                                                            #line 7212 "PrintCLike.cpp"
+                                                            #line 7364 "PrintCLike.cpp"
   append(L";");
-                                                            #line 4303 "PrintCLike.cpp.template"
+                                                            #line 4406 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 7216 "PrintCLike.cpp"
+                                                            #line 7368 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4305 "PrintCLike.cpp.template"
+                                                            #line 4408 "PrintCLike.cpp.template"
                                                                 if ((tree || hasCustomCode) && useGlr)
                                                                 {
                                                                   openMethod(boolType(), L"", L"isUnambiguous", L"", false, L"ParsingThread");
                                                                   print(leftBrace());
-                                                            #line 7223 "PrintCLike.cpp"
+                                                            #line 7375 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 4310 "PrintCLike.cpp.template"
+                                                            #line 4413 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 7229 "PrintCLike.cpp"
+                                                            #line 7381 "PrintCLike.cpp"
   append(L"len(self.threads) == 0");
-                                                            #line 4312 "PrintCLike.cpp.template"
+                                                            #line 4415 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
                                                                     print(thiz());
-                                                            #line 7236 "PrintCLike.cpp"
+                                                            #line 7388 "PrintCLike.cpp"
   append(L"threads");
-                                                            #line 4316 "PrintCLike.cpp.template"
+                                                            #line 4419 "PrintCLike.cpp.template"
                                                                     print(arrow());
                                                                     if (isCpp())
                                                                     {
-                                                            #line 7242 "PrintCLike.cpp"
+                                                            #line 7394 "PrintCLike.cpp"
   append(L"empty();");
-                                                            #line 4319 "PrintCLike.cpp.template"
+                                                            #line 4422 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 7248 "PrintCLike.cpp"
+                                                            #line 7400 "PrintCLike.cpp"
   append(L"isEmpty");
-                                                            #line 4322 "PrintCLike.cpp.template"
+                                                            #line 4425 "PrintCLike.cpp.template"
                                                                       if (! isScala()) print(L"()");
                                                                       print(semicolon());
                                                                     }
                                                                   }
                                                                   print(rightBrace());
-                                                            #line 7256 "PrintCLike.cpp"
+                                                            #line 7408 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4328 "PrintCLike.cpp.template"
+                                                            #line 4431 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (hasCustomCode)
                                                                 {
@@ -7262,17 +7414,17 @@
                                                                   {
                                                                     if (isJavascript())
                                                                     {
-                                                            #line 7266 "PrintCLike.cpp"
+                                                            #line 7418 "PrintCLike.cpp"
   append(L"\n");
   append(L"this.executeDeferredCode = function()\n");
-                                                            #line 4337 "PrintCLike.cpp.template"
+                                                            #line 4440 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isTypescript())
                                                                     {
-                                                            #line 7273 "PrintCLike.cpp"
+                                                            #line 7425 "PrintCLike.cpp"
   append(L"\n");
   append(L"executeDeferredCode()\n");
-                                                            #line 4342 "PrintCLike.cpp.template"
+                                                            #line 4445 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
@@ -7280,317 +7432,317 @@
                                                                     }
                                                                     print(leftBrace());
                                                                     increaseIndent();
-                                                            #line 7284 "PrintCLike.cpp"
+                                                            #line 7436 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 4350 "PrintCLike.cpp.template"
+                                                            #line 4453 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
-                                                            #line 7290 "PrintCLike.cpp"
+                                                            #line 7442 "PrintCLike.cpp"
   append(L"deferredCode != ");
-                                                            #line 4352 "PrintCLike.cpp.template"
+                                                            #line 4455 "PrintCLike.cpp.template"
                                                                     print(nullPtr());
                                                                     print(ifRightParen());
                                                                     print(leftBrace());
                                                                     increaseIndent();
-                                                            #line 7297 "PrintCLike.cpp"
+                                                            #line 7449 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4357 "PrintCLike.cpp.template"
+                                                            #line 4460 "PrintCLike.cpp.template"
                                                                     if (isJavascript() || isHaxe() || isScala() || isTypescript())
                                                                     {
-                                                            #line 7302 "PrintCLike.cpp"
+                                                            #line 7454 "PrintCLike.cpp"
   append(L"var ");
-                                                            #line 4359 "PrintCLike.cpp.template"
+                                                            #line 4462 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (! isGo() && ! isPython())
                                                                     {
-                                                            #line 7308 "PrintCLike.cpp"
+                                                            #line 7460 "PrintCLike.cpp"
   append(L"DeferredCode ");
-                                                            #line 4362 "PrintCLike.cpp.template"
+                                                            #line 4465 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (isCpp()) print(L"*");
-                                                            #line 7313 "PrintCLike.cpp"
-  append(L"predecessor");
-                                                            #line 4364 "PrintCLike.cpp.template"
-                                                                    print(assign());
-                                                                    print(thiz());
-                                                            #line 7318 "PrintCLike.cpp"
-  append(L"deferredCode");
-                                                            #line 4366 "PrintCLike.cpp.template"
-                                                                    print(arrow());
-                                                            #line 7322 "PrintCLike.cpp"
-  append(L"link");
-                                                            #line 4367 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                            #line 7326 "PrintCLike.cpp"
-  append(L"\n");
-                                                            #line 4369 "PrintCLike.cpp.template"
-                                                                    print(thiz());
-                                                            #line 7330 "PrintCLike.cpp"
-  append(L"deferredCode");
-                                                            #line 4370 "PrintCLike.cpp.template"
-                                                                    print(arrow());
-                                                            #line 7334 "PrintCLike.cpp"
-  append(L"link = ");
-                                                            #line 4371 "PrintCLike.cpp.template"
-                                                                    print(nullPtr());
-                                                                    print(semicolon());
-                                                                    if (isGo())
-                                                                    {
-                                                            #line 7341 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"for ");
-                                                            #line 4376 "PrintCLike.cpp.template"
-                                                                    }
-                                                                    else
-                                                                    {
-                                                            #line 7348 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"while ");
-                                                            #line 4380 "PrintCLike.cpp.template"
-                                                                    }
-                                                                    print(ifLeftParen());
-                                                            #line 7354 "PrintCLike.cpp"
-  append(L"predecessor != ");
-                                                            #line 4382 "PrintCLike.cpp.template"
-                                                                    print(nullPtr());
-                                                                    print(ifRightParen());
-                                                                    print(leftBrace());
-                                                            #line 7360 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  ");
-                                                            #line 4386 "PrintCLike.cpp.template"
-                                                                    if (isJavascript() || isHaxe() || isScala() || isTypescript())
-                                                                    {
-                                                            #line 7366 "PrintCLike.cpp"
-  append(L"var ");
-                                                            #line 4388 "PrintCLike.cpp.template"
-                                                                    }
-                                                                    else if (! isGo() && ! isPython())
-                                                                    {
-                                                            #line 7372 "PrintCLike.cpp"
-  append(L"DeferredCode ");
-                                                            #line 4391 "PrintCLike.cpp.template"
-                                                                    }
-                                                                    if (isCpp()) print(L"*");
-                                                            #line 7377 "PrintCLike.cpp"
-  append(L"nextCode");
-                                                            #line 4393 "PrintCLike.cpp.template"
-                                                                    print(assign());
-                                                            #line 7381 "PrintCLike.cpp"
-  append(L"predecessor");
-                                                            #line 4394 "PrintCLike.cpp.template"
-                                                                    print(arrow());
-                                                            #line 7385 "PrintCLike.cpp"
-  append(L"link");
-                                                            #line 4395 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                            #line 7389 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  predecessor");
-                                                            #line 4397 "PrintCLike.cpp.template"
-                                                                    print(arrow());
-                                                            #line 7394 "PrintCLike.cpp"
-  append(L"link = ");
-                                                            #line 4398 "PrintCLike.cpp.template"
-                                                                    print(thiz());
-                                                            #line 7398 "PrintCLike.cpp"
-  append(L"deferredCode");
-                                                            #line 4399 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                            #line 7402 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  ");
-                                                            #line 4401 "PrintCLike.cpp.template"
-                                                                    print(thiz());
-                                                            #line 7407 "PrintCLike.cpp"
-  append(L"deferredCode = predecessor");
-                                                            #line 4402 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                            #line 7411 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  predecessor = nextCode");
-                                                            #line 4404 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                                    print(rightBrace());
-                                                            #line 7417 "PrintCLike.cpp"
-  append(L"\n");
-                                                            #line 4407 "PrintCLike.cpp.template"
-                                                                    print(intVar());
-                                                            #line 7421 "PrintCLike.cpp"
-  append(L"b0t");
-                                                            #line 4408 "PrintCLike.cpp.template"
-                                                                    print(assign());
-                                                                    print(thiz());
-                                                            #line 7426 "PrintCLike.cpp"
-  append(L"b0");
-                                                            #line 4410 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                            #line 7430 "PrintCLike.cpp"
-  append(L"\n");
-                                                            #line 4412 "PrintCLike.cpp.template"
-                                                                    print(intVar());
-                                                            #line 7434 "PrintCLike.cpp"
-  append(L"e0t");
-                                                            #line 4413 "PrintCLike.cpp.template"
-                                                                    print(assign());
-                                                                    print(thiz());
-                                                            #line 7439 "PrintCLike.cpp"
-  append(L"e0");
-                                                            #line 4415 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
-                                                                    if (isGo())
-                                                                    {
-                                                            #line 7445 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"for ");
-                                                            #line 4419 "PrintCLike.cpp.template"
-                                                                    }
-                                                                    else
-                                                                    {
-                                                            #line 7452 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"while ");
-                                                            #line 4423 "PrintCLike.cpp.template"
-                                                                    }
-                                                                    print(ifLeftParen());
-                                                                    print(thiz());
-                                                            #line 7459 "PrintCLike.cpp"
-  append(L"deferredCode != ");
-                                                            #line 4426 "PrintCLike.cpp.template"
-                                                                    print(nullPtr());
-                                                                    print(ifRightParen());
-                                                                    print(leftBrace());
                                                             #line 7465 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  ");
-                                                            #line 4430 "PrintCLike.cpp.template"
+  append(L"predecessor");
+                                                            #line 4467 "PrintCLike.cpp.template"
+                                                                    print(assign());
                                                                     print(thiz());
                                                             #line 7470 "PrintCLike.cpp"
-  append(L"b0 = ");
-                                                            #line 4431 "PrintCLike.cpp.template"
-                                                                    print(thiz());
+  append(L"deferredCode");
+                                                            #line 4469 "PrintCLike.cpp.template"
+                                                                    print(arrow());
                                                             #line 7474 "PrintCLike.cpp"
-  append(L"deferredCode");
-                                                            #line 4432 "PrintCLike.cpp.template"
-                                                                    print(arrow());
+  append(L"link");
+                                                            #line 4470 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
                                                             #line 7478 "PrintCLike.cpp"
-  append(L"b0");
-                                                            #line 4433 "PrintCLike.cpp.template"
-                                                                    print(semicolon());
+  append(L"\n");
+                                                            #line 4472 "PrintCLike.cpp.template"
+                                                                    print(thiz());
                                                             #line 7482 "PrintCLike.cpp"
-  append(L"\n");
-  append(L"  ");
-                                                            #line 4435 "PrintCLike.cpp.template"
-                                                                    print(thiz());
-                                                            #line 7487 "PrintCLike.cpp"
-  append(L"e0 = ");
-                                                            #line 4436 "PrintCLike.cpp.template"
-                                                                    print(thiz());
-                                                            #line 7491 "PrintCLike.cpp"
   append(L"deferredCode");
-                                                            #line 4437 "PrintCLike.cpp.template"
+                                                            #line 4473 "PrintCLike.cpp.template"
                                                                     print(arrow());
-                                                            #line 7495 "PrintCLike.cpp"
-  append(L"e0");
-                                                            #line 4438 "PrintCLike.cpp.template"
+                                                            #line 7486 "PrintCLike.cpp"
+  append(L"link = ");
+                                                            #line 4474 "PrintCLike.cpp.template"
+                                                                    print(nullPtr());
                                                                     print(semicolon());
-                                                            #line 7499 "PrintCLike.cpp"
+                                                                    if (isGo())
+                                                                    {
+                                                            #line 7493 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"for ");
+                                                            #line 4479 "PrintCLike.cpp.template"
+                                                                    }
+                                                                    else
+                                                                    {
+                                                            #line 7500 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"while ");
+                                                            #line 4483 "PrintCLike.cpp.template"
+                                                                    }
+                                                                    print(ifLeftParen());
+                                                            #line 7506 "PrintCLike.cpp"
+  append(L"predecessor != ");
+                                                            #line 4485 "PrintCLike.cpp.template"
+                                                                    print(nullPtr());
+                                                                    print(ifRightParen());
+                                                                    print(leftBrace());
+                                                            #line 7512 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4440 "PrintCLike.cpp.template"
+                                                            #line 4489 "PrintCLike.cpp.template"
+                                                                    if (isJavascript() || isHaxe() || isScala() || isTypescript())
+                                                                    {
+                                                            #line 7518 "PrintCLike.cpp"
+  append(L"var ");
+                                                            #line 4491 "PrintCLike.cpp.template"
+                                                                    }
+                                                                    else if (! isGo() && ! isPython())
+                                                                    {
+                                                            #line 7524 "PrintCLike.cpp"
+  append(L"DeferredCode ");
+                                                            #line 4494 "PrintCLike.cpp.template"
+                                                                    }
+                                                                    if (isCpp()) print(L"*");
+                                                            #line 7529 "PrintCLike.cpp"
+  append(L"nextCode");
+                                                            #line 4496 "PrintCLike.cpp.template"
+                                                                    print(assign());
+                                                            #line 7533 "PrintCLike.cpp"
+  append(L"predecessor");
+                                                            #line 4497 "PrintCLike.cpp.template"
+                                                                    print(arrow());
+                                                            #line 7537 "PrintCLike.cpp"
+  append(L"link");
+                                                            #line 4498 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                            #line 7541 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  predecessor");
+                                                            #line 4500 "PrintCLike.cpp.template"
+                                                                    print(arrow());
+                                                            #line 7546 "PrintCLike.cpp"
+  append(L"link = ");
+                                                            #line 4501 "PrintCLike.cpp.template"
+                                                                    print(thiz());
+                                                            #line 7550 "PrintCLike.cpp"
+  append(L"deferredCode");
+                                                            #line 4502 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                            #line 7554 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  ");
+                                                            #line 4504 "PrintCLike.cpp.template"
+                                                                    print(thiz());
+                                                            #line 7559 "PrintCLike.cpp"
+  append(L"deferredCode = predecessor");
+                                                            #line 4505 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                            #line 7563 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  predecessor = nextCode");
+                                                            #line 4507 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                                    print(rightBrace());
+                                                            #line 7569 "PrintCLike.cpp"
+  append(L"\n");
+                                                            #line 4510 "PrintCLike.cpp.template"
+                                                                    print(intVar());
+                                                            #line 7573 "PrintCLike.cpp"
+  append(L"b0t");
+                                                            #line 4511 "PrintCLike.cpp.template"
+                                                                    print(assign());
+                                                                    print(thiz());
+                                                            #line 7578 "PrintCLike.cpp"
+  append(L"b0");
+                                                            #line 4513 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                            #line 7582 "PrintCLike.cpp"
+  append(L"\n");
+                                                            #line 4515 "PrintCLike.cpp.template"
+                                                                    print(intVar());
+                                                            #line 7586 "PrintCLike.cpp"
+  append(L"e0t");
+                                                            #line 4516 "PrintCLike.cpp.template"
+                                                                    print(assign());
+                                                                    print(thiz());
+                                                            #line 7591 "PrintCLike.cpp"
+  append(L"e0");
+                                                            #line 4518 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                                    if (isGo())
+                                                                    {
+                                                            #line 7597 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"for ");
+                                                            #line 4522 "PrintCLike.cpp.template"
+                                                                    }
+                                                                    else
+                                                                    {
+                                                            #line 7604 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"while ");
+                                                            #line 4526 "PrintCLike.cpp.template"
+                                                                    }
+                                                                    print(ifLeftParen());
+                                                                    print(thiz());
+                                                            #line 7611 "PrintCLike.cpp"
+  append(L"deferredCode != ");
+                                                            #line 4529 "PrintCLike.cpp.template"
+                                                                    print(nullPtr());
+                                                                    print(ifRightParen());
+                                                                    print(leftBrace());
+                                                            #line 7617 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  ");
+                                                            #line 4533 "PrintCLike.cpp.template"
+                                                                    print(thiz());
+                                                            #line 7622 "PrintCLike.cpp"
+  append(L"b0 = ");
+                                                            #line 4534 "PrintCLike.cpp.template"
+                                                                    print(thiz());
+                                                            #line 7626 "PrintCLike.cpp"
+  append(L"deferredCode");
+                                                            #line 4535 "PrintCLike.cpp.template"
+                                                                    print(arrow());
+                                                            #line 7630 "PrintCLike.cpp"
+  append(L"b0");
+                                                            #line 4536 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                            #line 7634 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  ");
+                                                            #line 4538 "PrintCLike.cpp.template"
+                                                                    print(thiz());
+                                                            #line 7639 "PrintCLike.cpp"
+  append(L"e0 = ");
+                                                            #line 4539 "PrintCLike.cpp.template"
+                                                                    print(thiz());
+                                                            #line 7643 "PrintCLike.cpp"
+  append(L"deferredCode");
+                                                            #line 4540 "PrintCLike.cpp.template"
+                                                                    print(arrow());
+                                                            #line 7647 "PrintCLike.cpp"
+  append(L"e0");
+                                                            #line 4541 "PrintCLike.cpp.template"
+                                                                    print(semicolon());
+                                                            #line 7651 "PrintCLike.cpp"
+  append(L"\n");
+  append(L"  ");
+                                                            #line 4543 "PrintCLike.cpp.template"
                                                                     print(thiz());
                                                                     print(isGo() ? L"E" : L"e");
-                                                            #line 7505 "PrintCLike.cpp"
+                                                            #line 7657 "PrintCLike.cpp"
   append(L"xecute(");
-                                                            #line 4442 "PrintCLike.cpp.template"
+                                                            #line 4545 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7509 "PrintCLike.cpp"
+                                                            #line 7661 "PrintCLike.cpp"
   append(L"deferredCode");
-                                                            #line 4443 "PrintCLike.cpp.template"
+                                                            #line 4546 "PrintCLike.cpp.template"
                                                                     print(arrow());
-                                                            #line 7513 "PrintCLike.cpp"
+                                                            #line 7665 "PrintCLike.cpp"
   append(L"codeId)");
-                                                            #line 4444 "PrintCLike.cpp.template"
+                                                            #line 4547 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     if (isCpp())
                                                                     {
-                                                            #line 7519 "PrintCLike.cpp"
+                                                            #line 7671 "PrintCLike.cpp"
   append(L"\n");
   append(L"  DeferredCode *next = deferredCode->link;\n");
   append(L"  delete deferredCode;\n");
   append(L"  deferredCode = next;");
-                                                            #line 4450 "PrintCLike.cpp.template"
+                                                            #line 4553 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 7528 "PrintCLike.cpp"
+                                                            #line 7680 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4454 "PrintCLike.cpp.template"
+                                                            #line 4557 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 7533 "PrintCLike.cpp"
+                                                            #line 7685 "PrintCLike.cpp"
   append(L"deferredCode = ");
-                                                            #line 4455 "PrintCLike.cpp.template"
+                                                            #line 4558 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 7537 "PrintCLike.cpp"
+                                                            #line 7689 "PrintCLike.cpp"
   append(L"deferredCode");
-                                                            #line 4456 "PrintCLike.cpp.template"
+                                                            #line 4559 "PrintCLike.cpp.template"
                                                                       print(arrow());
-                                                            #line 7541 "PrintCLike.cpp"
+                                                            #line 7693 "PrintCLike.cpp"
   append(L"link");
-                                                            #line 4457 "PrintCLike.cpp.template"
+                                                            #line 4560 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                     print(rightBrace());
-                                                            #line 7547 "PrintCLike.cpp"
+                                                            #line 7699 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4461 "PrintCLike.cpp.template"
+                                                            #line 4564 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7551 "PrintCLike.cpp"
+                                                            #line 7703 "PrintCLike.cpp"
   append(L"b0 = b0t");
-                                                            #line 4462 "PrintCLike.cpp.template"
+                                                            #line 4565 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 7555 "PrintCLike.cpp"
+                                                            #line 7707 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4464 "PrintCLike.cpp.template"
+                                                            #line 4567 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7559 "PrintCLike.cpp"
+                                                            #line 7711 "PrintCLike.cpp"
   append(L"e0 = e0t");
-                                                            #line 4465 "PrintCLike.cpp.template"
+                                                            #line 4568 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     decreaseIndent();
                                                                     print(rightBrace());
                                                                     decreaseIndent();
                                                                     print(rightBrace());
-                                                            #line 7567 "PrintCLike.cpp"
+                                                            #line 7719 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4471 "PrintCLike.cpp.template"
+                                                            #line 4574 "PrintCLike.cpp.template"
                                                                   }
                                                                   openMethod(voidType(), L"", L"execute", L"int reduce", false, useGlr ? L"ParsingThread" : className.c_str());
                                                                   print(leftBrace());
                                                                   increaseIndent();
                                                                   if (! isPython())
                                                                   {
-                                                            #line 7576 "PrintCLike.cpp"
+                                                            #line 7728 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4478 "PrintCLike.cpp.template"
+                                                            #line 4581 "PrintCLike.cpp.template"
                                                                     if (! isScala())
                                                                     {
-                                                            #line 7581 "PrintCLike.cpp"
+                                                            #line 7733 "PrintCLike.cpp"
   append(L"switch ");
-                                                            #line 4480 "PrintCLike.cpp.template"
+                                                            #line 4583 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(ifLeftParen());
-                                                            #line 7586 "PrintCLike.cpp"
+                                                            #line 7738 "PrintCLike.cpp"
   append(L"reduce");
-                                                            #line 4482 "PrintCLike.cpp.template"
+                                                            #line 4585 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
                                                                     if (isScala())
                                                                     {
-                                                            #line 7592 "PrintCLike.cpp"
+                                                            #line 7744 "PrintCLike.cpp"
   append(L" match");
-                                                            #line 4485 "PrintCLike.cpp.template"
+                                                            #line 4588 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(leftBrace());
                                                                   }
@@ -7600,24 +7752,24 @@
                                                                     ProcessingInstruction *p = grammar->distinctCodeAnnotations[contentId];
                                                                     if (! isPython())
                                                                     {
-                                                            #line 7604 "PrintCLike.cpp"
+                                                            #line 7756 "PrintCLike.cpp"
   append(L"\n");
   append(L"case ");
-                                                            #line 4495 "PrintCLike.cpp.template"
+                                                            #line 4598 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (contentId == 0)
                                                                     {
-                                                            #line 7611 "PrintCLike.cpp"
+                                                            #line 7763 "PrintCLike.cpp"
   append(L"\n");
   append(L"if reduce == ");
-                                                            #line 4499 "PrintCLike.cpp.template"
+                                                            #line 4602 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 7618 "PrintCLike.cpp"
+                                                            #line 7770 "PrintCLike.cpp"
   append(L"\n");
   append(L"elif reduce == ");
-                                                            #line 4503 "PrintCLike.cpp.template"
+                                                            #line 4606 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(format.toString<wchar_t>(contentId));
                                                                     print(caseIntroducer());
@@ -7627,44 +7779,44 @@
                                                                     print(rightBrace());
                                                                     if (! isScala() && ! isHaxe() && ! isGo() && ! isPython())
                                                                     {
-                                                            #line 7631 "PrintCLike.cpp"
+                                                            #line 7783 "PrintCLike.cpp"
   append(L"\n");
   append(L"break");
-                                                            #line 4513 "PrintCLike.cpp.template"
+                                                            #line 4616 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                     decreaseIndent();
                                                                   }
                                                                   if (isScala())
                                                                   {
-                                                            #line 7641 "PrintCLike.cpp"
+                                                            #line 7793 "PrintCLike.cpp"
   append(L"\n");
   append(L"case _");
-                                                            #line 4520 "PrintCLike.cpp.template"
+                                                            #line 4623 "PrintCLike.cpp.template"
                                                                     print(caseIntroducer());
                                                                   }
                                                                   else if (! isPython())
                                                                   {
-                                                            #line 7649 "PrintCLike.cpp"
+                                                            #line 7801 "PrintCLike.cpp"
   append(L"\n");
   append(L"default");
-                                                            #line 4525 "PrintCLike.cpp.template"
+                                                            #line 4628 "PrintCLike.cpp.template"
                                                                     print(caseIntroducer());
                                                                   }
                                                                   if (! isScala() && ! isHaxe() && ! isGo() && ! isPython())
                                                                   {
-                                                            #line 7657 "PrintCLike.cpp"
+                                                            #line 7809 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 4530 "PrintCLike.cpp.template"
+                                                            #line 4633 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   print(rightBrace());
                                                                   decreaseIndent();
                                                                   print(rightBrace());
-                                                            #line 7666 "PrintCLike.cpp"
+                                                            #line 7818 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4536 "PrintCLike.cpp.template"
+                                                            #line 4639 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (! isGo())
                                                                   decreaseIndent();
@@ -7688,15 +7840,15 @@
                                                                 openMethod(voidType(), L"", name.c_str(), L"int t", false, useGlr ? L"ParsingThread" : className.c_str());
                                                                 print(leftBrace());
                                                                 increaseIndent();
-                                                            #line 7692 "PrintCLike.cpp"
+                                                            #line 7844 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 4560 "PrintCLike.cpp.template"
+                                                            #line 4663 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
                                                                 print(thiz());
-                                                            #line 7698 "PrintCLike.cpp"
+                                                            #line 7850 "PrintCLike.cpp"
   append(L"l1 == t");
-                                                            #line 4562 "PrintCLike.cpp.template"
+                                                            #line 4665 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
                                                                 increaseIndent();
@@ -7704,104 +7856,104 @@
                                                                 {
                                                                   if (anyWhitespace && ! isLrParser)
                                                                   {
-                                                            #line 7708 "PrintCLike.cpp"
+                                                            #line 7860 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4570 "PrintCLike.cpp.template"
+                                                            #line 4673 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 7712 "PrintCLike.cpp"
+                                                            #line 7864 "PrintCLike.cpp"
   append(L"whitespace");
-                                                            #line 4571 "PrintCLike.cpp.template"
+                                                            #line 4674 "PrintCLike.cpp.template"
                                                                     print(isScala() ? L"" : L"()");
                                                                     print(semicolon());
                                                                   }
-                                                            #line 7718 "PrintCLike.cpp"
+                                                            #line 7870 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4575 "PrintCLike.cpp.template"
+                                                            #line 4678 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7722 "PrintCLike.cpp"
+                                                            #line 7874 "PrintCLike.cpp"
   append(L"eventHandler");
-                                                            #line 4576 "PrintCLike.cpp.template"
+                                                            #line 4679 "PrintCLike.cpp.template"
                                                                   if (shiftAmbiguity && isTypescript()) print(L"!");
                                                                   print(arrow());
                                                                   if (isGo())
                                                                   {
-                                                            #line 7729 "PrintCLike.cpp"
+                                                            #line 7881 "PrintCLike.cpp"
   append(L"T");
-                                                            #line 4580 "PrintCLike.cpp.template"
+                                                            #line 4683 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 7735 "PrintCLike.cpp"
+                                                            #line 7887 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 4583 "PrintCLike.cpp.template"
+                                                            #line 4686 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 7739 "PrintCLike.cpp"
+                                                            #line 7891 "PrintCLike.cpp"
   append(L"erminal(");
-                                                            #line 4584 "PrintCLike.cpp.template"
+                                                            #line 4687 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7743 "PrintCLike.cpp"
+                                                            #line 7895 "PrintCLike.cpp"
   append(L"l1, ");
-                                                            #line 4585 "PrintCLike.cpp.template"
+                                                            #line 4688 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7747 "PrintCLike.cpp"
+                                                            #line 7899 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 4586 "PrintCLike.cpp.template"
+                                                            #line 4689 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7751 "PrintCLike.cpp"
+                                                            #line 7903 "PrintCLike.cpp"
   append(L"e1)");
-                                                            #line 4587 "PrintCLike.cpp.template"
+                                                            #line 4690 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
-                                                            #line 7756 "PrintCLike.cpp"
+                                                            #line 7908 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4590 "PrintCLike.cpp.template"
+                                                            #line 4693 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 7760 "PrintCLike.cpp"
+                                                            #line 7912 "PrintCLike.cpp"
   append(L"b0 = ");
-                                                            #line 4591 "PrintCLike.cpp.template"
+                                                            #line 4694 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 7764 "PrintCLike.cpp"
+                                                            #line 7916 "PrintCLike.cpp"
   append(L"b1; ");
-                                                            #line 4592 "PrintCLike.cpp.template"
+                                                            #line 4695 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 7768 "PrintCLike.cpp"
+                                                            #line 7920 "PrintCLike.cpp"
   append(L"e0 = ");
-                                                            #line 4593 "PrintCLike.cpp.template"
+                                                            #line 4696 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 7772 "PrintCLike.cpp"
+                                                            #line 7924 "PrintCLike.cpp"
   append(L"e1;");
-                                                            #line 4594 "PrintCLike.cpp.template"
+                                                            #line 4697 "PrintCLike.cpp.template"
                                                                 for (size_t k = 1; k < grammar->k; ++k)
                                                                 {
-                                                            #line 7777 "PrintCLike.cpp"
+                                                            #line 7929 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 4596 "PrintCLike.cpp.template"
+                                                            #line 4699 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7781 "PrintCLike.cpp"
+                                                            #line 7933 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4597 "PrintCLike.cpp.template"
+                                                            #line 4700 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k));
-                                                            #line 7785 "PrintCLike.cpp"
+                                                            #line 7937 "PrintCLike.cpp"
   append(L" = ");
-                                                            #line 4598 "PrintCLike.cpp.template"
+                                                            #line 4701 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7789 "PrintCLike.cpp"
+                                                            #line 7941 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4599 "PrintCLike.cpp.template"
+                                                            #line 4702 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k + 1));
                                                                   print(isPython() ? L"\n" : L"; ");
-                                                            #line 7794 "PrintCLike.cpp"
+                                                            #line 7946 "PrintCLike.cpp"
   append(L"if ");
-                                                            #line 4601 "PrintCLike.cpp.template"
+                                                            #line 4704 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   print(thiz());
-                                                            #line 7799 "PrintCLike.cpp"
+                                                            #line 7951 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4603 "PrintCLike.cpp.template"
+                                                            #line 4706 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k));
-                                                            #line 7803 "PrintCLike.cpp"
+                                                            #line 7955 "PrintCLike.cpp"
   append(L" != 0");
-                                                            #line 4604 "PrintCLike.cpp.template"
+                                                            #line 4707 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   if (isPython())
                                                                   {
@@ -7809,70 +7961,70 @@
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 7813 "PrintCLike.cpp"
+                                                            #line 7965 "PrintCLike.cpp"
   append(L" {");
-                                                            #line 4611 "PrintCLike.cpp.template"
+                                                            #line 4714 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 7817 "PrintCLike.cpp"
+                                                            #line 7969 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4613 "PrintCLike.cpp.template"
+                                                            #line 4716 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7821 "PrintCLike.cpp"
+                                                            #line 7973 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 4614 "PrintCLike.cpp.template"
+                                                            #line 4717 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k));
-                                                            #line 7825 "PrintCLike.cpp"
+                                                            #line 7977 "PrintCLike.cpp"
   append(L" = ");
-                                                            #line 4615 "PrintCLike.cpp.template"
+                                                            #line 4718 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7829 "PrintCLike.cpp"
+                                                            #line 7981 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 4616 "PrintCLike.cpp.template"
+                                                            #line 4719 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k + 1));
-                                                            #line 7833 "PrintCLike.cpp"
+                                                            #line 7985 "PrintCLike.cpp"
   append(L"; ");
-                                                            #line 4617 "PrintCLike.cpp.template"
+                                                            #line 4720 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7837 "PrintCLike.cpp"
+                                                            #line 7989 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 4618 "PrintCLike.cpp.template"
+                                                            #line 4721 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k));
-                                                            #line 7841 "PrintCLike.cpp"
+                                                            #line 7993 "PrintCLike.cpp"
   append(L" = ");
-                                                            #line 4619 "PrintCLike.cpp.template"
+                                                            #line 4722 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 7845 "PrintCLike.cpp"
+                                                            #line 7997 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 4620 "PrintCLike.cpp.template"
+                                                            #line 4723 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(k + 1));
-                                                            #line 7849 "PrintCLike.cpp"
+                                                            #line 8001 "PrintCLike.cpp"
   append(L";");
-                                                            #line 4621 "PrintCLike.cpp.template"
+                                                            #line 4724 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 7853 "PrintCLike.cpp"
+                                                            #line 8005 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 4622 "PrintCLike.cpp.template"
+                                                            #line 4725 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 7857 "PrintCLike.cpp"
+                                                            #line 8009 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4623 "PrintCLike.cpp.template"
+                                                            #line 4726 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>(grammar->k));
-                                                            #line 7861 "PrintCLike.cpp"
+                                                            #line 8013 "PrintCLike.cpp"
   append(L" = 0");
-                                                            #line 4624 "PrintCLike.cpp.template"
+                                                            #line 4727 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (grammar->k > 1)
                                                                 {
-                                                            #line 7867 "PrintCLike.cpp"
+                                                            #line 8019 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 4627 "PrintCLike.cpp.template"
+                                                            #line 4730 "PrintCLike.cpp.template"
                                                                   for (size_t k = 1; k < grammar->k; ++k)
                                                                   {
                                                                     if (! isPython())
                                                                     {
-                                                            #line 7874 "PrintCLike.cpp"
+                                                            #line 8026 "PrintCLike.cpp"
   append(L"}");
-                                                            #line 4631 "PrintCLike.cpp.template"
+                                                            #line 4734 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
@@ -7885,52 +8037,52 @@
                                                                 {
                                                                   if (isCpp())
                                                                   {
-                                                            #line 7889 "PrintCLike.cpp"
+                                                            #line 8041 "PrintCLike.cpp"
   append(L"\n");
   append(L"  fprintf(stderr, \"  <parse terminal=\\\"%s\\\"%s%s%s/>\\n\", ");
-                                                            #line 4644 "PrintCLike.cpp.template"
+                                                            #line 4747 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 7895 "PrintCLike.cpp"
+                                                            #line 8047 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 4647 "PrintCLike.cpp.template"
+                                                            #line 4750 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 7899 "PrintCLike.cpp"
+                                                            #line 8051 "PrintCLike.cpp"
   append(L"xmlEscape(TOKEN[t], 0).c_str()");
-                                                            #line 4649 "PrintCLike.cpp.template"
+                                                            #line 4752 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 7904 "PrintCLike.cpp"
+                                                            #line 8056 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 4651 "PrintCLike.cpp.template"
+                                                            #line 4754 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 7908 "PrintCLike.cpp"
+                                                            #line 8060 "PrintCLike.cpp"
   append(L", (l1 == 0 ? \"\" : \" input=\\\"\"),  (l1 == 0 ? \"\" : ");
-                                                            #line 4653 "PrintCLike.cpp.template"
+                                                            #line 4756 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 7913 "PrintCLike.cpp"
+                                                            #line 8065 "PrintCLike.cpp"
   append(L"Utf8Encoder::encode(");
-                                                            #line 4656 "PrintCLike.cpp.template"
+                                                            #line 4759 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 7917 "PrintCLike.cpp"
+                                                            #line 8069 "PrintCLike.cpp"
   append(L"xmlEscape(lookaheadString().c_str(), 0).c_str()");
-                                                            #line 4658 "PrintCLike.cpp.template"
+                                                            #line 4761 "PrintCLike.cpp.template"
                                                                     if (stringIntroducer()[0])
                                                                     {
-                                                            #line 7922 "PrintCLike.cpp"
+                                                            #line 8074 "PrintCLike.cpp"
   append(L").c_str()");
-                                                            #line 4660 "PrintCLike.cpp.template"
+                                                            #line 4763 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 7926 "PrintCLike.cpp"
+                                                            #line 8078 "PrintCLike.cpp"
   append(L"), (l1 == 0 ? \"\" : \"\\\"\"));");
-                                                            #line 4662 "PrintCLike.cpp.template"
+                                                            #line 4765 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
                                                                     if (isGo())
                                                                     {
-                                                            #line 7934 "PrintCLike.cpp"
+                                                            #line 8086 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var inputAttr string\n");
   append(L"  if (this.l1 == 0) {\n");
@@ -7938,99 +8090,99 @@
   append(L"  } else {\n");
   append(L"    inputAttr = \" input=\\\"\" + xmlEscape(this.lookaheadString()) + \"\\\"\"\n");
   append(L"  }");
-                                                            #line 4673 "PrintCLike.cpp.template"
+                                                            #line 4776 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 7944 "PrintCLike.cpp"
+                                                            #line 8096 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4675 "PrintCLike.cpp.template"
+                                                            #line 4778 "PrintCLike.cpp.template"
                                                                     if (isHaxe())
                                                                     {
-                                                            #line 7950 "PrintCLike.cpp"
+                                                            #line 8102 "PrintCLike.cpp"
   append(L"trace(");
-                                                            #line 4677 "PrintCLike.cpp.template"
+                                                            #line 4780 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
                                                                       print(writeTrace());
                                                                     }
-                                                            #line 7958 "PrintCLike.cpp"
+                                                            #line 8110 "PrintCLike.cpp"
   append(L"\"  <parse terminal=\\\"\" + ");
-                                                            #line 4682 "PrintCLike.cpp.template"
+                                                            #line 4785 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
-                                                            #line 7962 "PrintCLike.cpp"
+                                                            #line 8114 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 4683 "PrintCLike.cpp.template"
+                                                            #line 4786 "PrintCLike.cpp.template"
                                                                     print(staticPrefix());
                                                                     print(tokenTableName());
                                                                     print(leftbracket());
-                                                            #line 7968 "PrintCLike.cpp"
+                                                            #line 8120 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 4686 "PrintCLike.cpp.template"
+                                                            #line 4789 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
-                                                            #line 7972 "PrintCLike.cpp"
+                                                            #line 8124 "PrintCLike.cpp"
   append(L") + \"\\\"\" + ");
-                                                            #line 4687 "PrintCLike.cpp.template"
+                                                            #line 4790 "PrintCLike.cpp.template"
                                                                     if (isGo())
                                                                     {
-                                                            #line 7977 "PrintCLike.cpp"
+                                                            #line 8129 "PrintCLike.cpp"
   append(L"inputAttr");
-                                                            #line 4689 "PrintCLike.cpp.template"
+                                                            #line 4792 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 7983 "PrintCLike.cpp"
+                                                            #line 8135 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 4692 "PrintCLike.cpp.template"
+                                                            #line 4795 "PrintCLike.cpp.template"
                                                                       if (isScala())
                                                                       {
-                                                            #line 7988 "PrintCLike.cpp"
+                                                            #line 8140 "PrintCLike.cpp"
   append(L"if (l1 == 0) \"\" else");
-                                                            #line 4694 "PrintCLike.cpp.template"
+                                                            #line 4797 "PrintCLike.cpp.template"
                                                                       }
                                                                       else if (isPython())
                                                                       {
-                                                            #line 7994 "PrintCLike.cpp"
+                                                            #line 8146 "PrintCLike.cpp"
   append(L"\"\" if self.l1 == 0 else");
-                                                            #line 4697 "PrintCLike.cpp.template"
+                                                            #line 4800 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
                                                                         print(thiz());
-                                                            #line 8001 "PrintCLike.cpp"
+                                                            #line 8153 "PrintCLike.cpp"
   append(L"l1 == 0 ? \"\" :");
-                                                            #line 4701 "PrintCLike.cpp.template"
+                                                            #line 4804 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 8005 "PrintCLike.cpp"
+                                                            #line 8157 "PrintCLike.cpp"
   append(L" \" input=\\\"\" + ");
-                                                            #line 4702 "PrintCLike.cpp.template"
+                                                            #line 4805 "PrintCLike.cpp.template"
                                                                       print(staticPrefix());
-                                                            #line 8009 "PrintCLike.cpp"
+                                                            #line 8161 "PrintCLike.cpp"
   append(L"xmlEscape(");
-                                                            #line 4703 "PrintCLike.cpp.template"
+                                                            #line 4806 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8013 "PrintCLike.cpp"
+                                                            #line 8165 "PrintCLike.cpp"
   append(L"lookaheadString");
-                                                            #line 4704 "PrintCLike.cpp.template"
+                                                            #line 4807 "PrintCLike.cpp.template"
                                                                       if (! isScala()) print(L"()");
-                                                            #line 8017 "PrintCLike.cpp"
+                                                            #line 8169 "PrintCLike.cpp"
   append(L") + \"\\\"\")");
-                                                            #line 4705 "PrintCLike.cpp.template"
+                                                            #line 4808 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 8021 "PrintCLike.cpp"
+                                                            #line 8173 "PrintCLike.cpp"
   append(L" + \"/>");
-                                                            #line 4706 "PrintCLike.cpp.template"
+                                                            #line 4809 "PrintCLike.cpp.template"
                                                                     if (isHaxe())
                                                                     {
-                                                            #line 8026 "PrintCLike.cpp"
+                                                            #line 8178 "PrintCLike.cpp"
   append(L"\")");
-                                                            #line 4708 "PrintCLike.cpp.template"
+                                                            #line 4811 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 8032 "PrintCLike.cpp"
+                                                            #line 8184 "PrintCLike.cpp"
   append(L"\\n\"");
-                                                            #line 4711 "PrintCLike.cpp.template"
+                                                            #line 4814 "PrintCLike.cpp.template"
                                                                       print(endWriteTrace());
                                                                     }
                                                                     print(semicolon());
@@ -8042,133 +8194,133 @@
                                                                   if (grammar->noThrow)
                                                                   {
                                                                     print(isGo() ? L" " : L"\n");
-                                                            #line 8046 "PrintCLike.cpp"
+                                                            #line 8198 "PrintCLike.cpp"
   append(L"el");
-                                                            #line 4722 "PrintCLike.cpp.template"
+                                                            #line 4825 "PrintCLike.cpp.template"
                                                                     if (! isPython())
                                                                     {
-                                                            #line 8051 "PrintCLike.cpp"
+                                                            #line 8203 "PrintCLike.cpp"
   append(L"se ");
-                                                            #line 4724 "PrintCLike.cpp.template"
+                                                            #line 4827 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 8055 "PrintCLike.cpp"
+                                                            #line 8207 "PrintCLike.cpp"
   append(L"if ");
-                                                            #line 4725 "PrintCLike.cpp.template"
+                                                            #line 4828 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 8061 "PrintCLike.cpp"
+                                                            #line 8213 "PrintCLike.cpp"
   append(L" < 0");
-                                                            #line 4728 "PrintCLike.cpp.template"
+                                                            #line 4831 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
                                                                     print(leftBrace());
-                                                            #line 8066 "PrintCLike.cpp"
+                                                            #line 8218 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4731 "PrintCLike.cpp.template"
+                                                            #line 4834 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8071 "PrintCLike.cpp"
+                                                            #line 8223 "PrintCLike.cpp"
   append(L"error(");
-                                                            #line 4732 "PrintCLike.cpp.template"
+                                                            #line 4835 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8075 "PrintCLike.cpp"
+                                                            #line 8227 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 4733 "PrintCLike.cpp.template"
+                                                            #line 4836 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8079 "PrintCLike.cpp"
+                                                            #line 8231 "PrintCLike.cpp"
   append(L"e1, -");
-                                                            #line 4734 "PrintCLike.cpp.template"
+                                                            #line 4837 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8083 "PrintCLike.cpp"
+                                                            #line 8235 "PrintCLike.cpp"
   append(L"l1, 0, 0)");
-                                                            #line 4735 "PrintCLike.cpp.template"
+                                                            #line 4838 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     if (i == 0)
                                                                     {
-                                                            #line 8089 "PrintCLike.cpp"
+                                                            #line 8241 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4739 "PrintCLike.cpp.template"
+                                                            #line 4842 "PrintCLike.cpp.template"
                                                                       print(beginThrowStmt());
                                                                       print(thiz());
-                                                            #line 8095 "PrintCLike.cpp"
+                                                            #line 8247 "PrintCLike.cpp"
   append(L"bx, ");
-                                                            #line 4741 "PrintCLike.cpp.template"
+                                                            #line 4844 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8099 "PrintCLike.cpp"
+                                                            #line 8251 "PrintCLike.cpp"
   append(L"ex, ");
-                                                            #line 4742 "PrintCLike.cpp.template"
+                                                            #line 4845 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8103 "PrintCLike.cpp"
+                                                            #line 8255 "PrintCLike.cpp"
   append(L"sx, ");
-                                                            #line 4743 "PrintCLike.cpp.template"
+                                                            #line 4846 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8107 "PrintCLike.cpp"
+                                                            #line 8259 "PrintCLike.cpp"
   append(L"lx, ");
-                                                            #line 4744 "PrintCLike.cpp.template"
+                                                            #line 4847 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8111 "PrintCLike.cpp"
+                                                            #line 8263 "PrintCLike.cpp"
   append(L"tx");
-                                                            #line 4745 "PrintCLike.cpp.template"
+                                                            #line 4848 "PrintCLike.cpp.template"
                                                                       print(endThrowStmt());
                                                                       print(semicolon());
                                                                     }
                                                                     print(rightBrace());
                                                                   }
                                                                   print(isGo() ? L" " : L"\n");
-                                                            #line 8120 "PrintCLike.cpp"
+                                                            #line 8272 "PrintCLike.cpp"
   append(L"else");
-                                                            #line 4751 "PrintCLike.cpp.template"
+                                                            #line 4854 "PrintCLike.cpp.template"
                                                                   if (isPython()) print(L":");
                                                                   print(leftBrace());
-                                                            #line 8125 "PrintCLike.cpp"
+                                                            #line 8277 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4754 "PrintCLike.cpp.template"
+                                                            #line 4857 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8130 "PrintCLike.cpp"
+                                                            #line 8282 "PrintCLike.cpp"
   append(L"error(");
-                                                            #line 4755 "PrintCLike.cpp.template"
+                                                            #line 4858 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8134 "PrintCLike.cpp"
+                                                            #line 8286 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 4756 "PrintCLike.cpp.template"
+                                                            #line 4859 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8138 "PrintCLike.cpp"
+                                                            #line 8290 "PrintCLike.cpp"
   append(L"e1, 0, ");
-                                                            #line 4757 "PrintCLike.cpp.template"
+                                                            #line 4860 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8142 "PrintCLike.cpp"
+                                                            #line 8294 "PrintCLike.cpp"
   append(L"l1, t)");
-                                                            #line 4758 "PrintCLike.cpp.template"
+                                                            #line 4861 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (i == 0 && grammar->noThrow)
                                                                   {
-                                                            #line 8148 "PrintCLike.cpp"
+                                                            #line 8300 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4762 "PrintCLike.cpp.template"
+                                                            #line 4865 "PrintCLike.cpp.template"
                                                                     print(beginThrowStmt());
                                                                     print(thiz());
-                                                            #line 8154 "PrintCLike.cpp"
+                                                            #line 8306 "PrintCLike.cpp"
   append(L"bx, ");
-                                                            #line 4764 "PrintCLike.cpp.template"
+                                                            #line 4867 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8158 "PrintCLike.cpp"
+                                                            #line 8310 "PrintCLike.cpp"
   append(L"ex, ");
-                                                            #line 4765 "PrintCLike.cpp.template"
+                                                            #line 4868 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8162 "PrintCLike.cpp"
+                                                            #line 8314 "PrintCLike.cpp"
   append(L"sx, ");
-                                                            #line 4766 "PrintCLike.cpp.template"
+                                                            #line 4869 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8166 "PrintCLike.cpp"
+                                                            #line 8318 "PrintCLike.cpp"
   append(L"lx, ");
-                                                            #line 4767 "PrintCLike.cpp.template"
+                                                            #line 4870 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8170 "PrintCLike.cpp"
+                                                            #line 8322 "PrintCLike.cpp"
   append(L"tx");
-                                                            #line 4768 "PrintCLike.cpp.template"
+                                                            #line 4871 "PrintCLike.cpp.template"
                                                                     print(endThrowStmt());
                                                                     print(semicolon());
                                                                   }
@@ -8177,39 +8329,39 @@
                                                                 else
                                                                 {
                                                                   print(isGo() ? L" " : L"\n");
-                                                            #line 8181 "PrintCLike.cpp"
+                                                            #line 8333 "PrintCLike.cpp"
   append(L"else");
-                                                            #line 4776 "PrintCLike.cpp.template"
+                                                            #line 4879 "PrintCLike.cpp.template"
                                                                   if (isPython()) print(L":");
                                                                   print(leftBrace());
-                                                            #line 8186 "PrintCLike.cpp"
+                                                            #line 8338 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4779 "PrintCLike.cpp.template"
+                                                            #line 4882 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8191 "PrintCLike.cpp"
+                                                            #line 8343 "PrintCLike.cpp"
   append(L"error(");
-                                                            #line 4780 "PrintCLike.cpp.template"
+                                                            #line 4883 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8195 "PrintCLike.cpp"
+                                                            #line 8347 "PrintCLike.cpp"
   append(L"b1, ");
-                                                            #line 4781 "PrintCLike.cpp.template"
+                                                            #line 4884 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8199 "PrintCLike.cpp"
+                                                            #line 8351 "PrintCLike.cpp"
   append(L"e1, 0, ");
-                                                            #line 4782 "PrintCLike.cpp.template"
+                                                            #line 4885 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8203 "PrintCLike.cpp"
+                                                            #line 8355 "PrintCLike.cpp"
   append(L"l1, t)");
-                                                            #line 4783 "PrintCLike.cpp.template"
+                                                            #line 4886 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   print(rightBrace());
                                                                 }
                                                                 decreaseIndent();
                                                                 print(rightBrace());
-                                                            #line 8211 "PrintCLike.cpp"
+                                                            #line 8363 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 4789 "PrintCLike.cpp.template"
+                                                            #line 4892 "PrintCLike.cpp.template"
                                                                 if (! isGo())
                                                                   decreaseIndent();
                                                               }
@@ -8226,280 +8378,280 @@
                                                                   {
                                                                     if (isJavascript())
                                                                     {
-                                                            #line 8230 "PrintCLike.cpp"
+                                                            #line 8382 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var thread = new ParsingThread().copy(thisThread, 0);\n");
   append(L"  thread.setL1(code);\n");
   append(L"  thread.setB1(begin);\n");
   append(L"  thread.setE1(end);");
-                                                            #line 4809 "PrintCLike.cpp.template"
+                                                            #line 4912 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isGo())
                                                                     {
-                                                            #line 8240 "PrintCLike.cpp"
+                                                            #line 8392 "PrintCLike.cpp"
   append(L"\n");
   append(L"  thread := new(ParsingThread).copy(this, 0)\n");
   append(L"  thread.l1 = code\n");
   append(L"  thread.b1 = this.begin\n");
   append(L"  thread.e1 = this.end");
-                                                            #line 4816 "PrintCLike.cpp.template"
+                                                            #line 4919 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 8250 "PrintCLike.cpp"
+                                                            #line 8402 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4820 "PrintCLike.cpp.template"
+                                                            #line 4923 "PrintCLike.cpp.template"
                                                                       if (isHaxe() || isScala() || isTypescript())
                                                                       {
-                                                            #line 8256 "PrintCLike.cpp"
+                                                            #line 8408 "PrintCLike.cpp"
   append(L"var ");
-                                                            #line 4822 "PrintCLike.cpp.template"
+                                                            #line 4925 "PrintCLike.cpp.template"
                                                                       }
                                                                       else if (! isPython())
                                                                       {
-                                                            #line 8262 "PrintCLike.cpp"
+                                                            #line 8414 "PrintCLike.cpp"
   append(L"ParsingThread ");
-                                                            #line 4825 "PrintCLike.cpp.template"
+                                                            #line 4928 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (isCpp()) print(L"*");
-                                                            #line 8267 "PrintCLike.cpp"
+                                                            #line 8419 "PrintCLike.cpp"
   append(L"thread = ");
-                                                            #line 4827 "PrintCLike.cpp.template"
+                                                            #line 4930 "PrintCLike.cpp.template"
                                                                       if (isCpp()) print(L"(");
                                                                       if (! isPython())
                                                                       {
-                                                            #line 8273 "PrintCLike.cpp"
+                                                            #line 8425 "PrintCLike.cpp"
   append(L"new ");
-                                                            #line 4830 "PrintCLike.cpp.template"
+                                                            #line 4933 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (isScala() || isPython())
                                                                       {
                                                                         print(className.c_str());
-                                                            #line 8280 "PrintCLike.cpp"
+                                                            #line 8432 "PrintCLike.cpp"
   append(L".");
-                                                            #line 4834 "PrintCLike.cpp.template"
+                                                            #line 4937 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 8284 "PrintCLike.cpp"
+                                                            #line 8436 "PrintCLike.cpp"
   append(L"ParsingThread()");
-                                                            #line 4835 "PrintCLike.cpp.template"
+                                                            #line 4938 "PrintCLike.cpp.template"
                                                                       if (isCpp()) print(L")");
                                                                       print(arrow());
-                                                            #line 8289 "PrintCLike.cpp"
+                                                            #line 8441 "PrintCLike.cpp"
   append(L"copy(");
-                                                            #line 4837 "PrintCLike.cpp.template"
+                                                            #line 4940 "PrintCLike.cpp.template"
                                                                       if (isPython())
                                                                       {
-                                                            #line 8294 "PrintCLike.cpp"
+                                                            #line 8446 "PrintCLike.cpp"
   append(L"self");
-                                                            #line 4839 "PrintCLike.cpp.template"
+                                                            #line 4942 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 8300 "PrintCLike.cpp"
+                                                            #line 8452 "PrintCLike.cpp"
   append(L"this");
-                                                            #line 4842 "PrintCLike.cpp.template"
+                                                            #line 4945 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 8304 "PrintCLike.cpp"
+                                                            #line 8456 "PrintCLike.cpp"
   append(L", 0)");
-                                                            #line 4843 "PrintCLike.cpp.template"
+                                                            #line 4946 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                       if (isCpp())
                                                                       {
-                                                            #line 8310 "PrintCLike.cpp"
+                                                            #line 8462 "PrintCLike.cpp"
   append(L"\n");
   append(L"  thread->stack->unshare();\n");
   append(L"  thread->stack = 0;");
-                                                            #line 4848 "PrintCLike.cpp.template"
+                                                            #line 4951 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 8316 "PrintCLike.cpp"
+                                                            #line 8468 "PrintCLike.cpp"
   append(L"\n");
   append(L"  thread");
-                                                            #line 4850 "PrintCLike.cpp.template"
+                                                            #line 4953 "PrintCLike.cpp.template"
                                                                       print(arrow());
-                                                            #line 8321 "PrintCLike.cpp"
+                                                            #line 8473 "PrintCLike.cpp"
   append(L"l1 = code");
-                                                            #line 4851 "PrintCLike.cpp.template"
+                                                            #line 4954 "PrintCLike.cpp.template"
                                                                       print(semicolon());
-                                                            #line 8325 "PrintCLike.cpp"
+                                                            #line 8477 "PrintCLike.cpp"
   append(L"\n");
   append(L"  thread");
-                                                            #line 4853 "PrintCLike.cpp.template"
+                                                            #line 4956 "PrintCLike.cpp.template"
                                                                       print(arrow());
-                                                            #line 8330 "PrintCLike.cpp"
+                                                            #line 8482 "PrintCLike.cpp"
   append(L"b1 = ");
-                                                            #line 4854 "PrintCLike.cpp.template"
+                                                            #line 4957 "PrintCLike.cpp.template"
                                                                       if (useGlr) print(thiz());
-                                                            #line 8334 "PrintCLike.cpp"
+                                                            #line 8486 "PrintCLike.cpp"
   append(L"begin");
-                                                            #line 4855 "PrintCLike.cpp.template"
+                                                            #line 4958 "PrintCLike.cpp.template"
                                                                       print(semicolon());
-                                                            #line 8338 "PrintCLike.cpp"
+                                                            #line 8490 "PrintCLike.cpp"
   append(L"\n");
   append(L"  thread");
-                                                            #line 4857 "PrintCLike.cpp.template"
+                                                            #line 4960 "PrintCLike.cpp.template"
                                                                       print(arrow());
-                                                            #line 8343 "PrintCLike.cpp"
+                                                            #line 8495 "PrintCLike.cpp"
   append(L"e1 = ");
-                                                            #line 4858 "PrintCLike.cpp.template"
+                                                            #line 4961 "PrintCLike.cpp.template"
                                                                       if (useGlr) print(thiz());
-                                                            #line 8347 "PrintCLike.cpp"
+                                                            #line 8499 "PrintCLike.cpp"
   append(L"end");
-                                                            #line 4859 "PrintCLike.cpp.template"
+                                                            #line 4962 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 8355 "PrintCLike.cpp"
+                                                            #line 8507 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4865 "PrintCLike.cpp.template"
+                                                            #line 4968 "PrintCLike.cpp.template"
                                                                     print(intVal());
-                                                            #line 8360 "PrintCLike.cpp"
+                                                            #line 8512 "PrintCLike.cpp"
   append(L"b0W");
-                                                            #line 4866 "PrintCLike.cpp.template"
+                                                            #line 4969 "PrintCLike.cpp.template"
                                                                     print(assign());
                                                                     print(thiz());
-                                                            #line 8365 "PrintCLike.cpp"
+                                                            #line 8517 "PrintCLike.cpp"
   append(L"b0; ");
-                                                            #line 4868 "PrintCLike.cpp.template"
+                                                            #line 4971 "PrintCLike.cpp.template"
                                                                     print(intVal());
-                                                            #line 8369 "PrintCLike.cpp"
+                                                            #line 8521 "PrintCLike.cpp"
   append(L"e0W");
-                                                            #line 4869 "PrintCLike.cpp.template"
+                                                            #line 4972 "PrintCLike.cpp.template"
                                                                     print(assign());
                                                                     print(thiz());
-                                                            #line 8374 "PrintCLike.cpp"
+                                                            #line 8526 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 4872 "PrintCLike.cpp.template"
+                                                            #line 4975 "PrintCLike.cpp.template"
                                                                     for (size_t k = 1; k < grammar->k; ++k)
                                                                     {
-                                                            #line 8379 "PrintCLike.cpp"
+                                                            #line 8531 "PrintCLike.cpp"
   append(L"; ");
-                                                            #line 4874 "PrintCLike.cpp.template"
+                                                            #line 4977 "PrintCLike.cpp.template"
                                                                       print(intVal());
-                                                            #line 8383 "PrintCLike.cpp"
+                                                            #line 8535 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4875 "PrintCLike.cpp.template"
+                                                            #line 4978 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8387 "PrintCLike.cpp"
+                                                            #line 8539 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 4876 "PrintCLike.cpp.template"
+                                                            #line 4979 "PrintCLike.cpp.template"
                                                                       print(assign());
                                                                       print(thiz());
-                                                            #line 8392 "PrintCLike.cpp"
+                                                            #line 8544 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4878 "PrintCLike.cpp.template"
+                                                            #line 4981 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
                                                                       print(semicolon());
-                                                            #line 8397 "PrintCLike.cpp"
+                                                            #line 8549 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4881 "PrintCLike.cpp.template"
+                                                            #line 4984 "PrintCLike.cpp.template"
                                                                       print(intVal());
-                                                            #line 8402 "PrintCLike.cpp"
+                                                            #line 8554 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 4882 "PrintCLike.cpp.template"
+                                                            #line 4985 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8406 "PrintCLike.cpp"
+                                                            #line 8558 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 4883 "PrintCLike.cpp.template"
+                                                            #line 4986 "PrintCLike.cpp.template"
                                                                       print(assign());
                                                                       print(thiz());
-                                                            #line 8411 "PrintCLike.cpp"
+                                                            #line 8563 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 4885 "PrintCLike.cpp.template"
+                                                            #line 4988 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8415 "PrintCLike.cpp"
+                                                            #line 8567 "PrintCLike.cpp"
   append(L"; ");
-                                                            #line 4886 "PrintCLike.cpp.template"
+                                                            #line 4989 "PrintCLike.cpp.template"
                                                                       print(intVal());
-                                                            #line 8419 "PrintCLike.cpp"
+                                                            #line 8571 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 4887 "PrintCLike.cpp.template"
+                                                            #line 4990 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8423 "PrintCLike.cpp"
+                                                            #line 8575 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 4888 "PrintCLike.cpp.template"
+                                                            #line 4991 "PrintCLike.cpp.template"
                                                                       print(assign());
                                                                       print(thiz());
-                                                            #line 8428 "PrintCLike.cpp"
+                                                            #line 8580 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 4890 "PrintCLike.cpp.template"
+                                                            #line 4993 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
                                                                     }
                                                                     print(semicolon());
-                                                            #line 8434 "PrintCLike.cpp"
+                                                            #line 8586 "PrintCLike.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 4895 "PrintCLike.cpp.template"
+                                                            #line 4998 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8440 "PrintCLike.cpp"
+                                                            #line 8592 "PrintCLike.cpp"
   append(L"l1 = code; ");
-                                                            #line 4896 "PrintCLike.cpp.template"
+                                                            #line 4999 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8444 "PrintCLike.cpp"
+                                                            #line 8596 "PrintCLike.cpp"
   append(L"b1 = ");
-                                                            #line 4897 "PrintCLike.cpp.template"
+                                                            #line 5000 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8448 "PrintCLike.cpp"
+                                                            #line 8600 "PrintCLike.cpp"
   append(L"begin; ");
-                                                            #line 4898 "PrintCLike.cpp.template"
+                                                            #line 5001 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8452 "PrintCLike.cpp"
+                                                            #line 8604 "PrintCLike.cpp"
   append(L"e1 = ");
-                                                            #line 4899 "PrintCLike.cpp.template"
+                                                            #line 5002 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8456 "PrintCLike.cpp"
+                                                            #line 8608 "PrintCLike.cpp"
   append(L"end");
-                                                            #line 4900 "PrintCLike.cpp.template"
+                                                            #line 5003 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     for (size_t k = 2; k <= grammar->k; ++k)
                                                                     {
-                                                            #line 8462 "PrintCLike.cpp"
+                                                            #line 8614 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4904 "PrintCLike.cpp.template"
+                                                            #line 5007 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8467 "PrintCLike.cpp"
+                                                            #line 8619 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4905 "PrintCLike.cpp.template"
+                                                            #line 5008 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8471 "PrintCLike.cpp"
+                                                            #line 8623 "PrintCLike.cpp"
   append(L" = 0");
-                                                            #line 4906 "PrintCLike.cpp.template"
+                                                            #line 5009 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                   }
                                                                   if (isLrParser)
                                                                   {
-                                                            #line 8479 "PrintCLike.cpp"
+                                                            #line 8631 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4912 "PrintCLike.cpp.template"
+                                                            #line 5015 "PrintCLike.cpp.template"
                                                                     if (useGlr)
                                                                     {
                                                                       if (! isCpp())
                                                                       {
-                                                            #line 8487 "PrintCLike.cpp"
+                                                            #line 8639 "PrintCLike.cpp"
   append(L"thread = ");
-                                                            #line 4916 "PrintCLike.cpp.template"
+                                                            #line 5019 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (isJava())
                                                                       {
                                                                         print(className.c_str());
-                                                            #line 8494 "PrintCLike.cpp"
+                                                            #line 8646 "PrintCLike.cpp"
   append(L".this.");
-                                                            #line 4920 "PrintCLike.cpp.template"
+                                                            #line 5023 "PrintCLike.cpp.template"
                                                                       }
                                                                       else if (isCSharp() || isCpp() || isHaxe() || isScala() || isTypescript() || isGo() || isPython())
                                                                       {
                                                                         print(thiz());
-                                                            #line 8501 "PrintCLike.cpp"
+                                                            #line 8653 "PrintCLike.cpp"
   append(L"parser");
-                                                            #line 4924 "PrintCLike.cpp.template"
+                                                            #line 5027 "PrintCLike.cpp.template"
                                                                         print(arrow());
                                                                       }
                                                                     }
@@ -8507,39 +8659,39 @@
                                                                     {
                                                                       print(thiz());
                                                                     }
-                                                            #line 8511 "PrintCLike.cpp"
+                                                            #line 8663 "PrintCLike.cpp"
   append(L"parse(-1, ");
-                                                            #line 4931 "PrintCLike.cpp.template"
+                                                            #line 5034 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->whitespace->getStateId()));
                                                                     if (tree)
                                                                     {
-                                                            #line 8517 "PrintCLike.cpp"
+                                                            #line 8669 "PrintCLike.cpp"
   append(L", ");
-                                                            #line 4934 "PrintCLike.cpp.template"
+                                                            #line 5037 "PrintCLike.cpp.template"
                                                                       print(nullPtr());
                                                                     }
                                                                     if (useGlr)
                                                                     {
-                                                            #line 8524 "PrintCLike.cpp"
+                                                            #line 8676 "PrintCLike.cpp"
   append(L", thread");
-                                                            #line 4938 "PrintCLike.cpp.template"
+                                                            #line 5041 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 8528 "PrintCLike.cpp"
+                                                            #line 8680 "PrintCLike.cpp"
   append(L")");
-                                                            #line 4939 "PrintCLike.cpp.template"
+                                                            #line 5042 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 8535 "PrintCLike.cpp"
+                                                            #line 8687 "PrintCLike.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 4945 "PrintCLike.cpp.template"
+                                                            #line 5048 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8541 "PrintCLike.cpp"
+                                                            #line 8693 "PrintCLike.cpp"
   append(L"try_");
-                                                            #line 4946 "PrintCLike.cpp.template"
+                                                            #line 5049 "PrintCLike.cpp.template"
                                                                     print(Format::acceptableName<WString>(grammar->whitespace->name).c_str());
                                                                     if (! isScala()) print(L"()");
                                                                     print(semicolon());
@@ -8548,93 +8700,93 @@
                                                                   {
                                                                     if (isJavascript())
                                                                     {
-                                                            #line 8552 "PrintCLike.cpp"
+                                                            #line 8704 "PrintCLike.cpp"
   append(L"\n");
   append(L"  end = thread.getEnd();");
-                                                            #line 4955 "PrintCLike.cpp.template"
+                                                            #line 5058 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isCpp())
                                                                     {
-                                                            #line 8559 "PrintCLike.cpp"
+                                                            #line 8711 "PrintCLike.cpp"
   append(L"\n");
   append(L"  end = thread->end;\n");
   append(L"  delete thread;");
-                                                            #line 4960 "PrintCLike.cpp.template"
+                                                            #line 5063 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 8567 "PrintCLike.cpp"
+                                                            #line 8719 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4964 "PrintCLike.cpp.template"
+                                                            #line 5067 "PrintCLike.cpp.template"
                                                                       if (useGlr) print(thiz());
-                                                            #line 8572 "PrintCLike.cpp"
+                                                            #line 8724 "PrintCLike.cpp"
   append(L"end = thread");
-                                                            #line 4965 "PrintCLike.cpp.template"
+                                                            #line 5068 "PrintCLike.cpp.template"
                                                                       print(arrow());
-                                                            #line 8576 "PrintCLike.cpp"
+                                                            #line 8728 "PrintCLike.cpp"
   append(L"end");
-                                                            #line 4966 "PrintCLike.cpp.template"
+                                                            #line 5069 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 8584 "PrintCLike.cpp"
+                                                            #line 8736 "PrintCLike.cpp"
   append(L"\n");
   append(L"\n");
   append(L"  ");
-                                                            #line 4973 "PrintCLike.cpp.template"
+                                                            #line 5076 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8590 "PrintCLike.cpp"
+                                                            #line 8742 "PrintCLike.cpp"
   append(L"b0 = b0W; ");
-                                                            #line 4974 "PrintCLike.cpp.template"
+                                                            #line 5077 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8594 "PrintCLike.cpp"
+                                                            #line 8746 "PrintCLike.cpp"
   append(L"e0 = e0W");
-                                                            #line 4975 "PrintCLike.cpp.template"
+                                                            #line 5078 "PrintCLike.cpp.template"
                                                                     for (size_t k = 1; k < grammar->k; ++k)
                                                                     {
-                                                            #line 8599 "PrintCLike.cpp"
+                                                            #line 8751 "PrintCLike.cpp"
   append(L"; ");
-                                                            #line 4977 "PrintCLike.cpp.template"
+                                                            #line 5080 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8603 "PrintCLike.cpp"
+                                                            #line 8755 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4978 "PrintCLike.cpp.template"
+                                                            #line 5081 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8607 "PrintCLike.cpp"
+                                                            #line 8759 "PrintCLike.cpp"
   append(L" = l");
-                                                            #line 4979 "PrintCLike.cpp.template"
+                                                            #line 5082 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8611 "PrintCLike.cpp"
+                                                            #line 8763 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 4980 "PrintCLike.cpp.template"
+                                                            #line 5083 "PrintCLike.cpp.template"
                                                                       if (isPython())
                                                                       {
-                                                            #line 8616 "PrintCLike.cpp"
+                                                            #line 8768 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4983 "PrintCLike.cpp.template"
+                                                            #line 5086 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 8623 "PrintCLike.cpp"
+                                                            #line 8775 "PrintCLike.cpp"
   append(L"; ");
-                                                            #line 4986 "PrintCLike.cpp.template"
+                                                            #line 5089 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 8627 "PrintCLike.cpp"
+                                                            #line 8779 "PrintCLike.cpp"
   append(L"if ");
-                                                            #line 4987 "PrintCLike.cpp.template"
+                                                            #line 5090 "PrintCLike.cpp.template"
                                                                       print(ifLeftParen());
                                                                       print(thiz());
-                                                            #line 8632 "PrintCLike.cpp"
+                                                            #line 8784 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 4989 "PrintCLike.cpp.template"
+                                                            #line 5092 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8636 "PrintCLike.cpp"
+                                                            #line 8788 "PrintCLike.cpp"
   append(L" != 0");
-                                                            #line 4990 "PrintCLike.cpp.template"
+                                                            #line 5093 "PrintCLike.cpp.template"
                                                                       print(ifRightParen());
                                                                       if (isPython())
                                                                       {
@@ -8642,38 +8794,38 @@
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 8646 "PrintCLike.cpp"
+                                                            #line 8798 "PrintCLike.cpp"
   append(L" {");
-                                                            #line 4997 "PrintCLike.cpp.template"
+                                                            #line 5100 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 8650 "PrintCLike.cpp"
+                                                            #line 8802 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 4999 "PrintCLike.cpp.template"
+                                                            #line 5102 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8655 "PrintCLike.cpp"
+                                                            #line 8807 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 5000 "PrintCLike.cpp.template"
+                                                            #line 5103 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8659 "PrintCLike.cpp"
+                                                            #line 8811 "PrintCLike.cpp"
   append(L" = b");
-                                                            #line 5001 "PrintCLike.cpp.template"
+                                                            #line 5104 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8663 "PrintCLike.cpp"
+                                                            #line 8815 "PrintCLike.cpp"
   append(L"W; ");
-                                                            #line 5002 "PrintCLike.cpp.template"
+                                                            #line 5105 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 8667 "PrintCLike.cpp"
+                                                            #line 8819 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 5003 "PrintCLike.cpp.template"
+                                                            #line 5106 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8671 "PrintCLike.cpp"
+                                                            #line 8823 "PrintCLike.cpp"
   append(L" = e");
-                                                            #line 5004 "PrintCLike.cpp.template"
+                                                            #line 5107 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(k));
-                                                            #line 8675 "PrintCLike.cpp"
+                                                            #line 8827 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 5005 "PrintCLike.cpp.template"
+                                                            #line 5108 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(semicolon());
                                                                     if (isPython())
@@ -8682,21 +8834,21 @@
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 8686 "PrintCLike.cpp"
+                                                            #line 8838 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 5013 "PrintCLike.cpp.template"
+                                                            #line 5116 "PrintCLike.cpp.template"
                                                                       for (size_t k = 1; k < grammar->k; ++k)
                                                                       {
-                                                            #line 8691 "PrintCLike.cpp"
+                                                            #line 8843 "PrintCLike.cpp"
   append(L"}");
-                                                            #line 5015 "PrintCLike.cpp.template"
+                                                            #line 5118 "PrintCLike.cpp.template"
                                                                       }
                                                                     }
                                                                   }
                                                                   print(rightBrace());
-                                                            #line 8698 "PrintCLike.cpp"
+                                                            #line 8850 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5020 "PrintCLike.cpp.template"
+                                                            #line 5123 "PrintCLike.cpp.template"
                                                                   if (! isGo())
                                                                     decreaseIndent();
                                                                 }
@@ -8706,69 +8858,69 @@
                                                                     increaseIndent();
                                                                   openMethod (voidType(), L"", L"whitespace", L"");
                                                                   print(leftBrace());
-                                                            #line 8710 "PrintCLike.cpp"
+                                                            #line 8862 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 5030 "PrintCLike.cpp.template"
+                                                            #line 5133 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   print(thiz());
-                                                            #line 8716 "PrintCLike.cpp"
+                                                            #line 8868 "PrintCLike.cpp"
   append(L"e0 != ");
-                                                            #line 5032 "PrintCLike.cpp.template"
+                                                            #line 5135 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8720 "PrintCLike.cpp"
+                                                            #line 8872 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 5033 "PrintCLike.cpp.template"
+                                                            #line 5136 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   increaseIndent();
                                                                   print(leftBrace());
                                                                   decreaseIndent();
-                                                            #line 8727 "PrintCLike.cpp"
+                                                            #line 8879 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 5038 "PrintCLike.cpp.template"
+                                                            #line 5141 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8732 "PrintCLike.cpp"
+                                                            #line 8884 "PrintCLike.cpp"
   append(L"eventHandler");
-                                                            #line 5039 "PrintCLike.cpp.template"
+                                                            #line 5142 "PrintCLike.cpp.template"
                                                                   if (shiftAmbiguity && isTypescript()) print(L"!");
                                                                   print(arrow());
                                                                   if (isGo())
                                                                   {
-                                                            #line 8739 "PrintCLike.cpp"
+                                                            #line 8891 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 5043 "PrintCLike.cpp.template"
+                                                            #line 5146 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 8745 "PrintCLike.cpp"
+                                                            #line 8897 "PrintCLike.cpp"
   append(L"w");
-                                                            #line 5046 "PrintCLike.cpp.template"
+                                                            #line 5149 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 8749 "PrintCLike.cpp"
+                                                            #line 8901 "PrintCLike.cpp"
   append(L"hitespace(");
-                                                            #line 5047 "PrintCLike.cpp.template"
+                                                            #line 5150 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8753 "PrintCLike.cpp"
+                                                            #line 8905 "PrintCLike.cpp"
   append(L"e0, ");
-                                                            #line 5048 "PrintCLike.cpp.template"
+                                                            #line 5151 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8757 "PrintCLike.cpp"
+                                                            #line 8909 "PrintCLike.cpp"
   append(L"b1)");
-                                                            #line 5049 "PrintCLike.cpp.template"
+                                                            #line 5152 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 8761 "PrintCLike.cpp"
+                                                            #line 8913 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 5051 "PrintCLike.cpp.template"
+                                                            #line 5154 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8766 "PrintCLike.cpp"
+                                                            #line 8918 "PrintCLike.cpp"
   append(L"e0 = ");
-                                                            #line 5052 "PrintCLike.cpp.template"
+                                                            #line 5155 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8770 "PrintCLike.cpp"
+                                                            #line 8922 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 5053 "PrintCLike.cpp.template"
+                                                            #line 5156 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   increaseIndent();
                                                                   print(rightBrace());
@@ -8776,9 +8928,9 @@
                                                                   print(rightBrace());
                                                                   if (! isGo())
                                                                     decreaseIndent();
-                                                            #line 8780 "PrintCLike.cpp"
+                                                            #line 8932 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5061 "PrintCLike.cpp.template"
+                                                            #line 5164 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (! isGo())
                                                                   increaseIndent();
@@ -8786,84 +8938,84 @@
                                                                 print(leftBrace());
                                                                 if (isScala())
                                                                 {
-                                                            #line 8790 "PrintCLike.cpp"
+                                                            #line 8942 "PrintCLike.cpp"
   append(L"\n");
   append(L"  var continue = true\n");
   append(L"  var code = 0\n");
   append(L"  while (continue) {\n");
   append(L"    code = matcher(tokenSetId)");
-                                                            #line 5072 "PrintCLike.cpp.template"
+                                                            #line 5175 "PrintCLike.cpp.template"
                                                                   increaseIndent(2);
                                                                 }
                                                                 else
                                                                 {
                                                                   if (! isPython())
                                                                   {
-                                                            #line 8803 "PrintCLike.cpp"
+                                                            #line 8955 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5079 "PrintCLike.cpp.template"
+                                                            #line 5182 "PrintCLike.cpp.template"
                                                                     print((isJavascript() || isTypescript() || isHaxe() || isGo()) ? L"var" : L"int");
-                                                            #line 8808 "PrintCLike.cpp"
+                                                            #line 8960 "PrintCLike.cpp"
   append(L" code");
-                                                            #line 5080 "PrintCLike.cpp.template"
+                                                            #line 5183 "PrintCLike.cpp.template"
                                                                     if (isTypescript())
                                                                     {
-                                                            #line 8813 "PrintCLike.cpp"
+                                                            #line 8965 "PrintCLike.cpp"
   append(L": number");
-                                                            #line 5082 "PrintCLike.cpp.template"
+                                                            #line 5185 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isGo())
                                                                     {
-                                                            #line 8819 "PrintCLike.cpp"
+                                                            #line 8971 "PrintCLike.cpp"
   append(L" int");
-                                                            #line 5085 "PrintCLike.cpp.template"
+                                                            #line 5188 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (isHaxe())
                                                                     {
-                                                            #line 8825 "PrintCLike.cpp"
+                                                            #line 8977 "PrintCLike.cpp"
   append(L" = 0");
-                                                            #line 5088 "PrintCLike.cpp.template"
+                                                            #line 5191 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(semicolon());
                                                                   }
                                                                   if (isHaxe() || isPython())
                                                                   {
-                                                            #line 8833 "PrintCLike.cpp"
+                                                            #line 8985 "PrintCLike.cpp"
   append(L"\n");
   append(L"  while ");
-                                                            #line 5094 "PrintCLike.cpp.template"
+                                                            #line 5197 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(isPython() ? L"T" : L"t");
-                                                            #line 8839 "PrintCLike.cpp"
+                                                            #line 8991 "PrintCLike.cpp"
   append(L"rue");
-                                                            #line 5096 "PrintCLike.cpp.template"
+                                                            #line 5199 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 8846 "PrintCLike.cpp"
+                                                            #line 8998 "PrintCLike.cpp"
   append(L"\n");
   append(L"  for");
-                                                            #line 5101 "PrintCLike.cpp.template"
+                                                            #line 5204 "PrintCLike.cpp.template"
                                                                     if (! isGo())
                                                                     {
-                                                            #line 8852 "PrintCLike.cpp"
+                                                            #line 9004 "PrintCLike.cpp"
   append(L" (;;)");
-                                                            #line 5103 "PrintCLike.cpp.template"
+                                                            #line 5206 "PrintCLike.cpp.template"
                                                                     }
                                                                   }
                                                                   increaseIndent();
                                                                   print(leftBrace());
                                                                   increaseIndent();
-                                                            #line 8860 "PrintCLike.cpp"
+                                                            #line 9012 "PrintCLike.cpp"
   append(L"\n");
   append(L"code = ");
-                                                            #line 5109 "PrintCLike.cpp.template"
+                                                            #line 5212 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 8865 "PrintCLike.cpp"
+                                                            #line 9017 "PrintCLike.cpp"
   append(L"match(tokenSetId)");
-                                                            #line 5110 "PrintCLike.cpp.template"
+                                                            #line 5213 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (simpleWhitespace)
@@ -8890,49 +9042,49 @@
                                                                              L"if");
                                                                   if (isScala())
                                                                   {
-                                                            #line 8894 "PrintCLike.cpp"
+                                                            #line 9046 "PrintCLike.cpp"
   append(L"\n");
   append(L"  continue = false\n");
   append(L"}\n");
   append(L"else {\n");
   append(L"  ");
-                                                            #line 5140 "PrintCLike.cpp.template"
+                                                            #line 5243 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8902 "PrintCLike.cpp"
+                                                            #line 9054 "PrintCLike.cpp"
   append(L"skip(code)\n");
   append(L"}");
-                                                            #line 5142 "PrintCLike.cpp.template"
+                                                            #line 5245 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 8909 "PrintCLike.cpp"
+                                                            #line 9061 "PrintCLike.cpp"
   append(L"\n");
   append(L"  break");
-                                                            #line 5146 "PrintCLike.cpp.template"
+                                                            #line 5249 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     print(rightBrace());
-                                                            #line 8915 "PrintCLike.cpp"
+                                                            #line 9067 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5149 "PrintCLike.cpp.template"
+                                                            #line 5252 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 8919 "PrintCLike.cpp"
+                                                            #line 9071 "PrintCLike.cpp"
   append(L"skip(code);");
-                                                            #line 5150 "PrintCLike.cpp.template"
+                                                            #line 5253 "PrintCLike.cpp.template"
                                                                   }
                                                                 }
                                                                 else if (isScala())
                                                                 {
-                                                            #line 8926 "PrintCLike.cpp"
+                                                            #line 9078 "PrintCLike.cpp"
   append(L"\n");
   append(L"continue = false");
-                                                            #line 5155 "PrintCLike.cpp.template"
+                                                            #line 5258 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 8933 "PrintCLike.cpp"
+                                                            #line 9085 "PrintCLike.cpp"
   append(L"\n");
   append(L"break");
-                                                            #line 5159 "PrintCLike.cpp.template"
+                                                            #line 5262 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 if (simpleWhitespace)
@@ -8943,24 +9095,24 @@
                                                                 decreaseIndent();
                                                                 print(rightBrace());
                                                                 decreaseIndent();
-                                                            #line 8947 "PrintCLike.cpp"
+                                                            #line 9099 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5170 "PrintCLike.cpp.template"
+                                                            #line 5273 "PrintCLike.cpp.template"
                                                                 if (! isScala())
                                                                 {
-                                                            #line 8953 "PrintCLike.cpp"
+                                                            #line 9105 "PrintCLike.cpp"
   append(L"return ");
-                                                            #line 5172 "PrintCLike.cpp.template"
+                                                            #line 5275 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 8957 "PrintCLike.cpp"
+                                                            #line 9109 "PrintCLike.cpp"
   append(L"code");
-                                                            #line 5173 "PrintCLike.cpp.template"
+                                                            #line 5276 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
-                                                            #line 8962 "PrintCLike.cpp"
+                                                            #line 9114 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5176 "PrintCLike.cpp.template"
+                                                            #line 5279 "PrintCLike.cpp.template"
                                                                 if (! isGo())
                                                                   decreaseIndent();
                                                                 printLookaheadMethods(grammar->lookaheadSets.lookaheadWCount, true);
@@ -8974,43 +9126,43 @@
                                                               {
                                                                 if (! interfaceName.empty())
                                                                 {
-                                                            #line 8978 "PrintCLike.cpp"
+                                                            #line 9130 "PrintCLike.cpp"
   append(L"\n");
   append(L"def parse(): Unit = {\n");
   append(L"  parse_");
-                                                            #line 5191 "PrintCLike.cpp.template"
+                                                            #line 5294 "PrintCLike.cpp.template"
                                                                   print(Format::acceptableName<WString>(grammar->startSymbol()->name).c_str());
-                                                            #line 8984 "PrintCLike.cpp"
+                                                            #line 9136 "PrintCLike.cpp"
   append(L"()\n");
   append(L"}\n");
-                                                            #line 5194 "PrintCLike.cpp.template"
+                                                            #line 5297 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (memoization)
                                                                 {
                                                                   int bits = Math::bits(grammar->conflictCount);
-                                                            #line 8992 "PrintCLike.cpp"
+                                                            #line 9144 "PrintCLike.cpp"
   append(L"\n");
   append(L"private def memoize(i: Int, e: Int, v: Int): Unit = {\n");
   append(L"  memo.put((e << ");
-                                                            #line 5200 "PrintCLike.cpp.template"
+                                                            #line 5303 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(bits));
-                                                            #line 8998 "PrintCLike.cpp"
+                                                            #line 9150 "PrintCLike.cpp"
   append(L") + i, v)\n");
   append(L"}\n");
   append(L"\n");
   append(L"private def memoized(i: Int, e: Int) = {\n");
   append(L"  memo.getOrElse((e << ");
-                                                            #line 5205 "PrintCLike.cpp.template"
+                                                            #line 5308 "PrintCLike.cpp.template"
                                                                   print(format.toString<wchar_t>(bits));
-                                                            #line 9006 "PrintCLike.cpp"
+                                                            #line 9158 "PrintCLike.cpp"
   append(L") + i, 0)\n");
   append(L"}\n");
-                                                            #line 5208 "PrintCLike.cpp.template"
+                                                            #line 5311 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 9011 "PrintCLike.cpp"
+                                                            #line 9163 "PrintCLike.cpp"
   append(L"\n");
   append(L"def error(b: Int, e: Int, s: Int, l: Int, t: Int): Int = {");
-                                                            #line 5210 "PrintCLike.cpp.template"
+                                                            #line 5313 "PrintCLike.cpp.template"
                                                               }
                                                               else
                                                               {
@@ -9021,149 +9173,149 @@
                                                               if (hasBacktracking)
                                                               {
                                                                 increaseIndent();
-                                                            #line 9025 "PrintCLike.cpp"
+                                                            #line 9177 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 5221 "PrintCLike.cpp.template"
+                                                            #line 5324 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
                                                                 if (grammar->noThrow)
                                                                 {
                                                                   print(thiz());
-                                                            #line 9033 "PrintCLike.cpp"
+                                                            #line 9185 "PrintCLike.cpp"
   append(L"viable ");
-                                                            #line 5225 "PrintCLike.cpp.template"
+                                                            #line 5328 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 9038 "PrintCLike.cpp"
+                                                            #line 9190 "PrintCLike.cpp"
   append(L"and");
-                                                            #line 5227 "PrintCLike.cpp.template"
+                                                            #line 5330 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 9044 "PrintCLike.cpp"
+                                                            #line 9196 "PrintCLike.cpp"
   append(L"&&");
-                                                            #line 5230 "PrintCLike.cpp.template"
+                                                            #line 5333 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 9048 "PrintCLike.cpp"
+                                                            #line 9200 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 5231 "PrintCLike.cpp.template"
+                                                            #line 5334 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 9052 "PrintCLike.cpp"
+                                                            #line 9204 "PrintCLike.cpp"
   append(L"e >= ");
-                                                            #line 5232 "PrintCLike.cpp.template"
+                                                            #line 5335 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9056 "PrintCLike.cpp"
+                                                            #line 9208 "PrintCLike.cpp"
   append(L"ex");
-                                                            #line 5233 "PrintCLike.cpp.template"
+                                                            #line 5336 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
-                                                            #line 9061 "PrintCLike.cpp"
+                                                            #line 9213 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5236 "PrintCLike.cpp.template"
+                                                            #line 5339 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9066 "PrintCLike.cpp"
+                                                            #line 9218 "PrintCLike.cpp"
   append(L"bx = b");
-                                                            #line 5237 "PrintCLike.cpp.template"
+                                                            #line 5340 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 9070 "PrintCLike.cpp"
+                                                            #line 9222 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5239 "PrintCLike.cpp.template"
+                                                            #line 5342 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9075 "PrintCLike.cpp"
+                                                            #line 9227 "PrintCLike.cpp"
   append(L"ex = e");
-                                                            #line 5240 "PrintCLike.cpp.template"
+                                                            #line 5343 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 9079 "PrintCLike.cpp"
+                                                            #line 9231 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5242 "PrintCLike.cpp.template"
+                                                            #line 5345 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9084 "PrintCLike.cpp"
+                                                            #line 9236 "PrintCLike.cpp"
   append(L"sx = s");
-                                                            #line 5243 "PrintCLike.cpp.template"
+                                                            #line 5346 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 9088 "PrintCLike.cpp"
+                                                            #line 9240 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5245 "PrintCLike.cpp.template"
+                                                            #line 5348 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9093 "PrintCLike.cpp"
+                                                            #line 9245 "PrintCLike.cpp"
   append(L"lx = l");
-                                                            #line 5246 "PrintCLike.cpp.template"
+                                                            #line 5349 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 9097 "PrintCLike.cpp"
+                                                            #line 9249 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5248 "PrintCLike.cpp.template"
+                                                            #line 5351 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9102 "PrintCLike.cpp"
+                                                            #line 9254 "PrintCLike.cpp"
   append(L"tx = t");
-                                                            #line 5249 "PrintCLike.cpp.template"
+                                                            #line 5352 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 decreaseIndent();
                                                                 if (grammar->noThrow)
                                                                 {
-                                                            #line 9110 "PrintCLike.cpp"
+                                                            #line 9262 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5255 "PrintCLike.cpp.template"
+                                                            #line 5358 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9115 "PrintCLike.cpp"
+                                                            #line 9267 "PrintCLike.cpp"
   append(L"viable = ");
-                                                            #line 5256 "PrintCLike.cpp.template"
+                                                            #line 5359 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 9120 "PrintCLike.cpp"
+                                                            #line 9272 "PrintCLike.cpp"
   append(L"F");
-                                                            #line 5258 "PrintCLike.cpp.template"
+                                                            #line 5361 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 9126 "PrintCLike.cpp"
+                                                            #line 9278 "PrintCLike.cpp"
   append(L"f");
-                                                            #line 5261 "PrintCLike.cpp.template"
+                                                            #line 5364 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 9130 "PrintCLike.cpp"
+                                                            #line 9282 "PrintCLike.cpp"
   append(L"alse");
-                                                            #line 5262 "PrintCLike.cpp.template"
+                                                            #line 5365 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 9134 "PrintCLike.cpp"
+                                                            #line 9286 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return -s");
-                                                            #line 5264 "PrintCLike.cpp.template"
+                                                            #line 5367 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                                 else
                                                                 {
                                                                   printFlush(1, true);
-                                                            #line 9143 "PrintCLike.cpp"
+                                                            #line 9295 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5270 "PrintCLike.cpp.template"
+                                                            #line 5373 "PrintCLike.cpp.template"
                                                                   print(beginThrowStmt());
                                                                   print(thiz());
-                                                            #line 9149 "PrintCLike.cpp"
+                                                            #line 9301 "PrintCLike.cpp"
   append(L"bx, ");
-                                                            #line 5272 "PrintCLike.cpp.template"
+                                                            #line 5375 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9153 "PrintCLike.cpp"
+                                                            #line 9305 "PrintCLike.cpp"
   append(L"ex, ");
-                                                            #line 5273 "PrintCLike.cpp.template"
+                                                            #line 5376 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9157 "PrintCLike.cpp"
+                                                            #line 9309 "PrintCLike.cpp"
   append(L"sx, ");
-                                                            #line 5274 "PrintCLike.cpp.template"
+                                                            #line 5377 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9161 "PrintCLike.cpp"
+                                                            #line 9313 "PrintCLike.cpp"
   append(L"lx, ");
-                                                            #line 5275 "PrintCLike.cpp.template"
+                                                            #line 5378 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9165 "PrintCLike.cpp"
+                                                            #line 9317 "PrintCLike.cpp"
   append(L"tx");
-                                                            #line 5276 "PrintCLike.cpp.template"
+                                                            #line 5379 "PrintCLike.cpp.template"
                                                                   print(endThrowStmt());
                                                                   print(semicolon());
                                                                 }
@@ -9171,45 +9323,45 @@
                                                               else
                                                               {
                                                                 printFlush(1, true);
-                                                            #line 9175 "PrintCLike.cpp"
+                                                            #line 9327 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5284 "PrintCLike.cpp.template"
+                                                            #line 5387 "PrintCLike.cpp.template"
                                                                 if (isGo())
                                                                 {
-                                                            #line 9181 "PrintCLike.cpp"
+                                                            #line 9333 "PrintCLike.cpp"
   append(L"panic(&ParseError{b, e, s, l, t");
-                                                            #line 5286 "PrintCLike.cpp.template"
+                                                            #line 5389 "PrintCLike.cpp.template"
                                                                   if (rejectsAmbiguity())
                                                                   {
-                                                            #line 9186 "PrintCLike.cpp"
+                                                            #line 9338 "PrintCLike.cpp"
   append(L", false");
-                                                            #line 5288 "PrintCLike.cpp.template"
+                                                            #line 5391 "PrintCLike.cpp.template"
                                                                     if (tree)
                                                                     {
-                                                            #line 9191 "PrintCLike.cpp"
+                                                            #line 9343 "PrintCLike.cpp"
   append(L", nil");
-                                                            #line 5290 "PrintCLike.cpp.template"
+                                                            #line 5393 "PrintCLike.cpp.template"
                                                                     }
                                                                   }
-                                                            #line 9196 "PrintCLike.cpp"
+                                                            #line 9348 "PrintCLike.cpp"
   append(L"})");
-                                                            #line 5292 "PrintCLike.cpp.template"
+                                                            #line 5395 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
                                                                   print(beginThrowStmt());
-                                                            #line 9203 "PrintCLike.cpp"
+                                                            #line 9355 "PrintCLike.cpp"
   append(L"b, e, s, l, t");
-                                                            #line 5296 "PrintCLike.cpp.template"
+                                                            #line 5399 "PrintCLike.cpp.template"
                                                                   print(endThrowStmt());
                                                                   print(semicolon());
                                                                 }
                                                               }
                                                               print(rightBrace());
-                                                            #line 9211 "PrintCLike.cpp"
+                                                            #line 9363 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5302 "PrintCLike.cpp.template"
+                                                            #line 5405 "PrintCLike.cpp.template"
                                                               if (! isGo())
                                                                 decreaseIndent();
                                                               if (isScala())
@@ -9222,247 +9374,247 @@
                                                             void PrintCLike::printStackAllocation()
                                                             {
                                                               Trace("PrintCLike::printStackAllocation");
-                                                            #line 9226 "PrintCLike.cpp"
+                                                            #line 9378 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5316 "PrintCLike.cpp.template"
+                                                            #line 5419 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 9231 "PrintCLike.cpp"
+                                                            #line 9383 "PrintCLike.cpp"
   append(L"stack = ");
-                                                            #line 5317 "PrintCLike.cpp.template"
+                                                            #line 5420 "PrintCLike.cpp.template"
                                                               if (isGo())
                                                               {
-                                                            #line 9236 "PrintCLike.cpp"
+                                                            #line 9388 "PrintCLike.cpp"
   append(L"&StackNode{");
-                                                            #line 5319 "PrintCLike.cpp.template"
+                                                            #line 5422 "PrintCLike.cpp.template"
                                                               }
                                                               else
                                                               {
                                                                 if (! isPython())
                                                                 {
-                                                            #line 9244 "PrintCLike.cpp"
+                                                            #line 9396 "PrintCLike.cpp"
   append(L"new ");
-                                                            #line 5324 "PrintCLike.cpp.template"
+                                                            #line 5427 "PrintCLike.cpp.template"
                                                                 }
                                                                 if (! isHaxe() && ! isTypescript()) print(staticPrefix());
-                                                            #line 9249 "PrintCLike.cpp"
+                                                            #line 9401 "PrintCLike.cpp"
   append(L"StackNode(");
-                                                            #line 5326 "PrintCLike.cpp.template"
+                                                            #line 5429 "PrintCLike.cpp.template"
                                                               }
                                                               print(thiz());
-                                                            #line 9254 "PrintCLike.cpp"
+                                                            #line 9406 "PrintCLike.cpp"
   append(L"state, ");
-                                                            #line 5328 "PrintCLike.cpp.template"
+                                                            #line 5431 "PrintCLike.cpp.template"
                                                               if (grammar->states->hasLookback)
                                                               {
-                                                            #line 9259 "PrintCLike.cpp"
+                                                            #line 9411 "PrintCLike.cpp"
   append(L"lookback, ");
-                                                            #line 5330 "PrintCLike.cpp.template"
+                                                            #line 5433 "PrintCLike.cpp.template"
                                                               }
-                                                            #line 9263 "PrintCLike.cpp"
+                                                            #line 9415 "PrintCLike.cpp"
   append(L"pos, ");
-                                                            #line 5331 "PrintCLike.cpp.template"
+                                                            #line 5434 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 9267 "PrintCLike.cpp"
+                                                            #line 9419 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 5332 "PrintCLike.cpp.template"
+                                                            #line 5435 "PrintCLike.cpp.template"
                                                               print(isGo() ? L"}" : L")");
                                                               print(semicolon());
-                                                            #line 9272 "PrintCLike.cpp"
+                                                            #line 9424 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5335 "PrintCLike.cpp.template"
+                                                            #line 5438 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 9277 "PrintCLike.cpp"
+                                                            #line 9429 "PrintCLike.cpp"
   append(L"state = shift");
-                                                            #line 5336 "PrintCLike.cpp.template"
+                                                            #line 5439 "PrintCLike.cpp.template"
                                                               print(semicolon());
                                                             }
 
                                                             void PrintCLike::printStackPop()
                                                             {
                                                               Trace("PrintCLike::printStackPop");
-                                                            #line 9286 "PrintCLike.cpp"
+                                                            #line 9438 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 5344 "PrintCLike.cpp.template"
+                                                            #line 5447 "PrintCLike.cpp.template"
                                                               print(intVar());
-                                                            #line 9291 "PrintCLike.cpp"
+                                                            #line 9443 "PrintCLike.cpp"
   append(L"n");
-                                                            #line 5345 "PrintCLike.cpp.template"
+                                                            #line 5448 "PrintCLike.cpp.template"
                                                               print(assign());
-                                                            #line 9295 "PrintCLike.cpp"
+                                                            #line 9447 "PrintCLike.cpp"
   append(L"symbols");
-                                                            #line 5346 "PrintCLike.cpp.template"
+                                                            #line 5449 "PrintCLike.cpp.template"
                                                               print(semicolon());
-                                                            #line 9299 "PrintCLike.cpp"
+                                                            #line 9451 "PrintCLike.cpp"
   append(L"\n");
   append(L"    if ");
-                                                            #line 5348 "PrintCLike.cpp.template"
+                                                            #line 5451 "PrintCLike.cpp.template"
                                                               print(ifLeftParen());
-                                                            #line 9304 "PrintCLike.cpp"
+                                                            #line 9456 "PrintCLike.cpp"
   append(L"shift >= 0");
-                                                            #line 5349 "PrintCLike.cpp.template"
+                                                            #line 5452 "PrintCLike.cpp.template"
                                                               print(ifRightParen());
                                                               printIndented(2, leftBrace());
-                                                            #line 9309 "PrintCLike.cpp"
+                                                            #line 9461 "PrintCLike.cpp"
   append(L"\n");
   append(L"      n -= 1");
-                                                            #line 5352 "PrintCLike.cpp.template"
+                                                            #line 5455 "PrintCLike.cpp.template"
                                                               print(semicolon());
                                                               printIndented(2, rightBrace());
-                                                            #line 9315 "PrintCLike.cpp"
+                                                            #line 9467 "PrintCLike.cpp"
   append(L"\n");
   append(L"    if ");
-                                                            #line 5355 "PrintCLike.cpp.template"
+                                                            #line 5458 "PrintCLike.cpp.template"
                                                               print(ifLeftParen());
-                                                            #line 9320 "PrintCLike.cpp"
+                                                            #line 9472 "PrintCLike.cpp"
   append(L"n > 0");
-                                                            #line 5356 "PrintCLike.cpp.template"
+                                                            #line 5459 "PrintCLike.cpp.template"
                                                               print(ifRightParen());
                                                               printIndented(2, leftBrace());
                                                               if (isCpp())
                                                               {
-                                                            #line 9327 "PrintCLike.cpp"
+                                                            #line 9479 "PrintCLike.cpp"
   append(L"\n");
   append(L"      stack = stack->pop(n - 1);\n");
   append(L"      state = stack->state;");
-                                                            #line 5362 "PrintCLike.cpp.template"
+                                                            #line 5465 "PrintCLike.cpp.template"
                                                                 if (tree)
                                                                 {
-                                                            #line 9334 "PrintCLike.cpp"
+                                                            #line 9486 "PrintCLike.cpp"
   append(L"\n");
   append(L"      bs = stack->pos;");
-                                                            #line 5365 "PrintCLike.cpp.template"
+                                                            #line 5468 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 9339 "PrintCLike.cpp"
+                                                            #line 9491 "PrintCLike.cpp"
   append(L"\n");
   append(L"      stack = stack->pop(1);");
-                                                            #line 5367 "PrintCLike.cpp.template"
+                                                            #line 5470 "PrintCLike.cpp.template"
                                                               }
                                                               else
                                                               {
-                                                            #line 9346 "PrintCLike.cpp"
+                                                            #line 9498 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 5371 "PrintCLike.cpp.template"
+                                                            #line 5474 "PrintCLike.cpp.template"
                                                                 if (isHaxe())
                                                                 {
-                                                            #line 9352 "PrintCLike.cpp"
+                                                            #line 9504 "PrintCLike.cpp"
   append(L"for (i in 1...n)");
-                                                            #line 5373 "PrintCLike.cpp.template"
+                                                            #line 5476 "PrintCLike.cpp.template"
                                                                 }
                                                                 else if (isScala())
                                                                 {
-                                                            #line 9358 "PrintCLike.cpp"
+                                                            #line 9510 "PrintCLike.cpp"
   append(L"for (i <- 2 to n)");
-                                                            #line 5376 "PrintCLike.cpp.template"
+                                                            #line 5479 "PrintCLike.cpp.template"
                                                                 }
                                                                 else if (isPython())
                                                                 {
-                                                            #line 9364 "PrintCLike.cpp"
+                                                            #line 9516 "PrintCLike.cpp"
   append(L"for _ in range(n - 1):");
-                                                            #line 5379 "PrintCLike.cpp.template"
+                                                            #line 5482 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 9370 "PrintCLike.cpp"
+                                                            #line 9522 "PrintCLike.cpp"
   append(L"for ");
-                                                            #line 5382 "PrintCLike.cpp.template"
+                                                            #line 5485 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   print(intVar());
-                                                            #line 9375 "PrintCLike.cpp"
+                                                            #line 9527 "PrintCLike.cpp"
   append(L"i");
-                                                            #line 5384 "PrintCLike.cpp.template"
+                                                            #line 5487 "PrintCLike.cpp.template"
                                                                   print(assign());
-                                                            #line 9379 "PrintCLike.cpp"
+                                                            #line 9531 "PrintCLike.cpp"
   append(L"1; i < n; i++");
-                                                            #line 5385 "PrintCLike.cpp.template"
+                                                            #line 5488 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                 }
                                                                 printIndented(3, leftBrace());
-                                                            #line 9385 "PrintCLike.cpp"
+                                                            #line 9537 "PrintCLike.cpp"
   append(L"\n");
   append(L"        ");
-                                                            #line 5389 "PrintCLike.cpp.template"
+                                                            #line 5492 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9390 "PrintCLike.cpp"
+                                                            #line 9542 "PrintCLike.cpp"
   append(L"stack = ");
-                                                            #line 5390 "PrintCLike.cpp.template"
+                                                            #line 5493 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9394 "PrintCLike.cpp"
+                                                            #line 9546 "PrintCLike.cpp"
   append(L"stack.link");
-                                                            #line 5391 "PrintCLike.cpp.template"
+                                                            #line 5494 "PrintCLike.cpp.template"
                                                                 if (isTypescript()) print(L"!");
                                                                 print(semicolon());
                                                                 printIndented(3, rightBrace());
-                                                            #line 9400 "PrintCLike.cpp"
+                                                            #line 9552 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 5395 "PrintCLike.cpp.template"
+                                                            #line 5498 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9405 "PrintCLike.cpp"
+                                                            #line 9557 "PrintCLike.cpp"
   append(L"state = ");
-                                                            #line 5396 "PrintCLike.cpp.template"
+                                                            #line 5499 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9409 "PrintCLike.cpp"
+                                                            #line 9561 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 5397 "PrintCLike.cpp.template"
+                                                            #line 5500 "PrintCLike.cpp.template"
                                                                 print(arrow());
-                                                            #line 9413 "PrintCLike.cpp"
+                                                            #line 9565 "PrintCLike.cpp"
   append(L"state");
-                                                            #line 5398 "PrintCLike.cpp.template"
+                                                            #line 5501 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (tree)
                                                                 {
-                                                            #line 9419 "PrintCLike.cpp"
+                                                            #line 9571 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 5402 "PrintCLike.cpp.template"
+                                                            #line 5505 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9424 "PrintCLike.cpp"
+                                                            #line 9576 "PrintCLike.cpp"
   append(L"bs = ");
-                                                            #line 5403 "PrintCLike.cpp.template"
+                                                            #line 5506 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 9428 "PrintCLike.cpp"
+                                                            #line 9580 "PrintCLike.cpp"
   append(L"stack");
-                                                            #line 5404 "PrintCLike.cpp.template"
+                                                            #line 5507 "PrintCLike.cpp.template"
                                                                   print(arrow());
-                                                            #line 9432 "PrintCLike.cpp"
+                                                            #line 9584 "PrintCLike.cpp"
   append(L"pos");
-                                                            #line 5405 "PrintCLike.cpp.template"
+                                                            #line 5508 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
-                                                            #line 9437 "PrintCLike.cpp"
+                                                            #line 9589 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 5408 "PrintCLike.cpp.template"
+                                                            #line 5511 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9442 "PrintCLike.cpp"
+                                                            #line 9594 "PrintCLike.cpp"
   append(L"stack = ");
-                                                            #line 5409 "PrintCLike.cpp.template"
+                                                            #line 5512 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9446 "PrintCLike.cpp"
+                                                            #line 9598 "PrintCLike.cpp"
   append(L"stack.link");
-                                                            #line 5410 "PrintCLike.cpp.template"
+                                                            #line 5513 "PrintCLike.cpp.template"
                                                                 if (isTypescript()) print(L"!");
                                                                 print(semicolon());
                                                               }
                                                               if (tree)
                                                               {
-                                                            #line 9454 "PrintCLike.cpp"
+                                                            #line 9606 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 5416 "PrintCLike.cpp.template"
+                                                            #line 5519 "PrintCLike.cpp.template"
                                                                 printIndented(2, elseWithBraces());
-                                                            #line 9459 "PrintCLike.cpp"
+                                                            #line 9611 "PrintCLike.cpp"
   append(L"\n");
   append(L"      ");
-                                                            #line 5418 "PrintCLike.cpp.template"
+                                                            #line 5521 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 9464 "PrintCLike.cpp"
+                                                            #line 9616 "PrintCLike.cpp"
   append(L"bs = pos");
-                                                            #line 5419 "PrintCLike.cpp.template"
+                                                            #line 5522 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 printIndented(2, rightBrace());
                                                               }
@@ -9479,140 +9631,140 @@
                                                               const wchar_t *clazz = useGlr ? L"StackNode" : className.c_str();
                                                               if (grammar->states->hasLookback)
                                                               {
-                                                            #line 9483 "PrintCLike.cpp"
+                                                            #line 9635 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5436 "PrintCLike.cpp.template"
+                                                            #line 5539 "PrintCLike.cpp.template"
                                                                 openMethod(intType(), L"", L"lookback", L"int x, int y", false, clazz);
                                                                 const wchar_t *lookback = isGo() ? L"lookback" : L"LOOKBACK";
                                                                 print(leftBrace());
                                                                 increaseIndent();
                                                                 if (isGo())
                                                                 {
-                                                            #line 9492 "PrintCLike.cpp"
+                                                            #line 9644 "PrintCLike.cpp"
   append(L"\n");
   append(L"i := lookback[y]\n");
   append(L"l := lookback[i]\n");
   append(L"for l > x {");
-                                                            #line 5445 "PrintCLike.cpp.template"
+                                                            #line 5548 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 9501 "PrintCLike.cpp"
+                                                            #line 9653 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5449 "PrintCLike.cpp.template"
+                                                            #line 5552 "PrintCLike.cpp.template"
                                                                   print(intVar());
-                                                            #line 9505 "PrintCLike.cpp"
+                                                            #line 9657 "PrintCLike.cpp"
   append(L"i");
-                                                            #line 5450 "PrintCLike.cpp.template"
+                                                            #line 5553 "PrintCLike.cpp.template"
                                                                   print(assign());
                                                                   print(staticPrefix());
                                                                   print(lookback);
                                                                   print(leftbracket());
-                                                            #line 9512 "PrintCLike.cpp"
+                                                            #line 9664 "PrintCLike.cpp"
   append(L"y");
-                                                            #line 5454 "PrintCLike.cpp.template"
+                                                            #line 5557 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
                                                                   print(semicolon());
-                                                            #line 9517 "PrintCLike.cpp"
+                                                            #line 9669 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5457 "PrintCLike.cpp.template"
+                                                            #line 5560 "PrintCLike.cpp.template"
                                                                   print(intVar());
-                                                            #line 9521 "PrintCLike.cpp"
+                                                            #line 9673 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 5458 "PrintCLike.cpp.template"
+                                                            #line 5561 "PrintCLike.cpp.template"
                                                                   print(assign());
                                                                   print(staticPrefix());
                                                                   print(lookback);
                                                                   print(leftbracket());
-                                                            #line 9528 "PrintCLike.cpp"
+                                                            #line 9680 "PrintCLike.cpp"
   append(L"i");
-                                                            #line 5462 "PrintCLike.cpp.template"
+                                                            #line 5565 "PrintCLike.cpp.template"
                                                                   print(rightbracket());
                                                                   print(semicolon());
-                                                            #line 9533 "PrintCLike.cpp"
+                                                            #line 9685 "PrintCLike.cpp"
   append(L"\n");
   append(L"while ");
-                                                            #line 5465 "PrintCLike.cpp.template"
+                                                            #line 5568 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 9538 "PrintCLike.cpp"
+                                                            #line 9690 "PrintCLike.cpp"
   append(L"l > x");
-                                                            #line 5466 "PrintCLike.cpp.template"
+                                                            #line 5569 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   print(leftBrace());
                                                                 }
-                                                            #line 9544 "PrintCLike.cpp"
+                                                            #line 9696 "PrintCLike.cpp"
   append(L"\n");
   append(L"  i += 2");
-                                                            #line 5470 "PrintCLike.cpp.template"
+                                                            #line 5573 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 9549 "PrintCLike.cpp"
+                                                            #line 9701 "PrintCLike.cpp"
   append(L"\n");
   append(L"  l = ");
-                                                            #line 5472 "PrintCLike.cpp.template"
+                                                            #line 5575 "PrintCLike.cpp.template"
                                                                 print(staticPrefix());
                                                                 print(lookback);
                                                                 print(leftbracket());
-                                                            #line 9556 "PrintCLike.cpp"
+                                                            #line 9708 "PrintCLike.cpp"
   append(L"i");
-                                                            #line 5475 "PrintCLike.cpp.template"
+                                                            #line 5578 "PrintCLike.cpp.template"
                                                                 print(rightbracket());
                                                                 print(semicolon());
                                                                 print(rightBrace());
-                                                            #line 9562 "PrintCLike.cpp"
+                                                            #line 9714 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 5479 "PrintCLike.cpp.template"
+                                                            #line 5582 "PrintCLike.cpp.template"
                                                                 print(ifLeftParen());
-                                                            #line 9567 "PrintCLike.cpp"
+                                                            #line 9719 "PrintCLike.cpp"
   append(L"l < x");
-                                                            #line 5480 "PrintCLike.cpp.template"
+                                                            #line 5583 "PrintCLike.cpp.template"
                                                                 print(ifRightParen());
                                                                 print(leftBrace());
-                                                            #line 9572 "PrintCLike.cpp"
+                                                            #line 9724 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5483 "PrintCLike.cpp.template"
+                                                            #line 5586 "PrintCLike.cpp.template"
                                                                 print(returnKeyword());
-                                                            #line 9577 "PrintCLike.cpp"
+                                                            #line 9729 "PrintCLike.cpp"
   append(L"0");
-                                                            #line 5484 "PrintCLike.cpp.template"
+                                                            #line 5587 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 9581 "PrintCLike.cpp"
+                                                            #line 9733 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5486 "PrintCLike.cpp.template"
+                                                            #line 5589 "PrintCLike.cpp.template"
                                                                 print(elseWithBraces());
-                                                            #line 9585 "PrintCLike.cpp"
+                                                            #line 9737 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5488 "PrintCLike.cpp.template"
+                                                            #line 5591 "PrintCLike.cpp.template"
                                                                 print(returnKeyword());
                                                                 print(staticPrefix());
                                                                 print(lookback);
                                                                 print(leftbracket());
-                                                            #line 9593 "PrintCLike.cpp"
+                                                            #line 9745 "PrintCLike.cpp"
   append(L"i + 1");
-                                                            #line 5492 "PrintCLike.cpp.template"
+                                                            #line 5595 "PrintCLike.cpp.template"
                                                                 print(rightbracket());
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 decreaseIndent();
                                                                 print(rightBrace());
-                                                            #line 9601 "PrintCLike.cpp"
+                                                            #line 9753 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5498 "PrintCLike.cpp.template"
+                                                            #line 5601 "PrintCLike.cpp.template"
                                                                 if (isJavascript() && useGlr)
                                                                 {
-                                                            #line 9606 "PrintCLike.cpp"
+                                                            #line 9758 "PrintCLike.cpp"
   append(L"\n");
   append(L"this.count = function(code)\n");
-                                                            #line 5502 "PrintCLike.cpp.template"
+                                                            #line 5605 "PrintCLike.cpp.template"
                                                                 }
                                                                 else if (isTypescript() && useGlr)
                                                                 {
-                                                            #line 9613 "PrintCLike.cpp"
+                                                            #line 9765 "PrintCLike.cpp"
   append(L"\n");
   append(L"public count(code: number)\n");
-                                                            #line 5507 "PrintCLike.cpp.template"
+                                                            #line 5610 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
@@ -9620,135 +9772,135 @@
                                                                 }
                                                                 print(leftBrace());
                                                                 increaseIndent();
-                                                            #line 9624 "PrintCLike.cpp"
+                                                            #line 9776 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5515 "PrintCLike.cpp.template"
+                                                            #line 5618 "PrintCLike.cpp.template"
                                                                 print(intVar());
-                                                            #line 9628 "PrintCLike.cpp"
+                                                            #line 9780 "PrintCLike.cpp"
   append(L"count");
-                                                            #line 5516 "PrintCLike.cpp.template"
+                                                            #line 5619 "PrintCLike.cpp.template"
                                                                 print(assign());
-                                                            #line 9632 "PrintCLike.cpp"
+                                                            #line 9784 "PrintCLike.cpp"
   append(L"0");
-                                                            #line 5517 "PrintCLike.cpp.template"
+                                                            #line 5620 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 int stackElementSize = tree ? 3 : 2;
                                                                 if (isHaxe() || isScala())
                                                                 {
                                                                   if (useGlr)
                                                                   {
-                                                            #line 9641 "PrintCLike.cpp"
+                                                            #line 9793 "PrintCLike.cpp"
   append(L"\n");
   append(L"var node = this");
-                                                            #line 5524 "PrintCLike.cpp.template"
+                                                            #line 5627 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                     if (isScala())
                                                                     {
-                                                            #line 9648 "PrintCLike.cpp"
+                                                            #line 9800 "PrintCLike.cpp"
   append(L"\n");
   append(L"var c = code");
-                                                            #line 5528 "PrintCLike.cpp.template"
+                                                            #line 5631 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 9653 "PrintCLike.cpp"
+                                                            #line 9805 "PrintCLike.cpp"
   append(L"\n");
   append(L"while ");
-                                                            #line 5530 "PrintCLike.cpp.template"
+                                                            #line 5633 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
-                                                            #line 9658 "PrintCLike.cpp"
+                                                            #line 9810 "PrintCLike.cpp"
   append(L"node.state >= 0");
-                                                            #line 5531 "PrintCLike.cpp.template"
+                                                            #line 5634 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
                                                                     print(leftBrace());
                                                                     if (isScala())
                                                                     {
-                                                            #line 9665 "PrintCLike.cpp"
+                                                            #line 9817 "PrintCLike.cpp"
   append(L"\n");
   append(L"  c = lookback(node.code, c)\n");
   append(L"  if (c == 0) return count\n");
   append(L"  count += 1");
-                                                            #line 5538 "PrintCLike.cpp.template"
+                                                            #line 5641 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 9674 "PrintCLike.cpp"
+                                                            #line 9826 "PrintCLike.cpp"
   append(L"\n");
   append(L"  code = lookback(node.code, code);\n");
   append(L"  if ");
-                                                            #line 5543 "PrintCLike.cpp.template"
+                                                            #line 5646 "PrintCLike.cpp.template"
                                                                       print(ifLeftParen());
-                                                            #line 9680 "PrintCLike.cpp"
+                                                            #line 9832 "PrintCLike.cpp"
   append(L"code == 0");
-                                                            #line 5544 "PrintCLike.cpp.template"
+                                                            #line 5647 "PrintCLike.cpp.template"
                                                                       print(ifRightParen());
-                                                            #line 9684 "PrintCLike.cpp"
+                                                            #line 9836 "PrintCLike.cpp"
   append(L"\n");
   append(L"    break");
-                                                            #line 5547 "PrintCLike.cpp.template"
+                                                            #line 5650 "PrintCLike.cpp.template"
                                                                       print(semicolon());
-                                                            #line 9689 "PrintCLike.cpp"
+                                                            #line 9841 "PrintCLike.cpp"
   append(L"\n");
   append(L"  count++");
-                                                            #line 5549 "PrintCLike.cpp.template"
+                                                            #line 5652 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
-                                                            #line 9695 "PrintCLike.cpp"
+                                                            #line 9847 "PrintCLike.cpp"
   append(L"\n");
   append(L"  node = node.link");
-                                                            #line 5552 "PrintCLike.cpp.template"
+                                                            #line 5655 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 9703 "PrintCLike.cpp"
+                                                            #line 9855 "PrintCLike.cpp"
   append(L"\n");
   append(L"var t = top");
-                                                            #line 5557 "PrintCLike.cpp.template"
+                                                            #line 5660 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 9708 "PrintCLike.cpp"
+                                                            #line 9860 "PrintCLike.cpp"
   append(L"\n");
   append(L"var c = code");
-                                                            #line 5559 "PrintCLike.cpp.template"
+                                                            #line 5662 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 9713 "PrintCLike.cpp"
+                                                            #line 9865 "PrintCLike.cpp"
   append(L"\n");
   append(L"while (t >= 0)");
-                                                            #line 5561 "PrintCLike.cpp.template"
+                                                            #line 5664 "PrintCLike.cpp.template"
                                                                     print(leftBrace());
-                                                            #line 9718 "PrintCLike.cpp"
+                                                            #line 9870 "PrintCLike.cpp"
   append(L"\n");
   append(L"  c = lookback(iStack");
-                                                            #line 5563 "PrintCLike.cpp.template"
+                                                            #line 5666 "PrintCLike.cpp.template"
                                                                     print(leftbracket());
-                                                            #line 9723 "PrintCLike.cpp"
+                                                            #line 9875 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 5564 "PrintCLike.cpp.template"
+                                                            #line 5667 "PrintCLike.cpp.template"
                                                                     print(rightbracket());
-                                                            #line 9727 "PrintCLike.cpp"
+                                                            #line 9879 "PrintCLike.cpp"
   append(L", c)");
-                                                            #line 5565 "PrintCLike.cpp.template"
+                                                            #line 5668 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 9731 "PrintCLike.cpp"
+                                                            #line 9883 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 5567 "PrintCLike.cpp.template"
+                                                            #line 5670 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
-                                                            #line 9736 "PrintCLike.cpp"
+                                                            #line 9888 "PrintCLike.cpp"
   append(L"c == 0");
-                                                            #line 5568 "PrintCLike.cpp.template"
+                                                            #line 5671 "PrintCLike.cpp.template"
                                                                     print(ifRightParen());
-                                                            #line 9740 "PrintCLike.cpp"
+                                                            #line 9892 "PrintCLike.cpp"
   append(L" return count");
-                                                            #line 5569 "PrintCLike.cpp.template"
+                                                            #line 5672 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 9744 "PrintCLike.cpp"
+                                                            #line 9896 "PrintCLike.cpp"
   append(L"\n");
   append(L"  count += 1");
-                                                            #line 5571 "PrintCLike.cpp.template"
+                                                            #line 5674 "PrintCLike.cpp.template"
                                                                     print(semicolon());
-                                                            #line 9749 "PrintCLike.cpp"
+                                                            #line 9901 "PrintCLike.cpp"
   append(L"\n");
   append(L"  t -= ");
-                                                            #line 5573 "PrintCLike.cpp.template"
+                                                            #line 5676 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(stackElementSize));
                                                                     print(semicolon());
                                                                   }
@@ -9759,217 +9911,217 @@
                                                                   {
                                                                     if (isPython())
                                                                     {
-                                                            #line 9763 "PrintCLike.cpp"
+                                                            #line 9915 "PrintCLike.cpp"
   append(L"\n");
   append(L"node = self\n");
   append(L"while ");
-                                                            #line 5585 "PrintCLike.cpp.template"
+                                                            #line 5688 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 9771 "PrintCLike.cpp"
+                                                            #line 9923 "PrintCLike.cpp"
   append(L"\n");
   append(L"for ");
-                                                            #line 5589 "PrintCLike.cpp.template"
+                                                            #line 5692 "PrintCLike.cpp.template"
                                                                       print(ifLeftParen());
                                                                       if (isJavascript() || isTypescript())
                                                                       {
-                                                            #line 9778 "PrintCLike.cpp"
+                                                            #line 9930 "PrintCLike.cpp"
   append(L"var ");
-                                                            #line 5592 "PrintCLike.cpp.template"
+                                                            #line 5695 "PrintCLike.cpp.template"
                                                                       }
                                                                       else if (!isGo())
                                                                       {
-                                                            #line 9784 "PrintCLike.cpp"
+                                                            #line 9936 "PrintCLike.cpp"
   append(L"StackNode ");
-                                                            #line 5595 "PrintCLike.cpp.template"
+                                                            #line 5698 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (isCpp()) print(L"*");
-                                                            #line 9789 "PrintCLike.cpp"
+                                                            #line 9941 "PrintCLike.cpp"
   append(L"node");
-                                                            #line 5597 "PrintCLike.cpp.template"
+                                                            #line 5700 "PrintCLike.cpp.template"
                                                                       if (isTypescript())
                                                                       {
-                                                            #line 9794 "PrintCLike.cpp"
+                                                            #line 9946 "PrintCLike.cpp"
   append(L": StackNode | null");
-                                                            #line 5599 "PrintCLike.cpp.template"
+                                                            #line 5702 "PrintCLike.cpp.template"
                                                                       }
                                                                       print(assign());
-                                                            #line 9799 "PrintCLike.cpp"
+                                                            #line 9951 "PrintCLike.cpp"
   append(L"this; ");
-                                                            #line 5601 "PrintCLike.cpp.template"
+                                                            #line 5704 "PrintCLike.cpp.template"
                                                                     }
-                                                            #line 9803 "PrintCLike.cpp"
+                                                            #line 9955 "PrintCLike.cpp"
   append(L"node");
-                                                            #line 5602 "PrintCLike.cpp.template"
+                                                            #line 5705 "PrintCLike.cpp.template"
                                                                     if (isTypescript()) print(L"!");
                                                                     print(arrow());
-                                                            #line 9808 "PrintCLike.cpp"
+                                                            #line 9960 "PrintCLike.cpp"
   append(L"state >= 0");
-                                                            #line 5604 "PrintCLike.cpp.template"
+                                                            #line 5707 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 9813 "PrintCLike.cpp"
+                                                            #line 9965 "PrintCLike.cpp"
   append(L":");
-                                                            #line 5606 "PrintCLike.cpp.template"
+                                                            #line 5709 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 9819 "PrintCLike.cpp"
+                                                            #line 9971 "PrintCLike.cpp"
   append(L"; node = node");
-                                                            #line 5609 "PrintCLike.cpp.template"
+                                                            #line 5712 "PrintCLike.cpp.template"
                                                                       if (isTypescript()) print(L"!");
                                                                       print(arrow());
-                                                            #line 9824 "PrintCLike.cpp"
+                                                            #line 9976 "PrintCLike.cpp"
   append(L"link");
-                                                            #line 5611 "PrintCLike.cpp.template"
+                                                            #line 5714 "PrintCLike.cpp.template"
                                                                       print(ifRightParen());
                                                                     }
                                                                     print(leftBrace());
-                                                            #line 9830 "PrintCLike.cpp"
+                                                            #line 9982 "PrintCLike.cpp"
   append(L"\n");
   append(L"  code = ");
-                                                            #line 5615 "PrintCLike.cpp.template"
+                                                            #line 5718 "PrintCLike.cpp.template"
                                                                     print(thiz());
                                                                     print(isGo() ? L"L" : L"l");
-                                                            #line 9836 "PrintCLike.cpp"
+                                                            #line 9988 "PrintCLike.cpp"
   append(L"ookback(node");
-                                                            #line 5617 "PrintCLike.cpp.template"
+                                                            #line 5720 "PrintCLike.cpp.template"
                                                                     if (isTypescript()) print(L"!");
                                                                     print(arrow());
-                                                            #line 9841 "PrintCLike.cpp"
+                                                            #line 9993 "PrintCLike.cpp"
   append(L"code, code)");
-                                                            #line 5619 "PrintCLike.cpp.template"
+                                                            #line 5722 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
                                                                   else
                                                                   {
                                                                     if (isPython())
                                                                     {
-                                                            #line 9850 "PrintCLike.cpp"
+                                                            #line 10002 "PrintCLike.cpp"
   append(L"\n");
   append(L"t");
-                                                            #line 5626 "PrintCLike.cpp.template"
+                                                            #line 5729 "PrintCLike.cpp.template"
                                                                       print(assign());
                                                                       print(thiz());
-                                                            #line 9856 "PrintCLike.cpp"
+                                                            #line 10008 "PrintCLike.cpp"
   append(L"top");
-                                                            #line 5628 "PrintCLike.cpp.template"
+                                                            #line 5731 "PrintCLike.cpp.template"
                                                                       print(semicolon());
-                                                            #line 9860 "PrintCLike.cpp"
+                                                            #line 10012 "PrintCLike.cpp"
   append(L"\n");
   append(L"while ");
-                                                            #line 5630 "PrintCLike.cpp.template"
+                                                            #line 5733 "PrintCLike.cpp.template"
                                                                       print(ifLeftParen());
                                                                       print(intVar());
-                                                            #line 9866 "PrintCLike.cpp"
+                                                            #line 10018 "PrintCLike.cpp"
   append(L"t >= 0");
-                                                            #line 5632 "PrintCLike.cpp.template"
+                                                            #line 5735 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 9872 "PrintCLike.cpp"
+                                                            #line 10024 "PrintCLike.cpp"
   append(L"\n");
   append(L"for ");
-                                                            #line 5636 "PrintCLike.cpp.template"
+                                                            #line 5739 "PrintCLike.cpp.template"
                                                                       print(ifLeftParen());
                                                                       print(intVar());
-                                                            #line 9878 "PrintCLike.cpp"
+                                                            #line 10030 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 5638 "PrintCLike.cpp.template"
+                                                            #line 5741 "PrintCLike.cpp.template"
                                                                       print(assign());
                                                                       print(thiz());
-                                                            #line 9883 "PrintCLike.cpp"
+                                                            #line 10035 "PrintCLike.cpp"
   append(L"top; t >= 0; t -= ");
-                                                            #line 5640 "PrintCLike.cpp.template"
+                                                            #line 5743 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(stackElementSize));
                                                                     }
                                                                     print(ifRightParen());
                                                                     print(leftBrace());
-                                                            #line 9890 "PrintCLike.cpp"
+                                                            #line 10042 "PrintCLike.cpp"
   append(L"\n");
   append(L"  code = ");
-                                                            #line 5645 "PrintCLike.cpp.template"
+                                                            #line 5748 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 9895 "PrintCLike.cpp"
+                                                            #line 10047 "PrintCLike.cpp"
   append(L"lookback(");
-                                                            #line 5646 "PrintCLike.cpp.template"
+                                                            #line 5749 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 9899 "PrintCLike.cpp"
+                                                            #line 10051 "PrintCLike.cpp"
   append(L"iStack[t], code)");
-                                                            #line 5647 "PrintCLike.cpp.template"
+                                                            #line 5750 "PrintCLike.cpp.template"
                                                                     print(semicolon());
                                                                   }
-                                                            #line 9904 "PrintCLike.cpp"
+                                                            #line 10056 "PrintCLike.cpp"
   append(L"\n");
   append(L"  if ");
-                                                            #line 5650 "PrintCLike.cpp.template"
+                                                            #line 5753 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
-                                                            #line 9909 "PrintCLike.cpp"
+                                                            #line 10061 "PrintCLike.cpp"
   append(L"code == 0");
-                                                            #line 5651 "PrintCLike.cpp.template"
+                                                            #line 5754 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   increaseIndent();
                                                                   print(leftBrace());
-                                                            #line 9915 "PrintCLike.cpp"
+                                                            #line 10067 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5655 "PrintCLike.cpp.template"
+                                                            #line 5758 "PrintCLike.cpp.template"
                                                                   if (! isHaxe() && ! isScala())
                                                                   {
-                                                            #line 9921 "PrintCLike.cpp"
+                                                            #line 10073 "PrintCLike.cpp"
   append(L"break");
-                                                            #line 5657 "PrintCLike.cpp.template"
+                                                            #line 5760 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 9927 "PrintCLike.cpp"
+                                                            #line 10079 "PrintCLike.cpp"
   append(L"return count");
-                                                            #line 5660 "PrintCLike.cpp.template"
+                                                            #line 5763 "PrintCLike.cpp.template"
                                                                   }
                                                                   print(semicolon());
                                                                   print(rightBrace());
                                                                   decreaseIndent();
-                                                            #line 9934 "PrintCLike.cpp"
+                                                            #line 10086 "PrintCLike.cpp"
   append(L"\n");
   append(L"  count += 1");
-                                                            #line 5665 "PrintCLike.cpp.template"
+                                                            #line 5768 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   if (isPython())
                                                                   {
                                                                     if (useGlr)
                                                                     {
-                                                            #line 9943 "PrintCLike.cpp"
+                                                            #line 10095 "PrintCLike.cpp"
   append(L"\n");
   append(L"  node = node.link");
-                                                            #line 5671 "PrintCLike.cpp.template"
+                                                            #line 5774 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 9950 "PrintCLike.cpp"
+                                                            #line 10102 "PrintCLike.cpp"
   append(L"\n");
   append(L"  t -= ");
-                                                            #line 5675 "PrintCLike.cpp.template"
+                                                            #line 5778 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(stackElementSize));
                                                                     }
                                                                   }
                                                                 }
                                                                 print(rightBrace());
-                                                            #line 9959 "PrintCLike.cpp"
+                                                            #line 10111 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5681 "PrintCLike.cpp.template"
+                                                            #line 5784 "PrintCLike.cpp.template"
                                                                 print(returnKeyword());
-                                                            #line 9963 "PrintCLike.cpp"
+                                                            #line 10115 "PrintCLike.cpp"
   append(L"count");
-                                                            #line 5682 "PrintCLike.cpp.template"
+                                                            #line 5785 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 decreaseIndent();
                                                                 print(rightBrace());
                                                                 if (isJavascript() && useGlr)
                                                                 {
-                                                            #line 9971 "PrintCLike.cpp"
+                                                            #line 10123 "PrintCLike.cpp"
   append(L";");
-                                                            #line 5687 "PrintCLike.cpp.template"
+                                                            #line 5790 "PrintCLike.cpp.template"
                                                                 }
                                                               }
                                                             }
@@ -9993,103 +10145,103 @@
                                                                   print(leftBrace());
                                                                   wchar_t *kAsString = format.toString<wchar_t>(k);
                                                                   increaseIndent();
-                                                            #line 9997 "PrintCLike.cpp"
+                                                            #line 10149 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 5711 "PrintCLike.cpp.template"
+                                                            #line 5814 "PrintCLike.cpp.template"
                                                                   print(ifLeftParen());
                                                                   print(thiz());
-                                                            #line 10003 "PrintCLike.cpp"
+                                                            #line 10155 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 5713 "PrintCLike.cpp.template"
+                                                            #line 5816 "PrintCLike.cpp.template"
                                                                   print(kAsString);
-                                                            #line 10007 "PrintCLike.cpp"
+                                                            #line 10159 "PrintCLike.cpp"
   append(L" == 0");
-                                                            #line 5714 "PrintCLike.cpp.template"
+                                                            #line 5817 "PrintCLike.cpp.template"
                                                                   print(ifRightParen());
                                                                   print(leftBrace());
-                                                            #line 10012 "PrintCLike.cpp"
+                                                            #line 10164 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5717 "PrintCLike.cpp.template"
+                                                            #line 5820 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10017 "PrintCLike.cpp"
+                                                            #line 10169 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 5718 "PrintCLike.cpp.template"
+                                                            #line 5821 "PrintCLike.cpp.template"
                                                                   print(kAsString);
-                                                            #line 10021 "PrintCLike.cpp"
+                                                            #line 10173 "PrintCLike.cpp"
   append(L" = ");
-                                                            #line 5719 "PrintCLike.cpp.template"
+                                                            #line 5822 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10025 "PrintCLike.cpp"
+                                                            #line 10177 "PrintCLike.cpp"
   append(L"match");
-                                                            #line 5720 "PrintCLike.cpp.template"
+                                                            #line 5823 "PrintCLike.cpp.template"
                                                                   if (withWhitespace)
                                                                   {
-                                                            #line 10030 "PrintCLike.cpp"
+                                                            #line 10182 "PrintCLike.cpp"
   append(L"W");
-                                                            #line 5722 "PrintCLike.cpp.template"
+                                                            #line 5825 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isScala())
                                                                   {
-                                                            #line 10036 "PrintCLike.cpp"
+                                                            #line 10188 "PrintCLike.cpp"
   append(L"er");
-                                                            #line 5725 "PrintCLike.cpp.template"
+                                                            #line 5828 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 10040 "PrintCLike.cpp"
+                                                            #line 10192 "PrintCLike.cpp"
   append(L"(tokenSetId)");
-                                                            #line 5726 "PrintCLike.cpp.template"
+                                                            #line 5829 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 10044 "PrintCLike.cpp"
+                                                            #line 10196 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5728 "PrintCLike.cpp.template"
+                                                            #line 5831 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10049 "PrintCLike.cpp"
+                                                            #line 10201 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 5729 "PrintCLike.cpp.template"
+                                                            #line 5832 "PrintCLike.cpp.template"
                                                                   print(kAsString);
-                                                            #line 10053 "PrintCLike.cpp"
+                                                            #line 10205 "PrintCLike.cpp"
   append(L" = ");
-                                                            #line 5730 "PrintCLike.cpp.template"
+                                                            #line 5833 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10057 "PrintCLike.cpp"
+                                                            #line 10209 "PrintCLike.cpp"
   append(L"begin");
-                                                            #line 5731 "PrintCLike.cpp.template"
+                                                            #line 5834 "PrintCLike.cpp.template"
                                                                   print(semicolon());
-                                                            #line 10061 "PrintCLike.cpp"
+                                                            #line 10213 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5733 "PrintCLike.cpp.template"
+                                                            #line 5836 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10066 "PrintCLike.cpp"
+                                                            #line 10218 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 5734 "PrintCLike.cpp.template"
+                                                            #line 5837 "PrintCLike.cpp.template"
                                                                   print(kAsString);
-                                                            #line 10070 "PrintCLike.cpp"
+                                                            #line 10222 "PrintCLike.cpp"
   append(L" = ");
-                                                            #line 5735 "PrintCLike.cpp.template"
+                                                            #line 5838 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10074 "PrintCLike.cpp"
+                                                            #line 10226 "PrintCLike.cpp"
   append(L"end");
-                                                            #line 5736 "PrintCLike.cpp.template"
+                                                            #line 5839 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                   print(rightBrace());
                                                                   if (unlimitedLookahead)
                                                                   {
                                                                     if (k >= 2)
                                                                     {
-                                                            #line 10083 "PrintCLike.cpp"
+                                                            #line 10235 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5743 "PrintCLike.cpp.template"
+                                                            #line 5846 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10087 "PrintCLike.cpp"
+                                                            #line 10239 "PrintCLike.cpp"
   append(L"lk = prefix + ");
-                                                            #line 5744 "PrintCLike.cpp.template"
+                                                            #line 5847 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10091 "PrintCLike.cpp"
+                                                            #line 10243 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 5745 "PrintCLike.cpp.template"
+                                                            #line 5848 "PrintCLike.cpp.template"
                                                                       print(kAsString);
                                                                       print(semicolon());
                                                                     }
@@ -10098,53 +10250,53 @@
                                                                   {
                                                                     if (k == 2)
                                                                     {
-                                                            #line 10102 "PrintCLike.cpp"
+                                                            #line 10254 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5754 "PrintCLike.cpp.template"
+                                                            #line 5857 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10106 "PrintCLike.cpp"
+                                                            #line 10258 "PrintCLike.cpp"
   append(L"lk = (");
-                                                            #line 5755 "PrintCLike.cpp.template"
+                                                            #line 5858 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10110 "PrintCLike.cpp"
+                                                            #line 10262 "PrintCLike.cpp"
   append(L"l2 << ");
-                                                            #line 5756 "PrintCLike.cpp.template"
+                                                            #line 5859 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>(grammar->tokenSequenceFactory->tokenBits()));
-                                                            #line 10114 "PrintCLike.cpp"
+                                                            #line 10266 "PrintCLike.cpp"
   append(L") | ");
-                                                            #line 5757 "PrintCLike.cpp.template"
+                                                            #line 5860 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10118 "PrintCLike.cpp"
+                                                            #line 10270 "PrintCLike.cpp"
   append(L"l1");
-                                                            #line 5758 "PrintCLike.cpp.template"
+                                                            #line 5861 "PrintCLike.cpp.template"
                                                                       print(semicolon());
                                                                     }
                                                                     else if (k > 2)
                                                                     {
-                                                            #line 10125 "PrintCLike.cpp"
+                                                            #line 10277 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5763 "PrintCLike.cpp.template"
+                                                            #line 5866 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10129 "PrintCLike.cpp"
+                                                            #line 10281 "PrintCLike.cpp"
   append(L"lk |= ");
-                                                            #line 5764 "PrintCLike.cpp.template"
+                                                            #line 5867 "PrintCLike.cpp.template"
                                                                       print(thiz());
-                                                            #line 10133 "PrintCLike.cpp"
+                                                            #line 10285 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 5765 "PrintCLike.cpp.template"
+                                                            #line 5868 "PrintCLike.cpp.template"
                                                                       print(kAsString);
-                                                            #line 10137 "PrintCLike.cpp"
+                                                            #line 10289 "PrintCLike.cpp"
   append(L" << ");
-                                                            #line 5766 "PrintCLike.cpp.template"
+                                                            #line 5869 "PrintCLike.cpp.template"
                                                                       print(format.toString<wchar_t>((k - 1) * grammar->tokenSequenceFactory->tokenBits()));
                                                                       print(semicolon());
                                                                     }
                                                                   }
                                                                   decreaseIndent();
                                                                   print(rightBrace());
-                                                            #line 10146 "PrintCLike.cpp"
+                                                            #line 10298 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5773 "PrintCLike.cpp.template"
+                                                            #line 5876 "PrintCLike.cpp.template"
                                                                   if (! isGo())
                                                                     decreaseIndent();
                                                                   if (grammar->tables && k + 1 >= grammar->tables)
@@ -10170,380 +10322,380 @@
                                                                                     : stringType();
                                                                 openMethod(type, L"", L"getInput", L"", true);
                                                                 print(leftBrace());
-                                                            #line 10174 "PrintCLike.cpp"
+                                                            #line 10326 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 5799 "PrintCLike.cpp.template"
+                                                            #line 5902 "PrintCLike.cpp.template"
                                                                 print(thiz());
                                                                 if (useGlr && (isCSharp() || isCpp() || isHaxe() || isScala() || isTypescript()))
                                                                 {
-                                                            #line 10181 "PrintCLike.cpp"
+                                                            #line 10333 "PrintCLike.cpp"
   append(L"parser");
-                                                            #line 5802 "PrintCLike.cpp.template"
+                                                            #line 5905 "PrintCLike.cpp.template"
                                                                   print(arrow());
                                                                 }
-                                                            #line 10186 "PrintCLike.cpp"
+                                                            #line 10338 "PrintCLike.cpp"
   append(L"input");
-                                                            #line 5804 "PrintCLike.cpp.template"
+                                                            #line 5907 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 if (isJavascript())
                                                                 {
-                                                            #line 10193 "PrintCLike.cpp"
+                                                            #line 10345 "PrintCLike.cpp"
   append(L";");
-                                                            #line 5808 "PrintCLike.cpp.template"
+                                                            #line 5911 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 10197 "PrintCLike.cpp"
+                                                            #line 10349 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5810 "PrintCLike.cpp.template"
+                                                            #line 5913 "PrintCLike.cpp.template"
                                                                 openMethod(intType(), L"", L"getTokenOffset", L"", true);
                                                                 print(leftBrace());
-                                                            #line 10202 "PrintCLike.cpp"
+                                                            #line 10354 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 5813 "PrintCLike.cpp.template"
+                                                            #line 5916 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10207 "PrintCLike.cpp"
+                                                            #line 10359 "PrintCLike.cpp"
   append(L"b0");
-                                                            #line 5814 "PrintCLike.cpp.template"
+                                                            #line 5917 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 if (isJavascript())
                                                                 {
-                                                            #line 10214 "PrintCLike.cpp"
+                                                            #line 10366 "PrintCLike.cpp"
   append(L";");
-                                                            #line 5818 "PrintCLike.cpp.template"
+                                                            #line 5921 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 10218 "PrintCLike.cpp"
+                                                            #line 10370 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5820 "PrintCLike.cpp.template"
+                                                            #line 5923 "PrintCLike.cpp.template"
                                                                 openMethod(intType(), L"", L"getTokenEnd", L"", true);
                                                                 print(leftBrace());
-                                                            #line 10223 "PrintCLike.cpp"
+                                                            #line 10375 "PrintCLike.cpp"
   append(L"\n");
   append(L"  return ");
-                                                            #line 5823 "PrintCLike.cpp.template"
+                                                            #line 5926 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10228 "PrintCLike.cpp"
+                                                            #line 10380 "PrintCLike.cpp"
   append(L"e0");
-                                                            #line 5824 "PrintCLike.cpp.template"
+                                                            #line 5927 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                                 if (isJavascript())
                                                                 {
-                                                            #line 10235 "PrintCLike.cpp"
+                                                            #line 10387 "PrintCLike.cpp"
   append(L";");
-                                                            #line 5828 "PrintCLike.cpp.template"
+                                                            #line 5931 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 10239 "PrintCLike.cpp"
+                                                            #line 10391 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5830 "PrintCLike.cpp.template"
+                                                            #line 5933 "PrintCLike.cpp.template"
                                                               }
                                                               if (isJavascript())
                                                               {
                                                                 if (useGlr)
                                                                 {
-                                                            #line 10247 "PrintCLike.cpp"
+                                                            #line 10399 "PrintCLike.cpp"
   append(L"\n");
   append(L"this.reset = function");
-                                                            #line 5836 "PrintCLike.cpp.template"
+                                                            #line 5939 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 10254 "PrintCLike.cpp"
+                                                            #line 10406 "PrintCLike.cpp"
   append(L"\n");
   append(L"function reset");
-                                                            #line 5840 "PrintCLike.cpp.template"
+                                                            #line 5943 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 10259 "PrintCLike.cpp"
+                                                            #line 10411 "PrintCLike.cpp"
   append(L"(l, b, e)\n");
   append(L"{");
-                                                            #line 5842 "PrintCLike.cpp.template"
+                                                            #line 5945 "PrintCLike.cpp.template"
                                                               }
                                                               else if (isTypescript())
                                                               {
-                                                            #line 10266 "PrintCLike.cpp"
+                                                            #line 10418 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5846 "PrintCLike.cpp.template"
+                                                            #line 5949 "PrintCLike.cpp.template"
                                                                 if (! performanceTest && ! useGlr)
                                                                 {
-                                                            #line 10271 "PrintCLike.cpp"
+                                                            #line 10423 "PrintCLike.cpp"
   append(L"private ");
-                                                            #line 5848 "PrintCLike.cpp.template"
+                                                            #line 5951 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 10275 "PrintCLike.cpp"
+                                                            #line 10427 "PrintCLike.cpp"
   append(L"reset(l: number, b: number, e: number)\n");
   append(L"{");
-                                                            #line 5850 "PrintCLike.cpp.template"
+                                                            #line 5953 "PrintCLike.cpp.template"
                                                               }
                                                               else if (isHaxe())
                                                               {
-                                                            #line 10282 "PrintCLike.cpp"
+                                                            #line 10434 "PrintCLike.cpp"
   append(L"\n");
   append(L"public function reset(l, b, e)\n");
   append(L"{");
-                                                            #line 5855 "PrintCLike.cpp.template"
+                                                            #line 5958 "PrintCLike.cpp.template"
                                                               }
                                                               else
                                                               {
                                                                 openMethod(voidType(), isJava() ? L"final " : L"", L"reset", L"int l, int b, int e", false, useGlr ? L"ParsingThread" : className.c_str());
                                                                 print(leftBrace());
                                                               }
-                                                            #line 10293 "PrintCLike.cpp"
+                                                            #line 10445 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5862 "PrintCLike.cpp.template"
+                                                            #line 5965 "PrintCLike.cpp.template"
                                                               if (! isPython() && ! isScala())
                                                               {
-                                                            #line 10299 "PrintCLike.cpp"
+                                                            #line 10451 "PrintCLike.cpp"
   append(L"        ");
-                                                            #line 5864 "PrintCLike.cpp.template"
+                                                            #line 5967 "PrintCLike.cpp.template"
                                                                 print(wcslen(thiz()), L" ");
                                                               }
                                                               print(thiz());
-                                                            #line 10305 "PrintCLike.cpp"
+                                                            #line 10457 "PrintCLike.cpp"
   append(L"b0 = b; ");
-                                                            #line 5867 "PrintCLike.cpp.template"
+                                                            #line 5970 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 10309 "PrintCLike.cpp"
+                                                            #line 10461 "PrintCLike.cpp"
   append(L"e0 = b");
-                                                            #line 5868 "PrintCLike.cpp.template"
+                                                            #line 5971 "PrintCLike.cpp.template"
                                                               print(semicolon());
-                                                            #line 10313 "PrintCLike.cpp"
+                                                            #line 10465 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5870 "PrintCLike.cpp.template"
+                                                            #line 5973 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 10318 "PrintCLike.cpp"
+                                                            #line 10470 "PrintCLike.cpp"
   append(L"l1 = l; ");
-                                                            #line 5871 "PrintCLike.cpp.template"
+                                                            #line 5974 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 10322 "PrintCLike.cpp"
+                                                            #line 10474 "PrintCLike.cpp"
   append(L"b1 = b; ");
-                                                            #line 5872 "PrintCLike.cpp.template"
+                                                            #line 5975 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 10326 "PrintCLike.cpp"
+                                                            #line 10478 "PrintCLike.cpp"
   append(L"e1 = e");
-                                                            #line 5873 "PrintCLike.cpp.template"
+                                                            #line 5976 "PrintCLike.cpp.template"
                                                               print(semicolon());
                                                               for (size_t k = 2; k <= grammar->k; ++k)
                                                               {
-                                                            #line 10332 "PrintCLike.cpp"
+                                                            #line 10484 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5877 "PrintCLike.cpp.template"
+                                                            #line 5980 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10337 "PrintCLike.cpp"
+                                                            #line 10489 "PrintCLike.cpp"
   append(L"l");
-                                                            #line 5878 "PrintCLike.cpp.template"
+                                                            #line 5981 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>(k));
-                                                            #line 10341 "PrintCLike.cpp"
+                                                            #line 10493 "PrintCLike.cpp"
   append(L" = 0; ");
-                                                            #line 5879 "PrintCLike.cpp.template"
+                                                            #line 5982 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10345 "PrintCLike.cpp"
+                                                            #line 10497 "PrintCLike.cpp"
   append(L"b");
-                                                            #line 5880 "PrintCLike.cpp.template"
+                                                            #line 5983 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>(k));
-                                                            #line 10349 "PrintCLike.cpp"
+                                                            #line 10501 "PrintCLike.cpp"
   append(L" = 0; ");
-                                                            #line 5881 "PrintCLike.cpp.template"
+                                                            #line 5984 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10353 "PrintCLike.cpp"
+                                                            #line 10505 "PrintCLike.cpp"
   append(L"e");
-                                                            #line 5882 "PrintCLike.cpp.template"
+                                                            #line 5985 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>(k));
-                                                            #line 10357 "PrintCLike.cpp"
+                                                            #line 10509 "PrintCLike.cpp"
   append(L" = 0");
-                                                            #line 5883 "PrintCLike.cpp.template"
+                                                            #line 5986 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                               }
-                                                            #line 10362 "PrintCLike.cpp"
+                                                            #line 10514 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5886 "PrintCLike.cpp.template"
+                                                            #line 5989 "PrintCLike.cpp.template"
                                                               print(thiz());
-                                                            #line 10367 "PrintCLike.cpp"
+                                                            #line 10519 "PrintCLike.cpp"
   append(L"end = e");
-                                                            #line 5887 "PrintCLike.cpp.template"
+                                                            #line 5990 "PrintCLike.cpp.template"
                                                               print(semicolon());
                                                               if (hasBacktracking)
                                                               {
-                                                            #line 10373 "PrintCLike.cpp"
+                                                            #line 10525 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5891 "PrintCLike.cpp.template"
+                                                            #line 5994 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10378 "PrintCLike.cpp"
+                                                            #line 10530 "PrintCLike.cpp"
   append(L"ex = -1");
-                                                            #line 5892 "PrintCLike.cpp.template"
+                                                            #line 5995 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 if (memoization)
                                                                 {
                                                                   if (isJavascript() || isTypescript())
                                                                   {
-                                                            #line 10386 "PrintCLike.cpp"
+                                                            #line 10538 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5898 "PrintCLike.cpp.template"
+                                                            #line 6001 "PrintCLike.cpp.template"
                                                                     print(thiz());
-                                                            #line 10391 "PrintCLike.cpp"
+                                                            #line 10543 "PrintCLike.cpp"
   append(L"memo = {};");
-                                                            #line 5899 "PrintCLike.cpp.template"
+                                                            #line 6002 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isCSharp())
                                                                   {
-                                                            #line 10397 "PrintCLike.cpp"
+                                                            #line 10549 "PrintCLike.cpp"
   append(L"\n");
   append(L"  memo.Clear();");
-                                                            #line 5903 "PrintCLike.cpp.template"
+                                                            #line 6006 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isScala())
                                                                   {
-                                                            #line 10404 "PrintCLike.cpp"
+                                                            #line 10556 "PrintCLike.cpp"
   append(L"\n");
   append(L"  memo.clear()");
-                                                            #line 5907 "PrintCLike.cpp.template"
+                                                            #line 6010 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isHaxe())
                                                                   {
-                                                            #line 10411 "PrintCLike.cpp"
+                                                            #line 10563 "PrintCLike.cpp"
   append(L"\n");
   append(L"  memo = new Map();");
-                                                            #line 5911 "PrintCLike.cpp.template"
+                                                            #line 6014 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isGo())
                                                                   {
-                                                            #line 10418 "PrintCLike.cpp"
+                                                            #line 10570 "PrintCLike.cpp"
   append(L"\n");
   append(L"  this.memo = make(map[int]int)");
-                                                            #line 5915 "PrintCLike.cpp.template"
+                                                            #line 6018 "PrintCLike.cpp.template"
                                                                   }
                                                                   else if (isPython())
                                                                   {
-                                                            #line 10425 "PrintCLike.cpp"
+                                                            #line 10577 "PrintCLike.cpp"
   append(L"\n");
   append(L"  self.memo = {}");
-                                                            #line 5919 "PrintCLike.cpp.template"
+                                                            #line 6022 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 10432 "PrintCLike.cpp"
+                                                            #line 10584 "PrintCLike.cpp"
   append(L"\n");
   append(L"  memo.clear();");
-                                                            #line 5923 "PrintCLike.cpp.template"
+                                                            #line 6026 "PrintCLike.cpp.template"
                                                                   }
                                                                 }
                                                                 if (grammar->noThrow)
                                                                 {
-                                                            #line 10440 "PrintCLike.cpp"
+                                                            #line 10592 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5928 "PrintCLike.cpp.template"
+                                                            #line 6031 "PrintCLike.cpp.template"
                                                                   print(thiz());
-                                                            #line 10445 "PrintCLike.cpp"
+                                                            #line 10597 "PrintCLike.cpp"
   append(L"viable = ");
-                                                            #line 5929 "PrintCLike.cpp.template"
+                                                            #line 6032 "PrintCLike.cpp.template"
                                                                   if (isPython())
                                                                   {
-                                                            #line 10450 "PrintCLike.cpp"
+                                                            #line 10602 "PrintCLike.cpp"
   append(L"T");
-                                                            #line 5931 "PrintCLike.cpp.template"
+                                                            #line 6034 "PrintCLike.cpp.template"
                                                                   }
                                                                   else
                                                                   {
-                                                            #line 10456 "PrintCLike.cpp"
+                                                            #line 10608 "PrintCLike.cpp"
   append(L"t");
-                                                            #line 5934 "PrintCLike.cpp.template"
+                                                            #line 6037 "PrintCLike.cpp.template"
                                                                   }
-                                                            #line 10460 "PrintCLike.cpp"
+                                                            #line 10612 "PrintCLike.cpp"
   append(L"rue");
-                                                            #line 5935 "PrintCLike.cpp.template"
+                                                            #line 6038 "PrintCLike.cpp.template"
                                                                   print(semicolon());
                                                                 }
                                                               }
                                                               if (tree && ! useGlr)
                                                               {
-                                                            #line 10468 "PrintCLike.cpp"
+                                                            #line 10620 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5941 "PrintCLike.cpp.template"
+                                                            #line 6044 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10473 "PrintCLike.cpp"
+                                                            #line 10625 "PrintCLike.cpp"
   append(L"eventHandler");
-                                                            #line 5942 "PrintCLike.cpp.template"
+                                                            #line 6045 "PrintCLike.cpp.template"
                                                                 if (isTypescript() && isLrParser) print(L"!");
                                                                 print(arrow());
                                                                 if (isGo())
                                                                 {
-                                                            #line 10480 "PrintCLike.cpp"
+                                                            #line 10632 "PrintCLike.cpp"
   append(L"R");
-                                                            #line 5946 "PrintCLike.cpp.template"
+                                                            #line 6049 "PrintCLike.cpp.template"
                                                                 }
                                                                 else
                                                                 {
-                                                            #line 10486 "PrintCLike.cpp"
+                                                            #line 10638 "PrintCLike.cpp"
   append(L"r");
-                                                            #line 5949 "PrintCLike.cpp.template"
+                                                            #line 6052 "PrintCLike.cpp.template"
                                                                 }
-                                                            #line 10490 "PrintCLike.cpp"
+                                                            #line 10642 "PrintCLike.cpp"
   append(L"eset(");
-                                                            #line 5950 "PrintCLike.cpp.template"
+                                                            #line 6053 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10494 "PrintCLike.cpp"
+                                                            #line 10646 "PrintCLike.cpp"
   append(L"input)");
-                                                            #line 5951 "PrintCLike.cpp.template"
+                                                            #line 6054 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                               }
                                                               if (useGlr)
                                                               {
-                                                            #line 10501 "PrintCLike.cpp"
+                                                            #line 10653 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5956 "PrintCLike.cpp.template"
+                                                            #line 6059 "PrintCLike.cpp.template"
                                                                 if (isCSharp() || isCpp() || isHaxe() || isScala() || isTypescript() || isGo())
                                                                 {
                                                                   print(thiz());
-                                                            #line 10508 "PrintCLike.cpp"
+                                                            #line 10660 "PrintCLike.cpp"
   append(L"parser");
-                                                            #line 5959 "PrintCLike.cpp.template"
+                                                            #line 6062 "PrintCLike.cpp.template"
                                                                   print(arrow());
                                                                 }
-                                                            #line 10513 "PrintCLike.cpp"
+                                                            #line 10665 "PrintCLike.cpp"
   append(L"maxId = 0");
-                                                            #line 5961 "PrintCLike.cpp.template"
+                                                            #line 6064 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 10517 "PrintCLike.cpp"
+                                                            #line 10669 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 5963 "PrintCLike.cpp.template"
+                                                            #line 6066 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10522 "PrintCLike.cpp"
+                                                            #line 10674 "PrintCLike.cpp"
   append(L"id = ");
-                                                            #line 5964 "PrintCLike.cpp.template"
+                                                            #line 6067 "PrintCLike.cpp.template"
                                                                 if (isCSharp() || isCpp() || isHaxe() || isScala() || isTypescript() || isGo())
                                                                 {
                                                                   print(thiz());
-                                                            #line 10528 "PrintCLike.cpp"
+                                                            #line 10680 "PrintCLike.cpp"
   append(L"parser");
-                                                            #line 5967 "PrintCLike.cpp.template"
+                                                            #line 6070 "PrintCLike.cpp.template"
                                                                   print(arrow());
                                                                 }
-                                                            #line 10533 "PrintCLike.cpp"
+                                                            #line 10685 "PrintCLike.cpp"
   append(L"maxId");
-                                                            #line 5969 "PrintCLike.cpp.template"
+                                                            #line 6072 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                               }
                                                               print(rightBrace());
                                                               if (isJavascript() && useGlr)
                                                               {
-                                                            #line 10541 "PrintCLike.cpp"
+                                                            #line 10693 "PrintCLike.cpp"
   append(L";");
-                                                            #line 5974 "PrintCLike.cpp.template"
+                                                            #line 6077 "PrintCLike.cpp.template"
                                                               }
-                                                            #line 10545 "PrintCLike.cpp"
+                                                            #line 10697 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5976 "PrintCLike.cpp.template"
+                                                            #line 6079 "PrintCLike.cpp.template"
                                                               if (useGlr || isJavascript() || isTypescript() || isHaxe() || isGo() || isPython())
                                                               {
                                                               }
@@ -10551,15 +10703,15 @@
                                                               {
                                                                 openMethod(voidType(), L"", L"reset", L"");
                                                                 print(leftBrace());
-                                                            #line 10555 "PrintCLike.cpp"
+                                                            #line 10707 "PrintCLike.cpp"
   append(L"\n");
   append(L"  reset(0, 0, 0)");
-                                                            #line 5984 "PrintCLike.cpp.template"
+                                                            #line 6087 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
-                                                            #line 10561 "PrintCLike.cpp"
+                                                            #line 10713 "PrintCLike.cpp"
   append(L"\n");
-                                                            #line 5987 "PrintCLike.cpp.template"
+                                                            #line 6090 "PrintCLike.cpp.template"
                                                               }
                                                               if (! isGo())
                                                                 decreaseIndent();
@@ -10585,62 +10737,62 @@
                                                                     Token::Code plusplus = p == 0 ? -1 : p->tokenCode;
                                                                     p = grammar->stringByName.byStringValue(L"--");
                                                                     Token::Code minusminus = p == 0 ? -1 : p->tokenCode;
-                                                            #line 10589 "PrintCLike.cpp"
+                                                            #line 10741 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 6013 "PrintCLike.cpp.template"
+                                                            #line 6116 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
-                                                            #line 10594 "PrintCLike.cpp"
+                                                            #line 10746 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 6014 "PrintCLike.cpp.template"
+                                                            #line 6117 "PrintCLike.cpp.template"
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10599 "PrintCLike.cpp"
+                                                            #line 10751 "PrintCLike.cpp"
   append(L" == ");
-                                                            #line 6016 "PrintCLike.cpp.template"
+                                                            #line 6119 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->externalTokenCode[plusplus]));
                                                                     if (isPython())
                                                                     {
-                                                            #line 10605 "PrintCLike.cpp"
+                                                            #line 10757 "PrintCLike.cpp"
   append(L" or ");
-                                                            #line 6019 "PrintCLike.cpp.template"
+                                                            #line 6122 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10611 "PrintCLike.cpp"
+                                                            #line 10763 "PrintCLike.cpp"
   append(L" || ");
-                                                            #line 6022 "PrintCLike.cpp.template"
+                                                            #line 6125 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10617 "PrintCLike.cpp"
+                                                            #line 10769 "PrintCLike.cpp"
   append(L" == ");
-                                                            #line 6025 "PrintCLike.cpp.template"
+                                                            #line 6128 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->externalTokenCode[minusminus]));
-                                                            #line 10621 "PrintCLike.cpp"
+                                                            #line 10773 "PrintCLike.cpp"
   append(L")");
-                                                            #line 6026 "PrintCLike.cpp.template"
+                                                            #line 6129 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 10626 "PrintCLike.cpp"
+                                                            #line 10778 "PrintCLike.cpp"
   append(L" and ");
-                                                            #line 6028 "PrintCLike.cpp.template"
+                                                            #line 6131 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10632 "PrintCLike.cpp"
+                                                            #line 10784 "PrintCLike.cpp"
   append(L" && ");
-                                                            #line 6031 "PrintCLike.cpp.template"
+                                                            #line 6134 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
-                                                            #line 10637 "PrintCLike.cpp"
+                                                            #line 10789 "PrintCLike.cpp"
   append(L"followsLineTerminator");
-                                                            #line 6033 "PrintCLike.cpp.template"
+                                                            #line 6136 "PrintCLike.cpp.template"
                                                                     if (! isScala())
                                                                     {
-                                                            #line 10642 "PrintCLike.cpp"
+                                                            #line 10794 "PrintCLike.cpp"
   append(L"()");
-                                                            #line 6035 "PrintCLike.cpp.template"
+                                                            #line 6138 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(ifRightParen());
                                                                     tss.insert(grammar->tokenSequence(plusplus));
@@ -10652,55 +10804,55 @@
                                                                 case RETURN:
                                                                 case THROW:
                                                                   {
-                                                            #line 10656 "PrintCLike.cpp"
+                                                            #line 10808 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 6047 "PrintCLike.cpp.template"
+                                                            #line 6150 "PrintCLike.cpp.template"
                                                                     print(ifLeftParen());
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10663 "PrintCLike.cpp"
+                                                            #line 10815 "PrintCLike.cpp"
   append(L" != ");
-                                                            #line 6050 "PrintCLike.cpp.template"
+                                                            #line 6153 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->externalTokenCode[semicolonToken]));
                                                                     if (isPython())
                                                                     {
-                                                            #line 10669 "PrintCLike.cpp"
+                                                            #line 10821 "PrintCLike.cpp"
   append(L" and ");
-                                                            #line 6053 "PrintCLike.cpp.template"
+                                                            #line 6156 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10675 "PrintCLike.cpp"
+                                                            #line 10827 "PrintCLike.cpp"
   append(L" && ");
-                                                            #line 6056 "PrintCLike.cpp.template"
+                                                            #line 6159 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10681 "PrintCLike.cpp"
+                                                            #line 10833 "PrintCLike.cpp"
   append(L" >= 0");
-                                                            #line 6059 "PrintCLike.cpp.template"
+                                                            #line 6162 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 10686 "PrintCLike.cpp"
+                                                            #line 10838 "PrintCLike.cpp"
   append(L" and ");
-                                                            #line 6061 "PrintCLike.cpp.template"
+                                                            #line 6164 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10692 "PrintCLike.cpp"
+                                                            #line 10844 "PrintCLike.cpp"
   append(L" && ");
-                                                            #line 6064 "PrintCLike.cpp.template"
+                                                            #line 6167 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
-                                                            #line 10697 "PrintCLike.cpp"
+                                                            #line 10849 "PrintCLike.cpp"
   append(L"followsLineTerminator");
-                                                            #line 6066 "PrintCLike.cpp.template"
+                                                            #line 6169 "PrintCLike.cpp.template"
                                                                     if (! isScala())
                                                                     {
-                                                            #line 10702 "PrintCLike.cpp"
+                                                            #line 10854 "PrintCLike.cpp"
   append(L"()");
-                                                            #line 6068 "PrintCLike.cpp.template"
+                                                            #line 6171 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(ifRightParen());
                                                                     tss.insert(grammar->tokenSequence(semicolonToken));
@@ -10713,176 +10865,176 @@
                                                                     Token::Code eof = p == 0 ? -1 : p->tokenCode;
                                                                     p = grammar->stringByName.byStringValue(L"}");
                                                                     Token::Code rbrace = p == 0 ? -1 : p->tokenCode;
-                                                            #line 10717 "PrintCLike.cpp"
+                                                            #line 10869 "PrintCLike.cpp"
   append(L"\n");
   append(L"if ");
-                                                            #line 6081 "PrintCLike.cpp.template"
+                                                            #line 6184 "PrintCLike.cpp.template"
                                                                     print(isPython() ? L"(" : ifLeftParen());
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10724 "PrintCLike.cpp"
+                                                            #line 10876 "PrintCLike.cpp"
   append(L" == ");
-                                                            #line 6084 "PrintCLike.cpp.template"
+                                                            #line 6187 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->externalTokenCode[rbrace]));
                                                                     if (isPython())
                                                                     {
-                                                            #line 10730 "PrintCLike.cpp"
+                                                            #line 10882 "PrintCLike.cpp"
   append(L" or");
-                                                            #line 6087 "PrintCLike.cpp.template"
+                                                            #line 6190 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isGo())
                                                                     {
-                                                            #line 10736 "PrintCLike.cpp"
+                                                            #line 10888 "PrintCLike.cpp"
   append(L" ||");
-                                                            #line 6090 "PrintCLike.cpp.template"
+                                                            #line 6193 "PrintCLike.cpp.template"
                                                                     }
                                                                     printCodeSequenceAnnotation(grammar->tokenSequence(rbrace));
                                                                     if (isGo() || isPython())
                                                                     {
-                                                            #line 10743 "PrintCLike.cpp"
+                                                            #line 10895 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 6095 "PrintCLike.cpp.template"
+                                                            #line 6198 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10750 "PrintCLike.cpp"
+                                                            #line 10902 "PrintCLike.cpp"
   append(L"\n");
   append(L" || ");
-                                                            #line 6099 "PrintCLike.cpp.template"
+                                                            #line 6202 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10757 "PrintCLike.cpp"
+                                                            #line 10909 "PrintCLike.cpp"
   append(L" == ");
-                                                            #line 6102 "PrintCLike.cpp.template"
+                                                            #line 6205 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->externalTokenCode[eof]));
                                                                     if (isPython())
                                                                     {
-                                                            #line 10763 "PrintCLike.cpp"
+                                                            #line 10915 "PrintCLike.cpp"
   append(L" or");
-                                                            #line 6105 "PrintCLike.cpp.template"
+                                                            #line 6208 "PrintCLike.cpp.template"
                                                                     }
                                                                     else if (isGo())
                                                                     {
-                                                            #line 10769 "PrintCLike.cpp"
+                                                            #line 10921 "PrintCLike.cpp"
   append(L" ||");
-                                                            #line 6108 "PrintCLike.cpp.template"
+                                                            #line 6211 "PrintCLike.cpp.template"
                                                                     }
                                                                     printCodeSequenceAnnotation(grammar->tokenSequence(eof));
                                                                     if (isGo() || isPython())
                                                                     {
-                                                            #line 10776 "PrintCLike.cpp"
+                                                            #line 10928 "PrintCLike.cpp"
   append(L"\n");
   append(L"    ");
-                                                            #line 6113 "PrintCLike.cpp.template"
+                                                            #line 6216 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10783 "PrintCLike.cpp"
+                                                            #line 10935 "PrintCLike.cpp"
   append(L"\n");
   append(L" || ");
-                                                            #line 6117 "PrintCLike.cpp.template"
+                                                            #line 6220 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10790 "PrintCLike.cpp"
+                                                            #line 10942 "PrintCLike.cpp"
   append(L" != ");
-                                                            #line 6120 "PrintCLike.cpp.template"
+                                                            #line 6223 "PrintCLike.cpp.template"
                                                                     print(format.toString<wchar_t>(grammar->externalTokenCode[semicolonToken]));
                                                                     if (isPython())
                                                                     {
-                                                            #line 10796 "PrintCLike.cpp"
+                                                            #line 10948 "PrintCLike.cpp"
   append(L" and ");
-                                                            #line 6123 "PrintCLike.cpp.template"
+                                                            #line 6226 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10802 "PrintCLike.cpp"
+                                                            #line 10954 "PrintCLike.cpp"
   append(L" && ");
-                                                            #line 6126 "PrintCLike.cpp.template"
+                                                            #line 6229 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
                                                                     print(token());
-                                                            #line 10808 "PrintCLike.cpp"
+                                                            #line 10960 "PrintCLike.cpp"
   append(L" >= 0");
-                                                            #line 6129 "PrintCLike.cpp.template"
+                                                            #line 6232 "PrintCLike.cpp.template"
                                                                     if (isPython())
                                                                     {
-                                                            #line 10813 "PrintCLike.cpp"
+                                                            #line 10965 "PrintCLike.cpp"
   append(L" and ");
-                                                            #line 6131 "PrintCLike.cpp.template"
+                                                            #line 6234 "PrintCLike.cpp.template"
                                                                     }
                                                                     else
                                                                     {
-                                                            #line 10819 "PrintCLike.cpp"
+                                                            #line 10971 "PrintCLike.cpp"
   append(L" && ");
-                                                            #line 6134 "PrintCLike.cpp.template"
+                                                            #line 6237 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (afterRbrace)
                                                                     {
-                                                            #line 10825 "PrintCLike.cpp"
+                                                            #line 10977 "PrintCLike.cpp"
   append(L"(");
-                                                            #line 6137 "PrintCLike.cpp.template"
+                                                            #line 6240 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(thiz());
-                                                            #line 10830 "PrintCLike.cpp"
+                                                            #line 10982 "PrintCLike.cpp"
   append(L"followsLineTerminator");
-                                                            #line 6139 "PrintCLike.cpp.template"
+                                                            #line 6242 "PrintCLike.cpp.template"
                                                                     if (! isScala())
                                                                     {
-                                                            #line 10835 "PrintCLike.cpp"
+                                                            #line 10987 "PrintCLike.cpp"
   append(L"()");
-                                                            #line 6141 "PrintCLike.cpp.template"
+                                                            #line 6244 "PrintCLike.cpp.template"
                                                                     }
                                                                     if (afterRbrace)
                                                                     {
                                                                       if (isPython())
                                                                       {
-                                                            #line 10843 "PrintCLike.cpp"
+                                                            #line 10995 "PrintCLike.cpp"
   append(L" || ");
-                                                            #line 6146 "PrintCLike.cpp.template"
+                                                            #line 6249 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
-                                                            #line 10849 "PrintCLike.cpp"
+                                                            #line 11001 "PrintCLike.cpp"
   append(L" or ");
-                                                            #line 6149 "PrintCLike.cpp.template"
+                                                            #line 6252 "PrintCLike.cpp.template"
                                                                       }
                                                                       if (isCpp() || isCSharp() || isPython() || (isJava() && codepoints))
                                                                       {
                                                                         print(thiz());
-                                                            #line 10856 "PrintCLike.cpp"
+                                                            #line 11008 "PrintCLike.cpp"
   append(L"input[");
-                                                            #line 6153 "PrintCLike.cpp.template"
+                                                            #line 6256 "PrintCLike.cpp.template"
                                                                         print(thiz());
-                                                            #line 10860 "PrintCLike.cpp"
+                                                            #line 11012 "PrintCLike.cpp"
   append(L"b0]");
-                                                            #line 6154 "PrintCLike.cpp.template"
+                                                            #line 6257 "PrintCLike.cpp.template"
                                                                       }
                                                                       else
                                                                       {
                                                                         print(thiz());
-                                                            #line 10867 "PrintCLike.cpp"
+                                                            #line 11019 "PrintCLike.cpp"
   append(L"input.char");
-                                                            #line 6158 "PrintCLike.cpp.template"
+                                                            #line 6261 "PrintCLike.cpp.template"
                                                                         if (isTypescript() || isJavascript() || isHaxe())
                                                                         {
-                                                            #line 10872 "PrintCLike.cpp"
+                                                            #line 11024 "PrintCLike.cpp"
   append(L"Code");
-                                                            #line 6160 "PrintCLike.cpp.template"
+                                                            #line 6263 "PrintCLike.cpp.template"
                                                                         }
-                                                            #line 10876 "PrintCLike.cpp"
+                                                            #line 11028 "PrintCLike.cpp"
   append(L"At(");
-                                                            #line 6161 "PrintCLike.cpp.template"
+                                                            #line 6264 "PrintCLike.cpp.template"
                                                                         print(thiz());
-                                                            #line 10880 "PrintCLike.cpp"
+                                                            #line 11032 "PrintCLike.cpp"
   append(L"b0)");
-                                                            #line 6163 "PrintCLike.cpp.template"
+                                                            #line 6266 "PrintCLike.cpp.template"
                                                                       }
-                                                            #line 10884 "PrintCLike.cpp"
+                                                            #line 11036 "PrintCLike.cpp"
   append(L" == 0x7D)");
-                                                            #line 6164 "PrintCLike.cpp.template"
+                                                            #line 6267 "PrintCLike.cpp.template"
                                                                     }
                                                                     print(isPython() ? L"):" : ifRightParen());
                                                                   }
@@ -10893,45 +11045,45 @@
                                                                 print(isScala() || isGo() ? L" { ": L" ");
                                                                 if (! tss.empty()) printCodeSequenceAnnotation(tss);
                                                                 print(isScala() || isGo() || isPython() ? L"": L"\n{");
-                                                            #line 10897 "PrintCLike.cpp"
+                                                            #line 11049 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 6175 "PrintCLike.cpp.template"
+                                                            #line 6278 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10902 "PrintCLike.cpp"
+                                                            #line 11054 "PrintCLike.cpp"
   append(L"l1 = ");
-                                                            #line 6176 "PrintCLike.cpp.template"
+                                                            #line 6279 "PrintCLike.cpp.template"
                                                                 print(format.toString<wchar_t>(grammar->externalTokenCode[semicolonToken]));
                                                                 print(semicolon());
-                                                            #line 10907 "PrintCLike.cpp"
+                                                            #line 11059 "PrintCLike.cpp"
   append(L" ");
-                                                            #line 6178 "PrintCLike.cpp.template"
+                                                            #line 6281 "PrintCLike.cpp.template"
                                                                 printCodeSequenceAnnotation(grammar->tokenSequence(semicolonToken));
-                                                            #line 10911 "PrintCLike.cpp"
+                                                            #line 11063 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 6180 "PrintCLike.cpp.template"
+                                                            #line 6283 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10916 "PrintCLike.cpp"
+                                                            #line 11068 "PrintCLike.cpp"
   append(L"e1 = ");
-                                                            #line 6181 "PrintCLike.cpp.template"
+                                                            #line 6284 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10920 "PrintCLike.cpp"
+                                                            #line 11072 "PrintCLike.cpp"
   append(L"b1");
-                                                            #line 6182 "PrintCLike.cpp.template"
+                                                            #line 6285 "PrintCLike.cpp.template"
                                                                 print(semicolon());
-                                                            #line 10924 "PrintCLike.cpp"
+                                                            #line 11076 "PrintCLike.cpp"
   append(L"\n");
   append(L"  ");
-                                                            #line 6184 "PrintCLike.cpp.template"
+                                                            #line 6287 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10929 "PrintCLike.cpp"
+                                                            #line 11081 "PrintCLike.cpp"
   append(L"end = ");
-                                                            #line 6185 "PrintCLike.cpp.template"
+                                                            #line 6288 "PrintCLike.cpp.template"
                                                                 print(thiz());
-                                                            #line 10933 "PrintCLike.cpp"
+                                                            #line 11085 "PrintCLike.cpp"
   append(L"e1");
-                                                            #line 6186 "PrintCLike.cpp.template"
+                                                            #line 6289 "PrintCLike.cpp.template"
                                                                 print(semicolon());
                                                                 print(rightBrace());
                                                               }

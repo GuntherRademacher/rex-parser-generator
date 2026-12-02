@@ -1,4 +1,4 @@
-// This file was generated on Fri Nov 20, 2026 22:42 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: CodeTemplate.ebnf -cpp -a rex
 
 #ifndef CODETEMPLATE_HPP
@@ -157,6 +157,23 @@ public:
     return e.getOffending() < 0 ? 0 : TOKEN[e.getOffending()];
   }
 
+  static void getExpectedTokenCodes(const ParseException &e, int *set, int size)
+  {
+    if (e.expected < 0)
+    {
+      getTokenSetCodes(- e.state, set, size);
+    }
+    else if (size == 1)
+    {
+      set[0] = -1;
+    }
+    else if (size > 1)
+    {
+      set[0] = e.expected;
+      set[1] = -1;
+    }
+  }
+
   static void getExpectedTokenSet(const ParseException &e, const wchar_t **set, int size)
   {
     if (e.expected < 0)
@@ -248,7 +265,7 @@ public:
   {
                                                             #line 86 "CodeTemplate.ebnf"
                                                             clear();
-                                                            #line 252 "CodeTemplate.hpp"
+                                                            #line 269 "CodeTemplate.hpp"
     lookahead1(5);                  // FragmentWithoutLF | FragmentWithLF | BeginVariable | EOF | '^' | '^^' | '~' |
                                     // '~~'
     if (l1 != 7                     // EOF
@@ -274,7 +291,7 @@ public:
       }
                                                             #line 88 "CodeTemplate.ebnf"
                                                             fragmentType = (CodeFragment::FragmentType) (1 - fragmentType);
-                                                            #line 278 "CodeTemplate.hpp"
+                                                            #line 295 "CodeTemplate.hpp"
       lookahead1(5);                // FragmentWithoutLF | FragmentWithLF | BeginVariable | EOF | '^' | '^^' | '~' |
                                     // '~~'
       if (l1 != 7                   // EOF
@@ -289,7 +306,7 @@ public:
                                                             CodeFragment *f = fragmentList->next;
                                                             fragmentList->next = 0;
                                                             fragmentList = f;
-                                                            #line 293 "CodeTemplate.hpp"
+                                                            #line 310 "CodeTemplate.hpp"
   }
 
 private:
@@ -305,7 +322,7 @@ private:
           consume(12);              // '~~'
                                                             #line 96 "CodeTemplate.ebnf"
                                                             enqueue(b0, e0 - 1);
-                                                            #line 309 "CodeTemplate.hpp"
+                                                            #line 326 "CodeTemplate.hpp"
         }
         break;
       case 10:                      // '^^'
@@ -313,7 +330,7 @@ private:
           consume(10);              // '^^'
                                                             #line 97 "CodeTemplate.ebnf"
                                                             enqueue(b0, e0 - 1);
-                                                            #line 317 "CodeTemplate.hpp"
+                                                            #line 334 "CodeTemplate.hpp"
         }
         break;
       case 1:                       // FragmentWithoutLF
@@ -321,7 +338,7 @@ private:
           consume(1);               // FragmentWithoutLF
                                                             #line 98 "CodeTemplate.ebnf"
                                                             enqueue(b0, e0);
-                                                            #line 325 "CodeTemplate.hpp"
+                                                            #line 342 "CodeTemplate.hpp"
         }
         break;
       case 2:                       // FragmentWithLF
@@ -330,7 +347,7 @@ private:
                                                             #line 100 "CodeTemplate.ebnf"
                                                             enqueue(b0, e0);
                                                             lfLocation.push_back(e0 - 1);
-                                                            #line 334 "CodeTemplate.hpp"
+                                                            #line 351 "CodeTemplate.hpp"
         }
         break;
       default:
@@ -349,7 +366,7 @@ private:
                                                             fragmentType = CodeFragment::VARIABLE;
                                                             enqueue(b0, e0);
                                                             fragmentType = CodeFragment::HOST;
-                                                            #line 353 "CodeTemplate.hpp"
+                                                            #line 370 "CodeTemplate.hpp"
           lookahead1(3);            // Whitespace | EndVariable
           if (l1 == 4)              // Whitespace
           {
@@ -495,11 +512,37 @@ private:
         }
       }
     }
-    if (size > 0)
+        if (size > 0)
     {
       set[0] = 0;
     }
   }
+
+  static void getTokenSetCodes(int tokenSetId, int *set, int size)
+  {
+    int s = tokenSetId < 0 ? - tokenSetId : INITIAL[tokenSetId] & 63;
+    for (int i = 0; i < 13; i += 32)
+    {
+      int j = i;
+      for (unsigned int f = ec(i >> 5, s); f != 0; f >>= 1, ++j)
+      {
+        if ((f & 1) != 0)
+        {
+          if (size > 1)
+          {
+            set[0] = j;
+            ++set;
+            --size;
+          }
+        }
+      }
+    }
+    if (size > 0)
+    {
+      set[0] = -1;
+    }
+  }
+
 
   static int ec(int t, int s)
   {
