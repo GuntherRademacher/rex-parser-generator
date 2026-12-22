@@ -8,8 +8,8 @@
 #ifndef REXVERSION_HPP
 #define REXVERSION_HPP
 #define REX_VMAJOR   "7"
-#define REX_VMINOR   "1-SNAPSHOT"
-#define REX_DAY      12
-#define REX_MONTH    "November"
+#define REX_VMINOR   "1"
+#define REX_DAY      22
+#define REX_MONTH    "December"
 #define REX_YEAR     2026
 #endif

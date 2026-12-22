@@ -1,4 +1,4 @@
-// This file was generated on Wed Dec 2, 2026 22:57 (UTC+01) by REx v7.1-SNAPSHOT which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
+// This file was generated on Tue Dec 22, 2026 12:47 (UTC+01) by REx v7.1 which is Copyright (c) 1979-2026 by Gunther Rademacher <grd@gmx.net>
 // REx command line: RExParser.ebnf -lalr 1 -cpp -char -a rex
 
 #ifndef REXPARSER_HPP
@@ -1220,7 +1220,7 @@ private:
         }
       }
     }
-        if (size > 0)
+    if (size > 0)
     {
       set[0] = 0;
     }
@@ -1250,7 +1250,6 @@ private:
       set[0] = -1;
     }
   }
-
 
   static int ec(int t, int s)
   {
